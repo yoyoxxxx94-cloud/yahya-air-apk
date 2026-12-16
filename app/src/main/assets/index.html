@@ -503,7 +503,7 @@ function createSim(env){
     if(!apOn&&!s.onGround){
       if(s.lvl>=3&&s.y>=s.targetAlt-5){s.lvl=0;s.altHoldOn=true;s.holdAlt=s.targetAlt;s.capEvt=(s.capEvt||0)+1;env.toast('وصلت الارتفاع المسموح '+Math.round(s.targetAlt)+' م — ثُبّت تلقائيًا',3500);}
       const lv=s.lvl;
-      if(lv===0){if(s.altHoldOn){if(s.holdAlt==null)s.holdAlt=s.y;cmd.gamma=clamp((s.holdAlt-s.y)*.006,-4,5)*D2R;}else{s.holdAlt=null;cmd.gamma=-s.flapPos*1.1*D2R;}}
+      if(lv===0){if(s.altHoldOn){if(s.holdAlt==null){s.holdAlt=s.y;s.altInt=0;}const eA=s.holdAlt-s.y;s.altInt=clamp((s.altInt||0)+eA*dt,-1500,1500);cmd.gamma=clamp(eA*.006+s.altInt*.002,-4,5)*D2R;}else{s.holdAlt=null;s.altInt=0;cmd.gamma=-s.flapPos*1.1*D2R;}}
       else{s.holdAlt=null;
         const C=s.targetAlt,g0=(s.dep&&s.dep.elev)||0;
         let m=-1e9;for(let k=1;k<=4;k++)m=Math.max(m,env.terrainH(s.x+Math.sin(s.psi)*k*1500,s.z-Math.cos(s.psi)*k*1500));
@@ -1688,7 +1688,7 @@ let spdLvl=0,_capE=undefined;
 const rSpd=makeTicker('wSpd',()=>apLocked()?apSpdShow:spdLvl,n=>{spdLvl=n;S.spdHold=(n===0);if(n===0)S.spdTgt=S.v;S.autoThr=false;refreshUI();},0,5);
 const rAlt=makeTicker('wAlt',()=>apLocked()?apAltShow:S.lvl,n=>{S.altArm=false;S.lvl=n;S.altHoldOn=(n===0);S.holdAlt=null;refreshUI();},0,5);
 $('hSpdBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(apLocked())return;S.spdHold=!S.spdHold;S.spdTgt=S.v;spdLvl=0;S.autoThr=false;toast(S.spdHold?'السرعة مثبّتة: '+Math.round(S.v*3.6)+' كم/س':'أُلغي التثبيت — تبقى السرعة كما هي');});
-$('hAltBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(apLocked())return;if(S.onGround){S.altArm=!S.altArm;S.lvl=0;S.altHoldOn=false;refreshUI();toast(S.altArm?'سيُثبَّت الارتفاع بعد الإقلاع':'أُلغي تثبيت الارتفاع بعد الإقلاع');return;}S.altArm=false;S.lvl=0;S.altHoldOn=true;S.holdAlt=S.y;refreshUI();toast('مستوي — الارتفاع '+Math.round(S.y-GEAR_H)+' م');});
+$('hAltBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(apLocked())return;if(S.onGround){S.altArm=!S.altArm;S.lvl=0;S.altHoldOn=false;refreshUI();toast(S.altArm?'سيُثبَّت الارتفاع بعد الإقلاع':'أُلغي تثبيت الارتفاع بعد الإقلاع');return;}S.altArm=false;S.lvl=0;S.altHoldOn=true;S.holdAlt=S.y;if(!S.spdHold){S.spdHold=true;S.spdTgt=S.v;spdLvl=0;S.autoThr=false;}refreshUI();toast('مستوي — الارتفاع '+Math.round(S.y-GEAR_H)+' م');});
 function drumSync(){rSpd();rAlt();$('hSpdBtn').classList.toggle('on',!!S.spdHold&&spdLvl===0);$('hAltBtn').classList.toggle('on',(!!S.altHoldOn||!!S.altArm)&&S.lvl===0);yokeSync();}
 (function(){
   const cv=$('c'),ptr=new Map();let pd=0;
@@ -2338,7 +2338,7 @@ function frame(now){
   engineFX(dt,fastS);
   tileT+=dt;if(tileT>.3){tileT=0;updateTiles();let ld=0;for(const t of tiles.values())if(t.state===1||t.state===4)ld++;if(cvOn){cvT+=.3;if((cvT>1.5&&ld<=2)||cvT>9){cvOn=false;$('cover').classList.add('off');}}tilesLoadingTxt=(started&&S.time<20&&ld>3&&!cvOn)?'جارٍ تحميل الأرض… ('+ld+')':'';}
   nearT+=dt;if(nearT>1.5){nearT=0;if(tab==='fly'&&started)pickNear();}placeT+=dt;if(placeT>4){placeT=0;placesTick();}
-  ribT+=dt;if(ribT>.4){ribT=0;updateRibbon();updateNav();for(const ap of AIRPORTS)if(ap.group)ap.group.visible=Math.hypot(ap.x-S.x,ap.z-S.z)<90000;}
+  ribT+=dt;if(ribT>1){ribT=0;updateRibbon();updateNav();for(const ap of AIRPORTS)if(ap.group)ap.group.visible=Math.hypot(ap.x-S.x,ap.z-S.z)<90000;}
 
   if(tab==='fly'){
     camPsi+=wrap(S.psi-camPsi)*(1-Math.exp(-dt*3));
@@ -2390,6 +2390,16 @@ started=true;camAz=0;
 const firstTouch=()=>{try{initAudio();if(AC&&AC.resume)AC.resume();}catch(e){}if(AC)document.removeEventListener('pointerdown',firstTouch,true);};document.addEventListener('pointerdown',firstTouch,true);
 requestAnimationFrame(frame);
 })();
+
+/* مؤشر الهبوط: الارتفاع فوق المطار مقابل المسافة، يظهر فقط في الاقتراب المستقيم */
+(function(){const g=document.createElement('div');g.id='glide';g.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:176px;z-index:6;display:none;background:rgba(8,14,22,.6);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:3px 10px;color:#fff;font-size:12px;font-weight:700;text-align:center;pointer-events:none;white-space:nowrap';document.body.appendChild(g);
+setInterval(()=>{if(!started||S.onGround||S.crashed||tab!=='fly'||!S.dest){g.style.display='none';return;}
+const dx=S.dest.x-S.x,dz=S.dest.z-S.z,dist=Math.hypot(dx,dz);
+const fx=Math.sin(S.psi),fz=-Math.cos(S.psi);const cosA=dist>1?(dx*fx+dz*fz)/dist:0;
+if(dist>80000||cosA<Math.cos(12*D2R)||Math.abs(S.roll)>3*D2R){g.style.display='none';return;}
+const destG=terrainH(S.dest.x,S.dest.z);const h=S.y-GEAR_H-destG;const req=(dist/1000)*52;const diff=h-req;
+const ok=Math.abs(diff)<60;g.style.display='block';g.style.background=ok?'rgba(24,140,70,.88)':'rgba(8,14,22,.6)';
+g.textContent=(ok?'ابدأ النزول الآن · ':'')+'المطلوب '+Math.round(req)+' م · الفرق '+(diff>0?'+':'')+Math.round(diff)+' م';},300);})();
 </script>
 </body>
 </html>
