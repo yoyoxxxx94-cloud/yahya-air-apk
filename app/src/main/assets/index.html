@@ -318,7 +318,7 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 
 <div class="view" id="tripView">
   <div class="tcard">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" style="font-size:12px;opacity:.75">تحديث ٦٧</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" style="font-size:12px;opacity:.75">تحديث ٦٨</span></div>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
     <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><button class="pcard" id="plA320"><div style="width:96px;height:54px;border-radius:8px;background:#3a4650;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك الرمادية (A320)</b><small>الأصلية</small></div></button><button class="pcard" id="plBlue"><div style="width:96px;height:54px;border-radius:8px;background:#1d3f86;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك بيضاء وزرقاء (A320)</b><small>نفس المجسم بألوانه الأصلية</small></div></button>
     <div id="tripInfo"></div>
@@ -1413,7 +1413,7 @@ function startFlight(a,b){cvShow();
   if(typeof wxProject==='function'){wxProject();wxN=0;wxOn=false;S.wind=null;setTimeout(()=>wxUpdate(true),2500);}
   setupRoute();addPassAirports();projectAirports();buildAirports();updateTiles();updateRibbon();
   $('crash').classList.remove('on');exploded=false;fxClear();fireT=0;plane.visible=view!=='cockpit';
-  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camAz=0;camEl=.13;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
+  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camCyc=0;camAz=0;camEl=.13;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
   nearPl=[];nearT=9;
   AL={vr:240+Math.random()*38,v2:262+Math.random()*13,ap:250+Math.random()*18,alt:900+Math.random()*200,t:0,f:{}};
   refreshUI();buildMapRoute();
@@ -1651,7 +1651,7 @@ function rudStep(dt){
   $('rBubC').setAttribute('fill',statCol||'hsl('+Math.round(120*(1-Math.abs(rShow)/6))+',85%,50%)');
 }
 // any press on a control brings the camera back behind the plane
-let camCyc=0;$('camBtn').addEventListener('click',()=>{camCyc=0;lookY=0;lookP=0;camAz=0;camEl=.38;camD=72;});/* أيقونة خط الهبوط تظهر وتختفي مع الارتفاع والدركسون */setInterval(()=>{const vis=e=>{for(let n=e;n&&n!==document.body;n=n.parentElement){if(!n.isConnected)return false;const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)<.05||n.hidden)return false;}if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const on=vis($('pitchPanel'))&&vis($('yokeBox'));const ln=$('bLn'),cb=$('camBtn');if(ln)ln.style.visibility=on?'visible':'hidden';if(cb)cb.style.visibility=on?'visible':'hidden';},150);
+let camCyc=0;const CAM_VIEWS=[0,-Math.PI/2,Math.PI/2];/* 0 خلف، -90 يمين، +90 يسار */$('camBtn').addEventListener('click',()=>{camCyc=(camCyc+1)%3;lookY=0;lookP=0;camAz=CAM_VIEWS[camCyc];camEl=.38;camD=72;});/* أيقونة خط الهبوط تظهر وتختفي مع الارتفاع والدركسون */setInterval(()=>{const vis=e=>{for(let n=e;n&&n!==document.body;n=n.parentElement){if(!n.isConnected)return false;const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)<.05||n.hidden)return false;}if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const on=vis($('pitchPanel'))&&vis($('yokeBox'));const ln=$('bLn'),cb=$('camBtn');if(ln)ln.style.visibility=on?'visible':'hidden';if(cb)cb.style.visibility=on?'visible':'hidden';},150);
 
 function apLocked(){return !!(S.autoTO||S.apLand||(S.apRoute&&!S.onGround));}
 const altLbl=v=>v>0?'▲'+v:v<0?'▼'+(-v):'=';
