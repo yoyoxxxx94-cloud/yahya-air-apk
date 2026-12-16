@@ -255,6 +255,13 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 #topMsg #info{padding:0!important;width:100%;box-sizing:border-box}
 #topMsg #info span,#topMsg #navArrow{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35}
 #topMsg #navArrow{justify-content:center}
+
+/* شريط الخريطة: نحيف في أسفل المنتصف */
+#mType{left:50%!important;right:auto!important;top:auto!important;bottom:66px!important;transform:translateX(-50%)}
+#mType button{padding:2px 9px!important;font-size:10px!important;line-height:1.2}
+/* أرقام أكبر وكلمات أقصر */
+#hud b{font-size:22px!important}
+#hud i{font-size:10px!important;white-space:nowrap!important}
 </style>
 </head>
 <body data-tab="fly"><div id="cover"><div class="cvT">YAHYA AIR</div><div class="cvS">جارٍ تجهيز المطار…</div></div>
@@ -263,10 +270,10 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 
 <div id="hud">
   <div class="cell"><b id="hSpd">0</b><i id="hKt">كم/س</i></div>
-  <div class="cell"><b id="hAlt">0</b><i id="hAltL">الارتفاع م</i></div>
-  <div class="cell"><b id="hVs">0</b><i>م/ث رأسي</i></div>
-  <div class="cell"><b id="hHdg">0</b><i>الاتجاه °</i></div>
-  <div class="cell"><b id="hDst">0</b><i>للوجهة كم</i></div>
+  <div class="cell"><b id="hAlt">0</b><i id="hAltL">ارتفاع</i></div>
+  <div class="cell"><b id="hVs">0</b><i>رأسي</i></div>
+  <div class="cell"><b id="hHdg">0</b><i>اتجاه</i></div>
+  <div class="cell"><b id="hDst">0</b><i>للوجهة</i></div>
 </div>
 <div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="bLn">خط الهبوط</button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
 <button id="dnBtn" title="ليل/نهار">☀️</button><canvas id="miniMap" width="176" height="108" title="بوصلة المسار"></canvas>
@@ -281,7 +288,7 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 <div id="pitchPanel"><div class="rTtl">الارتفاع</div><div class="tkCol" id="wAlt"><button class="tb up" data-d="up"></button><button class="hbtn" id="hAltBtn">=</button><button class="tb dn" data-d="dn"></button></div><button id="pGear" class="on">عجلات ↓</button></div>
 <div id="flash"></div>
 <div id="toolsP"><canvas id="tpCv" width="280" height="150"></canvas><div id="tpWind"></div></div>
-<div id="dock"><button id="bTools"><svg viewBox="0 0 28 22"><path d="M14 4L5 16h18z"/><path d="M14 9v4"/></svg><span>مخطط</span></button><button id="tSpd"><svg viewBox="0 0 28 22"><path d="M3 15h22"/><path d="M8 15l3-8h9l-2 8"/></svg><span>سبويلر</span></button><button id="tAB"><svg viewBox="0 0 28 22"><circle cx="14" cy="11" r="7"/><path d="M11 15l3-8 3 8M12 13h4"/></svg><span id="tABt">آلية ٠</span></button><button id="tRev"><svg viewBox="0 0 28 22"><path d="M22 6H8l4-4M8 6l4 4"/><path d="M6 16h14l-4 4M20 16l-4-4"/></svg><span>عكس الدفع</span></button><button id="bFlap"><svg viewBox="0 0 28 22"><path d="M2 6h14"/><path d="M16 6l9 9"/><path d="M2 6l4 5h11"/></svg><span id="bFlapT">فلاب ٠</span></button><button id="bBrake" class="warn"><svg viewBox="0 0 28 22"><circle cx="14" cy="11" r="8"/><circle cx="14" cy="11" r="3"/><path d="M5 5l2.5 2M23 5l-2.5 2"/></svg><span>فرامل</span></button><button id="bWx" style="display:none"></button></div>
+<div id="dock"><button id="tSpd"><svg viewBox="0 0 28 22"><path d="M3 15h22"/><path d="M8 15l3-8h9l-2 8"/></svg><span>سبويلر</span></button><button id="tAB"><svg viewBox="0 0 28 22"><circle cx="14" cy="11" r="7"/><path d="M11 15l3-8 3 8M12 13h4"/></svg><span id="tABt">آلية ٠</span></button><button id="tRev"><svg viewBox="0 0 28 22"><path d="M22 6H8l4-4M8 6l4 4"/><path d="M6 16h14l-4 4M20 16l-4-4"/></svg><span>عكس الدفع</span></button><button id="bFlap"><svg viewBox="0 0 28 22"><path d="M2 6h14"/><path d="M16 6l9 9"/><path d="M2 6l4 5h11"/></svg><span id="bFlapT">فلاب ٠</span></button><button id="bBrake" class="warn"><svg viewBox="0 0 28 22"><circle cx="14" cy="11" r="8"/><circle cx="14" cy="11" r="3"/><path d="M5 5l2.5 2M23 5l-2.5 2"/></svg><span>فرامل</span></button><button id="bWx" style="display:none"></button></div>
 
 <div class="view" id="mapView">
   <div id="map"></div>
@@ -311,7 +318,7 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 
 <div class="view" id="tripView">
   <div class="tcard">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" style="font-size:12px;opacity:.75">تحديث ٦٦</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" style="font-size:12px;opacity:.75">تحديث ٦٧</span></div>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
     <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><button class="pcard" id="plA320"><div style="width:96px;height:54px;border-radius:8px;background:#3a4650;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك الرمادية (A320)</b><small>الأصلية</small></div></button><button class="pcard" id="plBlue"><div style="width:96px;height:54px;border-radius:8px;background:#1d3f86;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك بيضاء وزرقاء (A320)</b><small>نفس المجسم بألوانه الأصلية</small></div></button>
     <div id="tripInfo"></div>
@@ -1315,7 +1322,7 @@ $('dnBtn').onclick=()=>{dnMode=(dnMode+1)%2;$('dnBtn').textContent=['🌗','☀�
 
 /* ---------- المحاكاة ---------- */
 const kb={x:0,y:0,thr:0},stickT={x:0,y:0};
-let started=false,view='chase',camAz=.6,camEl=.13,camD=72,camPsi=0,lookY=0,lookP=0,tScale=1,brakeHeld=false,toastT=0,tab='fly',depIdx=1,destIdx=0,tripStart=0,totalDist=1;
+let started=false,view='chase',camAz=0,camEl=.13,camD=72,camPsi=0,lookY=0,lookP=0,tScale=1,brakeHeld=false,toastT=0,tab='fly',depIdx=1,destIdx=0,tripStart=0,totalDist=1;
 const sim=createSim({terrainH,airports:AIRPORTS,toast,refresh:refreshUI,onCrash:w=>{$('crashWhy').textContent=w;setTimeout(()=>{if(S.crashed)$('crash').classList.add('on');},3600);}});
 const S=sim.S,inp=sim.inp;
 function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms||2600);}
@@ -1406,7 +1413,7 @@ function startFlight(a,b){cvShow();
   if(typeof wxProject==='function'){wxProject();wxN=0;wxOn=false;S.wind=null;setTimeout(()=>wxUpdate(true),2500);}
   setupRoute();addPassAirports();projectAirports();buildAirports();updateTiles();updateRibbon();
   $('crash').classList.remove('on');exploded=false;fxClear();fireT=0;plane.visible=view!=='cockpit';
-  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camAz=.6;camEl=.13;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
+  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camAz=0;camEl=.13;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
   nearPl=[];nearT=9;
   AL={vr:240+Math.random()*38,v2:262+Math.random()*13,ap:250+Math.random()*18,alt:900+Math.random()*200,t:0,f:{}};
   refreshUI();buildMapRoute();
@@ -1661,8 +1668,8 @@ function makeTicker(winId,get,set){
     bu.classList.toggle('on',u>0);bd.classList.toggle('on',d>0);};
 }
 let spdLvl=0,_capE=undefined;
-const rSpd=makeTicker('wSpd',()=>apLocked()?apSpdShow:spdLvl,n=>{spdLvl=n;S.spdHold=false;S.autoThr=false;refreshUI();},0,5);
-const rAlt=makeTicker('wAlt',()=>apLocked()?apAltShow:S.lvl,n=>{S.altArm=false;S.lvl=n;S.altHoldOn=false;S.holdAlt=null;refreshUI();},0,5);
+const rSpd=makeTicker('wSpd',()=>apLocked()?apSpdShow:spdLvl,n=>{spdLvl=n;S.spdHold=(n===0);if(n===0)S.spdTgt=S.v;S.autoThr=false;refreshUI();},0,5);
+const rAlt=makeTicker('wAlt',()=>apLocked()?apAltShow:S.lvl,n=>{S.altArm=false;S.lvl=n;S.altHoldOn=(n===0);S.holdAlt=null;refreshUI();},0,5);
 $('hSpdBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(apLocked())return;S.spdHold=!S.spdHold;S.spdTgt=S.v;spdLvl=0;S.autoThr=false;toast(S.spdHold?'السرعة مثبّتة: '+Math.round(S.v*3.6)+' كم/س':'أُلغي التثبيت — تبقى السرعة كما هي');});
 $('hAltBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(apLocked())return;if(S.onGround){S.altArm=!S.altArm;S.lvl=0;S.altHoldOn=false;refreshUI();toast(S.altArm?'سيُثبَّت الارتفاع بعد الإقلاع':'أُلغي تثبيت الارتفاع بعد الإقلاع');return;}S.altArm=false;S.lvl=0;S.altHoldOn=true;S.holdAlt=S.y;refreshUI();toast('مستوي — الارتفاع '+Math.round(S.y-GEAR_H)+' م');});
 function drumSync(){rSpd();rAlt();$('hSpdBtn').classList.toggle('on',!!S.spdHold&&spdLvl===0);$('hAltBtn').classList.toggle('on',(!!S.altHoldOn||!!S.altArm)&&S.lvl===0);yokeSync();}
@@ -1799,7 +1806,7 @@ let map=null,rtLbl=null,planeMk=null,routeLn=null,trailLn=null,follow=true,trail
 const PLANE_SVG='<svg viewBox="0 0 64 64"><path d="M32 3c2.2 0 3.4 2 3.4 5.5V22l23 15v6.5L35.4 36v12.5l6.6 5v5l-10-2.6-10 2.6v-5l6.6-5V36L6 43.500V37l23-15V8.500C29 5 30 3 32 3z" fill="#fff" stroke="#10202c" stroke-width="2.200" stroke-linejoin="round"/></svg>';
 function initMap(){
   if(typeof L==='undefined'||map)return;
-  map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:4,maxZoom:12}).setView([24,44],6);
+  map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:4,maxZoom:12}).setView([24,44],9);
   const tTerr=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,maxNativeZoom:13});
   const tNorm=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,maxNativeZoom:19});
   window.mapMode='terr';
@@ -1988,7 +1995,6 @@ function elevStep(dt){
   $('eBubC').setAttribute('fill',statCol||'hsl('+Math.round(120*(1-Math.abs(eShow)/6))+',85%,50%)');
 }
 let tSpdOn=false,tABl=0,tRevOn=false,_abArm=false,_tpT=0;
-$('bTools').onclick=()=>{document.body.classList.toggle('tools');$('bTools').classList.toggle('on',document.body.classList.contains('tools'));};
 $('tSpd').onclick=()=>{tSpdOn=!tSpdOn;$('tSpd').classList.toggle('on',tSpdOn);toast(tSpdOn?'السبويلر مرفوع (فرامل هوائية)':'السبويلر مخفوض',1500);};
 $('tAB').onclick=()=>{tABl=(tABl+1)%4;$('tABt').textContent='آلية '+['٠','١','٢','٣'][tABl];$('tAB').classList.toggle('on',tABl>0);toast(tABl?'الفرملة الآلية تعمل بعد اللمس':'الفرملة الآلية موقفة',1600);};
 $('tRev').onclick=()=>{tRevOn=!tRevOn;$('tRev').classList.toggle('on',tRevOn);toast(tRevOn?'عكس الدفع مُفعَّل (على المدرج فقط)':'عكس الدفع موقف',1600);};
