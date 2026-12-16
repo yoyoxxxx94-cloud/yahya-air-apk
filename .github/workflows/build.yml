@@ -10,6 +10,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KS_B64: ${{ secrets.YAHYA_KS_B64 }}
     steps:
       - uses: actions/checkout@v4
 
@@ -23,14 +25,12 @@ jobs:
           gradle-version: '8.7'
 
       - name: Restore signing key
-        if: ${{ env.YAHYA_KS_B64 != '' }}
-        env:
-          YAHYA_KS_B64: ${{ secrets.YAHYA_KS_B64 }}
-        run: echo "$YAHYA_KS_B64" | base64 -d > "$RUNNER_TEMP/yahya.jks"
+        if: env.KS_B64 != ''
+        run: echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/yahya.jks"
 
       - name: Build debug APK
         env:
-          YAHYA_KS: ${{ secrets.YAHYA_KS_B64 != '' && format('{0}/yahya.jks', runner.temp) || '' }}
+          YAHYA_KS: ${{ env.KS_B64 != '' && format('{0}/yahya.jks', runner.temp) || '' }}
           YAHYA_KS_PASS: ${{ secrets.YAHYA_KS_PASS }}
           YAHYA_KS_ALIAS: ${{ secrets.YAHYA_KS_ALIAS }}
         run: gradle assembleDebug --no-daemon
