@@ -28,6 +28,9 @@ jobs:
         if: env.KS_B64 != ''
         run: echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/yahya.jks"
 
+      - name: Stamp build number into app
+        run: sed -i 's/data-build="0"/data-build="${{ github.run_number }}"/' app/src/main/assets/index.html
+
       - name: Build debug APK
         env:
           YAHYA_KS: ${{ env.KS_B64 != '' && format('{0}/yahya.jks', runner.temp) || '' }}
