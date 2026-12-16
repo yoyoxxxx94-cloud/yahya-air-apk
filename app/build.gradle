@@ -14,7 +14,23 @@ android {
         versionName '1.23'
     }
 
+    signingConfigs {
+        shared {
+            if (System.getenv('YAHYA_KS')) {
+                storeFile file(System.getenv('YAHYA_KS'))
+                storePassword System.getenv('YAHYA_KS_PASS')
+                keyAlias System.getenv('YAHYA_KS_ALIAS')
+                keyPassword System.getenv('YAHYA_KS_PASS')
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            if (System.getenv('YAHYA_KS')) {
+                signingConfig signingConfigs.shared
+            }
+        }
         release {
             minifyEnabled false
         }
