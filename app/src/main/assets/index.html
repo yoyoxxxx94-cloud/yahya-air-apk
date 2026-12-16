@@ -262,6 +262,21 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 /* أرقام أكبر وكلمات أقصر */
 #hud b{font-size:22px!important}
 #hud i{font-size:10px!important;white-space:nowrap!important}
+
+/* ===== تحديث ٦٩ ===== */
+/* الأرقام العلوية أصغر بنحو ٣٥٪ */
+#hud b{font-size:14px!important;line-height:1.1!important}
+#hud .cell{padding:3px 4px!important}
+/* الأزرار العلوية: عرض ثابت لزر التسريع حتى لا ينزل إلى سطر ثانٍ */
+#topRow{top:62px!important}
+#topRow #bAcc{min-width:86px;text-align:center}
+/* شريط التوجيهات: خلفية رمادية شفافة خفيفة، كتابة بيضاء، حشوة مناسبة، وسطر واحد قدر الإمكان */
+#topMsg #info span,#info span,#topMsg #navArrow,#navArrow{background:rgba(150,158,168,.28)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);border-color:rgba(255,255,255,.5)!important;padding:3px 10px!important;width:fit-content;max-width:100%;white-space:normal}
+#topMsg #info span,#topMsg #navArrow{font-size:11.5px;line-height:1.3;white-space:nowrap}
+#topMsg #info span{overflow-wrap:anywhere;white-space:normal}
+/* شريط نوع الخريطة: في أعلى الخريطة تحت لوحة المعلومات، نحيف ومتوسط */
+#mType{position:static!important;transform:none!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:4px auto 0;width:fit-content;border-radius:9px;z-index:auto}
+#mType button{padding:2px 8px!important;font-size:10px!important;line-height:1.3;background:rgba(16,32,52,.85)!important}
 </style>
 </head>
 <body data-tab="fly"><div id="cover"><div class="cvT">YAHYA AIR</div><div class="cvS">جارٍ تجهيز المطار…</div></div>
@@ -305,8 +320,8 @@ body[data-tab="trip"] #tripView{overflow:hidden}
       <div class="mc"><b id="mSt">—</b><span>الحالة</span></div>
     </div>
     <div id="mInfo"><div id="mInfoTxt"></div><div id="mBar"><i></i></div></div>
+    <div id="mType"><button data-m="sat">قمر صناعي</button><button data-m="terr">تضاريس</button><button data-m="norm">عادي</button></div>
   </div>
-  <div id="mType"><button data-m="sat">قمر صناعي</button><button data-m="terr">تضاريس</button><button data-m="norm">عادي</button></div>
   <div id="mSide">
     <button id="mRot" title="اتجاه الخريطة"><svg viewBox="0 0 40 40" width="30" height="30"><g id="cmpDial"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 3.5L24.5 12.5H15.5Z" fill="#e5483a"/><path d="M20 36.5L24.5 27.5H15.5Z" fill="currentColor" opacity=".5"/></g><g id="cmpPl"><path d="M20 11L24.5 27L20 24L15.5 27Z" fill="currentColor" stroke="none"/></g></svg></button>
     <button id="mLoc" class="on" title="موقعي">⌖</button>
