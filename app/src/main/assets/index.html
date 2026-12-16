@@ -250,6 +250,11 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 #tripView #tripInfo{margin:4px 0;padding:4px 8px;font-size:11.5px}
 #tripView .row .pcard,#tripView .row .go{padding:5px 6px;font-size:12px}
 #tripView div[style*="margin:10px 0 2px"]{margin:4px 0 2px!important;font-size:12px!important}
+
+/* الرسائل أعلى المؤشرات: تلتزم بالعرض بين المؤشر والشمس، وتلتف داخل الإطار إذا كانت طويلة */
+#topMsg #info{padding:0!important;width:100%;box-sizing:border-box}
+#topMsg #info span,#topMsg #navArrow{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35}
+#topMsg #navArrow{justify-content:center}
 </style>
 </head>
 <body data-tab="fly"><div id="cover"><div class="cvT">YAHYA AIR</div><div class="cvS">جارٍ تجهيز المطار…</div></div>
