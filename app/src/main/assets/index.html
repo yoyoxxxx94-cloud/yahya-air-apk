@@ -2398,7 +2398,7 @@ const dx=S.dest.x-S.x,dz=S.dest.z-S.z,dist=Math.hypot(dx,dz);
 const fx=Math.sin(S.psi),fz=-Math.cos(S.psi);const cosA=dist>1?(dx*fx+dz*fz)/dist:0;
 if(dist>80000||cosA<Math.cos(12*D2R)||Math.abs(S.roll)>3*D2R){g.style.display='none';return;}
 const destG=terrainH(S.dest.x,S.dest.z);const h=S.y-GEAR_H-destG;const req=(dist/1000)*52;const diff=h-req;
-const ok=Math.abs(diff)<60;g.style.display='block';{const c=$('hAlt').parentElement.getBoundingClientRect();g.style.left=c.left+'px';g.style.top=(c.bottom+3)+'px';g.style.transform='none';g.style.bottom='auto';g.style.width=c.width+'px';g.style.textAlign='center';g.style.whiteSpace='normal';}g.style.background=ok?'rgba(24,140,70,.88)':'rgba(8,14,22,.6)';
+const ok=Math.abs(diff)<60;g.style.display='block';{const c=$('hDst').parentElement.getBoundingClientRect();g.style.left=c.left+'px';g.style.top=(c.bottom+3)+'px';g.style.transform='none';g.style.bottom='auto';g.style.width=c.width+'px';g.style.textAlign='center';g.style.whiteSpace='normal';}g.style.background=ok?'rgba(24,140,70,.88)':'rgba(8,14,22,.6)';
 g.textContent=(ok?'ابدأ النزول الآن · ':'')+'المطلوب '+Math.round(req)+' م · الفرق '+(diff>0?'+':'')+Math.round(diff)+' م';},300);})();
 </script>
 </body>
