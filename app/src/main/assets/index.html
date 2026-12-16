@@ -94,11 +94,6 @@ body.clean #dock{display:flex}
 #dock button.warn{border-color:rgba(255,120,100,.7)}
 #dock button{flex:1 1 0;min-width:0;padding:9px 1px;white-space:nowrap;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(8,14,22,.7);color:#fff;font-size:12.5px;font-weight:700;font-family:inherit;touch-action:manipulation}
 #dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:3px 0;font-size:10px!important}#dock button svg{width:26px;height:19px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#dock button span{pointer-events:none}
-#toolsP{position:fixed;top:112px;left:auto;right:56px;width:215px;z-index:8;display:none;background:rgba(8,14,22,.88);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:6px;direction:rtl;color:#fff}
-body.tools #toolsP{display:block}body:not([data-tab="fly"]) #toolsP{display:none!important}
-#toolsP .tpr{display:flex;gap:4px;margin-bottom:4px}#toolsP .tpr button{flex:1;padding:6px 2px;border-radius:9px;border:1px solid rgba(255,255,255,.4);background:rgba(30,45,64,.9);color:#fff;font:700 11.5px inherit;font-family:inherit}
-#toolsP .tpr button.on{background:rgba(30,165,85,.95);border-color:#a6f3c4}
-#tpCv{width:100%;display:block}#tpWind{font-size:12px;text-align:center;padding-top:3px}
 #dock button.on{background:rgba(27,143,214,.85);border-color:#9fdcff}
 #flash{position:fixed;inset:0;background:#fff7e0;opacity:0;pointer-events:none;z-index:40}
 #thr:before{display:none}
@@ -218,7 +213,38 @@ body:not([data-tab="fly"]) #lblCv,body:not([data-tab="fly"]) #glare{display:none
 .tkCol .tb.on svg{stroke:#fff;stroke-width:3.6}
 .tkCol .hbtn{height:28px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.5)}
 .tkCol .hbtn.on{background:rgba(255,212,0,.25);border-color:#ffd400}
-#camBtn{position:fixed!important;top:438px!important;right:12px!important;bottom:auto!important;left:auto!important;width:auto;z-index:8}#bLn{position:fixed!important;top:395px!important;right:12px!important;bottom:auto!important;left:auto!important;width:auto;z-index:8}#bLn,#camBtn{width:40px!important;height:40px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:10px!important;font-size:0!important}#bLn svg,#camBtn svg{display:block}</style>
+#camBtn{position:fixed!important;top:438px!important;right:12px!important;bottom:auto!important;left:auto!important;width:auto;z-index:8}#bLn{position:fixed!important;top:395px!important;right:12px!important;bottom:auto!important;left:auto!important;width:auto;z-index:8}#bLn,#camBtn{width:40px!important;height:40px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:10px!important;font-size:0!important}#bLn svg,#camBtn svg{display:block}
+/* العمل ٤٩: ضغط الواجهة وعدم خروج العناصر عن الشاشة */
+#topRow{flex-wrap:wrap;max-width:calc(100vw - 12px);row-gap:4px}
+#topRow button{font-size:11px;padding:5px 6px}
+#hud{flex-wrap:nowrap}
+#hud .cell{overflow:hidden;padding:3px 4px}
+#hud b{font-size:15px}
+#hud i{white-space:normal;line-height:1.15;font-size:9px}
+body[data-tab="trip"] #tripView{overflow:hidden}
+#tripView .tcard{padding:6px 10px}
+#tripView h2{margin:2px 0 4px;font-size:17px}
+#tripView .pcard{padding:5px 8px;gap:8px}
+#tripView .pcard>div:first-child{width:60px!important;height:34px!important;font-size:16px!important}
+#tripView .pcard small{font-size:10.5px}
+#tripView #tripInfo{margin:6px 0;padding:6px 8px;font-size:12px;line-height:1.5}
+#tripView #updInfo{font-size:10.5px;margin:2px 0 4px;line-height:1.35}
+#tripView .go{padding:7px}
+#tripView .row{margin:3px 0}
+#tripView>.tcard>small{font-size:9.5px;line-height:1.3;display:block}
+
+/* العمل ٤٩ (تصحيح): كل عناصر الرحلة داخل الشاشة بما فيها زر الأصوات */
+#tripView .tcard>small{display:none!important}
+#tripView #updInfo:empty{display:none}
+#tripView .pcard{padding:4px 7px;min-height:0}
+#tripView .pcard>div:first-child{width:50px!important;height:30px!important;font-size:14px!important}
+#tripView .pcard b{font-size:12.5px}
+#tripView .pcard small{font-size:9.5px;line-height:1.2}
+#tripView #tpick button{padding:5px 6px;font-size:12px}
+#tripView #tripInfo{margin:4px 0;padding:4px 8px;font-size:11.5px}
+#tripView .row .pcard,#tripView .row .go{padding:5px 6px;font-size:12px}
+#tripView div[style*="margin:10px 0 2px"]{margin:4px 0 2px!important;font-size:12px!important}
+</style>
 </head>
 <body data-tab="fly"><div id="cover"><div class="cvT">YAHYA AIR</div><div class="cvS">جارٍ تجهيز المطار…</div></div>
 <canvas id="c"></canvas>
@@ -231,7 +257,7 @@ body:not([data-tab="fly"]) #lblCv,body:not([data-tab="fly"]) #glare{display:none
   <div class="cell"><b id="hHdg">0</b><i>الاتجاه °</i></div>
   <div class="cell"><b id="hDst">0</b><i>للوجهة كم</i></div>
 </div>
-<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="verTag" style="pointer-events:none" class="on">تحديث ٤٦</button><button id="bLn">خط الهبوط</button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="verTag" style="pointer-events:none" class="on">تحديث ٦٣</button><button id="bLn">خط الهبوط</button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
 <button id="dnBtn" title="ليل/نهار">☀️</button><canvas id="miniMap" width="176" height="108" title="بوصلة المسار"></canvas>
 <div id="topMsg"><div id="info"><span id="infoTxt"></span></div><div id="navArrow"><svg viewBox="0 0 40 40"><path d="M20 3L35 33L20 26L5 33Z"/></svg><span id="navTxt"></span></div><div id="toast"></div></div>
 <canvas id="lblCv"></canvas><div id="sndPanel"><div class="sh"><b>أصوات تجريبية</b><button id="sndClose">✕</button></div><div class="sd">كل رقم يطابق برومبت. اضغط ▶ للاستماع ثم «تفعيل» (أخضر = شغّال)، ويُحفظ تلقائياً دون زر حفظ. ★ = اختياري الافتراضي. الأصوات الفارغة تنتظر ملفاتك.</div><div id="sndList"></div></div><div id="glare"></div>
@@ -243,8 +269,8 @@ body:not([data-tab="fly"]) #lblCv,body:not([data-tab="fly"]) #glare{display:none
 <div id="thr"><div id="thrFill" style="display:none"></div><div id="thrTxt" style="display:none"></div><div class="rTtl" id="thrTtl">السرعة</div><div class="tkCol" id="wSpd"><button class="tb up" data-d="up"></button><button class="hbtn" id="hSpdBtn">=</button><button class="tb dn" data-d="dn"></button></div></div>
 <div id="pitchPanel"><div class="rTtl">الارتفاع</div><div class="tkCol" id="wAlt"><button class="tb up" data-d="up"></button><button class="hbtn" id="hAltBtn">=</button><button class="tb dn" data-d="dn"></button></div><button id="pGear" class="on">عجلات ↓</button></div>
 <div id="flash"></div>
-<div id="toolsP"><canvas id="tpCv" width="280" height="150"></canvas><div id="tpWind"></div></div>
-<div id="dock"><button id="bTools"><svg viewBox="0 0 28 22"><path d="M14 4L5 16h18z"/><path d="M14 9v4"/></svg><span>مخطط</span></button><button id="tSpd"><svg viewBox="0 0 28 22"><path d="M3 15h22"/><path d="M8 15l3-8h9l-2 8"/></svg><span>سبويلر</span></button><button id="tAB"><svg viewBox="0 0 28 22"><circle cx="14" cy="11" r="7"/><path d="M11 15l3-8 3 8M12 13h4"/></svg><span id="tABt">آلية ٠</span></button><button id="tRev"><svg viewBox="0 0 28 22"><path d="M22 6H8l4-4M8 6l4 4"/><path d="M6 16h14l-4 4M20 16l-4-4"/></svg><span>عكس الدفع</span></button><button id="bFlap"><svg viewBox="0 0 28 22"><path d="M2 6h14"/><path d="M16 6l9 9"/><path d="M2 6l4 5h11"/></svg><span id="bFlapT">فلاب ٠</span></button><button id="bBrake" class="warn"><svg viewBox="0 0 28 22"><circle cx="14" cy="11" r="8"/><circle cx="14" cy="11" r="3"/><path d="M5 5l2.5 2M23 5l-2.5 2"/></svg><span>فرامل</span></button><button id="bWx" style="display:none"></button></div>
+
+<div id="dock"><button id="tSpd"><svg viewBox="0 0 28 22"><path d="M3 15h22"/><path d="M8 15l3-8h9l-2 8"/></svg><span>سبويلر</span></button><button id="tAB"><svg viewBox="0 0 28 22"><circle cx="14" cy="11" r="7"/><path d="M11 15l3-8 3 8M12 13h4"/></svg><span id="tABt">آلية ٠</span></button><button id="tRev"><svg viewBox="0 0 28 22"><path d="M22 6H8l4-4M8 6l4 4"/><path d="M6 16h14l-4 4M20 16l-4-4"/></svg><span>عكس الدفع</span></button><button id="bFlap"><svg viewBox="0 0 28 22"><path d="M2 6h14"/><path d="M16 6l9 9"/><path d="M2 6l4 5h11"/></svg><span id="bFlapT">فلاب ٠</span></button><button id="bBrake" class="warn"><svg viewBox="0 0 28 22"><circle cx="14" cy="11" r="8"/><circle cx="14" cy="11" r="3"/><path d="M5 5l2.5 2M23 5l-2.5 2"/></svg><span>فرامل</span></button><button id="bWx" style="display:none"></button></div>
 
 <div class="view" id="mapView">
   <div id="map"></div>
@@ -276,7 +302,7 @@ body:not([data-tab="fly"]) #lblCv,body:not([data-tab="fly"]) #glare{display:none
   <div class="tcard">
     <h2>الرحلة</h2>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
-    <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><button class="pcard" id="plA320"><div style="width:96px;height:54px;border-radius:8px;background:#3a4650;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك الرمادية (A320)</b><small>الأصلية</small></div></button><button class="pcard" id="plBlue"><div style="width:96px;height:54px;border-radius:8px;background:#1d3f86;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك بيضاء وزرقاء (A320)</b><small>نفس المجسم بألوانه الأصلية</small></div></button><button class="pcard" id="plA380"><div style="width:96px;height:54px;border-radius:8px;background:#244a8a;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرة عملاقة (A380)</b><small>طابقان و٤ محركات</small></div></button>
+    <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><button class="pcard" id="plA320"><div style="width:96px;height:54px;border-radius:8px;background:#3a4650;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك الرمادية (A320)</b><small>الأصلية</small></div></button><button class="pcard" id="plBlue"><div style="width:96px;height:54px;border-radius:8px;background:#1d3f86;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك بيضاء وزرقاء (A320)</b><small>نفس المجسم بألوانه الأصلية</small></div></button>
     <div id="tripInfo"></div>
     <div class="row" style="gap:8px"><button id="tWx" class="pcard" style="justify-content:center;font-weight:700">🌤️ تحديث الطقس</button><button id="tMap" class="pcard" style="justify-content:center;font-weight:700">🗺️ تحديث الخريطة</button></div>
     <div id="updInfo" style="font-size:12.5px;opacity:.8;margin:6px 0 10px;line-height:1.6"></div>
@@ -989,11 +1015,11 @@ const spinFans=[],spinWh=[];let wsp=0;
 function planeTick(dt){
   wsp=S.onGround?S.v:wsp*Math.exp(-dt*.6);
   for(const w of spinWh)w.g.rotation.x+=wsp/(w.r*.0275)*dt;
-  const om=2.5+42*Math.min(1,Math.max(0,S.n1));
+  const om=7+55*Math.min(1,Math.max(0,S.n1));
   for(const f of spinFans)f.rotation.z+=om*dt;
 }
-function buildGLBPlane(mat,V){
-  const D=parseGLB(),S0=.0275,M=new THREE.Group();M.scale.setScalar(S0);M.rotation.y=Math.PI;M.position.set(0,1.34,-2.75);
+function buildGLBPlane(mat,V,S0p){
+  const D=parseGLB(),S0=S0p||.0275,M=new THREE.Group();M.scale.setScalar(S0);M.rotation.y=Math.PI;M.position.set(0,1.34,-2.75);
   const bm=D.meshes[0],sp=splitBody(bm),A=false,D1=0,D2=0,K=1;
   M.add(new THREE.Mesh(geoFrom(bm.P,bm.N,bm.UV,sp.body),mat));
   const pvN=[0,-118,A?420+D1:420],pvR=[123,-60,-92],pvL=[-123,-60,-92];
@@ -1041,12 +1067,12 @@ function buildGLBPlane(mat,V){
 const FLEXU={fa:{value:0},ft:{value:0}};
 function wingFlexAt(x){const u=Math.min(1,Math.max(0,(Math.abs(x)-60)/700));return u*u;}
 function plainTexture(img){const t=new THREE.Texture(img);t.flipY=false;t.anisotropy=4;t.needsUpdate=true;return t;}
-function loadGLBPlane(V){
+function loadGLBPlane(V,S0p){
   const mat=new THREE.MeshPhongMaterial({color:0xb4bac0,shininess:30,specular:0x222222,side:THREE.DoubleSide});
   mat.onBeforeCompile=sh=>{sh.uniforms.uFa=FLEXU.fa;sh.uniforms.uFt=FLEXU.ft;
     sh.vertexShader='uniform float uFa;uniform float uFt;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{float u=clamp((abs(position.x)-60.)/700.,0.,1.);transformed.y+=uFa*u*u;}');};
   try{
-    const D=buildGLBPlane(mat,V),im=D.json.images[0],bv=D.json.bufferViews[im.bufferView];
+    const D=buildGLBPlane(mat,V,S0p),im=D.json.images[0],bv=D.json.bufferViews[im.bufferView];
     const blob=new Blob([D.bin.subarray(D.bs+(bv.byteOffset||0),D.bs+(bv.byteOffset||0)+bv.byteLength)],{type:im.mimeType||'image/png'});
     const url=URL.createObjectURL(blob),img=new Image();
     img.onload=()=>{mat.map=V?plainTexture(img):grayTexture(img);mat.color.setHex(0xffffff);mat.needsUpdate=true;URL.revokeObjectURL(url);};
@@ -1091,213 +1117,13 @@ function drawMini(now){
   MMX.fillStyle='#fff';MMX.beginPath();MMX.moveTo(cx,cy-13);MMX.lineTo(cx+9,cy+4);MMX.lineTo(cx,cy);MMX.lineTo(cx-9,cy+4);MMX.closePath();MMX.fill();
 }
 
-function buildA380(){
-  const M=new THREE.Group();M.scale.setScalar(.75);M.position.set(0,2.8,0);
-  const Lf=72.7,z0=-36.4,HW=3.57,yc=-.9;
-  const Zj=208*HW/107,sf=e=>Math.pow(1-Math.pow(1-Math.min(1,e),2.2),1/2.2),exf=zn=>1;
-  const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
-  const sec=zn=>{let w,top,bot;
-    if(zn<=Lf*.74){w=HW;top=3.2;bot=5.2;}
-    else{const e=Math.min(1,(zn-Lf*.74)/(Lf*.26));w=Math.max(.45,HW*(1-Math.pow(e,1.7)));top=3.2-2.2*Math.pow(e,1.3);bot=5.2-4.9*Math.pow(e,.9);}
-    return [w,top,bot,0];};
-  const surfPt=(zn,deg)=>{const [w,top,bot,ux]=sec(zn),a=deg*Math.PI/180,c=Math.cos(a),s2=Math.sin(a),ctr=(top-bot)/2,hh=(top+bot)/2;
-    return [w*Math.sign(c)*Math.pow(Math.abs(c),exf(zn))*(s2>0?1-.2*s2*ux:1),ctr+hh*Math.sign(s2)*Math.pow(Math.abs(s2),exf(zn))];};
-  const degR=(zn,y)=>{let b=0,bd=1e9;for(let d=-70;d<=90;d+=.5){const dd=Math.abs(surfPt(zn,d)[1]-y);if(dd<bd){bd=dd;b=d;}}return b;};
-  /* ---- خامة البدن: نوافذ، أبواب، زجاج القمرة، بطن وذيل أزرق ---- */
-  const TW=2048,TH=512,cv=document.createElement('canvas');cv.width=TW;cv.height=TH;const g=cv.getContext('2d');
-  const px=m=>m/Lf*TW,ay=d=>(1-d/360)*TH;
-  g.fillStyle='#f3f5f7';g.fillRect(0,0,TW,TH);
-  const mAt=c=>c/TW*Lf;
-  const rowR=(c,w,a,b,hi)=>{const A=Math.max(a,b),B=Math.min(a,b),y0=ay(A),y1=ay(B);if(y1>TH){g.fillRect(c,y0,w,TH-y0);g.fillRect(c,0,w,y1-TH);}else g.fillRect(c,y0,w,y1-y0);};
-  const band=(m0,m1,yLo,yHi,col)=>{g.fillStyle=col;for(let c=Math.floor(px(m0));c<px(m1);c+=2){const zn=mAt(c),a=degR(zn,yLo),b=degR(zn,yHi);rowR(c,2,a,b);rowR(c,2,180-a,180-b);}};
-  /* ذيل أزرق + شريط أزرق رفيع متصل */
-  g.fillStyle='#2f5fc0';g.fillRect(px(64),0,TW,TH);
-  band(Zj+.4,66,-.58,-.26,'#2f5fc0');
-  g.fillStyle='#d3d8de';for(let m=Zj+3;m<64;m+=4.1)g.fillRect(px(m),0,2,TH);
-  /* صفّا نوافذ مستقيمان متوازيان: السفلي والعلوي */
-  const win=(m0,m1,pitch,y,hh)=>{g.fillStyle='#1b2a3a';for(let m=m0;m<m1;m+=pitch){const a=degR(m,y-hh),b=degR(m,y+hh),cx=px(m)+4;
-    for(const [p,q] of [[a,b],[180-a,180-b]]){const yc=(ay(p)+ay(q))/2,r=Math.abs(ay(p)-ay(q))/2;g.beginPath();g.ellipse(cx,yc,4.4,r,0,0,Math.PI*2);g.fill();}}};
-  win(Zj+1.2,64,.64,-1.6,.26);win(Zj+1.8,61,.64,1.7,.26);
-  const door=(m,y0,y1)=>{for(const sd of [1,-1]){const a=degR(m,y0),b=degR(m,y1),p=sd>0?a:180-a,q=sd>0?b:180-b,x=px(m),w=px(1.2),yy=ay(Math.max(p,q)),h=Math.abs(ay(p)-ay(q));g.fillStyle='#f3f5f7';g.fillRect(x-2,yy-2,w+4,h+4);g.strokeStyle='#a9b2bd';g.lineWidth=2;g.strokeRect(x,yy,w,h);}};
-  for(const m of [12.2,20.6,34.5,47,55.5])door(m,-3.4,-.8);
-  for(const m of [14.8,33.6,50.2])door(m,.9,2.6);
-  /* اسم YAHYA أزرق بين الطابقين، مستقيم ومقروء من الجهتين */
-  {const zc=24,dA=degR(zc,.2),dB=degR(zc,1.1),hpx=Math.abs(ay(dA)-ay(dB)),fs=Math.round(hpx/.74);
-   g.font='900 '+fs+'px Arial Black, Arial, sans-serif';g.textBaseline='middle';g.fillStyle='#2f5fc0';
-   const tw=g.measureText('YAHYA').width,W=px(13),sx=W/tw,m0=17;
-   for(const sd of [1,-1]){const dc=sd>0?(dA+dB)/2:180-(dA+dB)/2;g.save();g.translate(sd>0?px(m0)+W:px(m0),ay(dc));g.scale(sd>0?-sx:sx,sd>0?1:-1);g.fillText('YAHYA',0,0);g.restore();}}
-  const body=new THREE.CanvasTexture(cv);body.anisotropy=4;
-  const zs=[];for(let i=0;i<=14;i++)zs.push(Zj+(20-Zj)*i/14);for(let m=22;m<58;m+=2)zs.push(m);for(let i=0;i<=22;i++)zs.push(58+(Lf-58)*Math.sin(Math.PI/2*i/22));
-  const NA=64,pos=[],uv=[],idx=[];
-  zs.forEach(zn=>{const [w,top,bot,ux]=sec(zn),z=z0+zn;
-    for(let j=0;j<=NA;j++){const a=j/NA*Math.PI*2,c=Math.cos(a),s=Math.sin(a);
-      const x=w*Math.sign(c)*Math.pow(Math.abs(c),exf(zn))*(s>0?1-.2*s*ux:1);
-      const y=(top-bot)/2+(top+bot)/2*Math.sign(s)*Math.pow(Math.abs(s),exf(zn));
-      pos.push(x,y,z);uv.push(zn/Lf,j/NA);}});
-  for(let i=0;i<zs.length-1;i++)for(let j=0;j<NA;j++){const a=i*(NA+1)+j,b=a+NA+1;idx.push(a,b,a+1,a+1,b,b+1);}
-  const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));fg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));fg.setIndex(idx);fg.computeVertexNormals();
-  M.add(new THREE.Mesh(fg,new THREE.MeshPhongMaterial({map:body,shininess:55,specular:0x555555,side:THREE.DoubleSide})));
-  /* ---- مقدمة الطائرة الأولى: العرض والارتفاع يتوافقان مع A380 والطول يبقى كما هو ---- */
-   /* ---- مقدمة A380 مستديرة: قطاع بيضاوي يتسع من الطرف إلى نقطة اتصال البدن ---- */
-   {const NL=7.0,zj=z0+Zj,zt=zj-NL,NA=64,NR=28,pos=[],uu=[],idx=[];
-    const fF=u=>Math.sqrt(Math.max(0,1-(1-u)*(1-u)));
-    const ring=u=>{const f=Math.pow(fF(u),0.75);return {f,w:HW*f,h:4.2*f,z:zt+NL*u,yc:-1.0-0.9*(1-u)*(1-u)};};
-    for(let i=0;i<=NR;i++){const u=i/NR,{w,h,z,yc}=ring(u);
-      for(let j=0;j<=NA;j++){const al=j/NA*Math.PI*2;pos.push(w*Math.cos(al),yc+h*Math.sin(al),z);uu.push(i/NR,j/NA);}}
-    for(let i=0;i<NR;i++)for(let j=0;j<NA;j++){const a0=i*(NA+1)+j,b0=a0+NA+1;idx.push(a0,b0,a0+1,a0+1,b0,b0+1);}
-    const ng=new THREE.BufferGeometry();
-    ng.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-    ng.setAttribute('uv',new THREE.Float32BufferAttribute(uu,2));
-    ng.setIndex(idx);ng.computeVertexNormals();
-    M.add(new THREE.Mesh(ng,new THREE.MeshPhongMaterial({color:0xf3f5f7,shininess:55,specular:0x555555,side:THREE.DoubleSide})));
-    /* ست نوافذ قمرة: كل نافذة على سطح المقدمة وتتبع انحناءه */
-    const wMat=new THREE.MeshPhongMaterial({color:0x05080c,shininess:90,side:THREE.DoubleSide});
-    const dfz=u=>{const e=1e-3;return (fF(Math.min(1,u+e))-fF(Math.max(0,u-e)))/(2*e*NL)*0+ (fF(Math.min(1,u+e))-fF(Math.max(0,u-e)))/(2*e);};
-    for(const [u,al,ww,hh] of [[.94,Math.PI/2-.25,.75,.4],[.94,Math.PI/2+.25,.75,.4],[.84,Math.PI/2-.55,.7,.4],[.84,Math.PI/2+.55,.7,.4],[.74,Math.PI/2-.85,.6,.36],[.74,Math.PI/2+.85,.6,.36]]){
-      const {f,w,h,z,yc}=ring(u),x=w*Math.cos(al),y=yc+h*Math.sin(al);
-      const gz=-2*dfz(u)/f*(1/NL);   /* ميل السطح على طول المقدمة */
-      const n=new THREE.Vector3(2*x/(w*w),2*(y-yc)/(h*h),gz).normalize();
-      const q=new THREE.Mesh(new THREE.PlaneGeometry(ww,hh),wMat);
-      q.position.set(x,y,z).addScaledVector(n,.03);
-      q.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n);
-      M.add(q);}
-   }
-  /* ---- مواد ---- */
-  const WTW=1024,WTH=256,wc=document.createElement('canvas');wc.width=WTW;wc.height=WTH;const wg=wc.getContext('2d');
-  {const X=m=>m/40*WTW,Y=u=>(1-u)*WTH;wg.fillStyle='#e1e5ea';wg.fillRect(0,0,WTW,WTH);
-   wg.fillStyle='#bcc3cb';wg.fillRect(0,Y(.14),WTW,2);wg.fillRect(0,Y(.62),WTW,2);wg.fillRect(0,Y(.80),WTW,2);wg.fillRect(0,Y(.90),WTW,2);
-   for(const m of [6,10.5,15,19.5,24,28.5,33,37.5])wg.fillRect(X(m),Y(.14),2,Y(0)-Y(.14));
-   for(const m of [4.8,14.6,16,28.2,31,38.8,11.5,17,23,29.5,6])wg.fillRect(X(m),Y(.9),2,Y(.62)-Y(.9));
-   for(const m of [11.5,17,23,29.5,6])wg.fillRect(X(m),Y(.8),2,Y(.62)-Y(.8));
-   wg.fillStyle='#98a1ab';for(let m=3;m<39;m+=.8){wg.fillRect(X(m),Y(.14)-5,2,2);wg.fillRect(X(m),Y(.62)-5,2,2);wg.fillRect(X(m),Y(.80)-5,2,2);}
-   wg.fillStyle='#b13a32';wg.fillRect(X(7),Y(.55),9,9);wg.fillRect(X(22),Y(.55),9,9);
-   wg.fillStyle='#7d8791';wg.fillRect(X(2.5),Y(.45),X(7)-X(2.5),Y(.18)-Y(.45));}
-  const wtex=new THREE.CanvasTexture(wc);wtex.anisotropy=4;
-  const wingMat=new THREE.MeshPhongMaterial({map:wtex,shininess:35,side:THREE.DoubleSide});
-  wingMat.onBeforeCompile=sh=>{sh.uniforms.uFa=FLEXU.fa;sh.uniforms.uFt=FLEXU.ft;sh.vertexShader='uniform float uFa;uniform float uFt;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{float u=clamp((abs(position.x)*25.-60.)/700.,0.,1.);transformed.y+=uFa*u*u*.037;}');};
-  const surf=new THREE.MeshPhongMaterial({color:0xd6dbe1,shininess:30,side:THREE.DoubleSide});
-  const white=new THREE.MeshPhongMaterial({color:0xf3f5f7,shininess:45,side:THREE.DoubleSide});
-  const blue=new THREE.MeshPhongMaterial({color:0x2f5fc0,shininess:40,side:THREE.DoubleSide});
-  const cowlM=new THREE.MeshPhongMaterial({color:0xe2e6ea,shininess:60,specular:0x555555,side:THREE.DoubleSide}),coreM=new THREE.MeshPhongMaterial({color:0x8b9198,shininess:70,side:THREE.DoubleSide}),darkM=new THREE.MeshPhongMaterial({color:0x14181d,shininess:20,side:THREE.DoubleSide});
-  const legM=new THREE.MeshPhongMaterial({color:0x9aa0a7,shininess:40}),tireM=new THREE.MeshPhongMaterial({color:0x15171a,shininess:10}),hubM=new THREE.MeshPhongMaterial({color:0xb7bcc2,shininess:60});
-  const fanM=new THREE.MeshPhongMaterial({color:0x8a8f97,shininess:80,side:THREE.DoubleSide}),spM=new THREE.MeshPhongMaterial({color:0xd5d8de,shininess:90});
-  const exShape=(pts,depth,bev,mat)=>{const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));s.closePath();
-    const q=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:!!bev,bevelThickness:bev||0,bevelSize:bev||0,bevelSegments:2});q.rotateY(-Math.PI/2);q.translate(depth/2,0,0);return new THREE.Mesh(q,mat);};
-  /* جناح بمقطع انسيابي حقيقي: سماكة تقل نحو الطرف */
-  const foilGeo=(sg,st,nu,wantUV)=>{const P=[],I=[],UVs=[],np=2*nu,ns=st.length;
-    const gg=u=>(.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u*u*u-.1036*u*u*u*u)/.0594;
-    for(const [x,zl,zt,tr] of st){const c=zt-zl,T=c*tr;
-      for(let k=0;k<np;k++){const up=k<=nu,u0=up?k/nu:(np-k)/nu,u=.5*(1-Math.cos(Math.PI*u0));
-        P.push(sg*x,(up?.62:-.38)*T*gg(u),zl+u*c);UVs.push(x/40,u0);}}
-    for(let i=0;i<ns-1;i++)for(let k=0;k<np;k++){const a=i*np+k,b=a+np,a2=i*np+(k+1)%np,b2=a2+np;I.push(a,b,a2,a2,b,b2);}
-    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));if(wantUV)G.setAttribute('uv',new THREE.Float32BufferAttribute(UVs,2));G.setIndex(I);G.computeVertexNormals();return G;};
-  const zLE=x=>-4+(x-3.2)*.6619,zTE=x=>13+(x-3.2)*.3052,SW=Math.atan(.3052),FK=.037;
-  const WX=[2,3.2,8,12.2,17,22,28,34,39.9],WST=WX.map(x=>[x,zLE(x),zTE(x),.125-.04*x/39.9]);
-  /* ---- الأجنحة والأسطح المتحركة والمحركات ---- */
-  for(const sg of [1,-1]){
-    const ws=new THREE.Group();ws.position.y=-2.0;ws.rotation.z=sg*.05;M.add(ws);
-    ws.add(new THREE.Mesh(foilGeo(sg,WST,22,true),wingMat));
-    {const fe=exShape([[20.4,.0],[24.1,.0],[23.3,3.6],[21.7,3.6]],.14,.04,blue);fe.position.x=sg*39.8;ws.add(fe);
-     const nl=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:sg>0?0x22dd55:0xff2a2a}));nl.position.set(sg*39.95,.1,23.2);ws.add(nl);}
-    const mkS=(list,x0,x1,chord,yy,hingeBack,ud)=>{const xm=(x0+x1)/2,grp=new THREE.Group();grp.rotation.order='YXZ';
-      grp.position.set(sg*xm,yy,zTE(xm)-hingeBack);grp.rotation.y=-sg*SW;
-      const bx=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,.16,chord),surf);bx.position.z=chord/2;grp.add(bx);
-      Object.assign(grp.userData,{hid:true,xm:xm*25,fk:FK},ud);ws.add(grp);list.push(grp);};
-    mkS(flapGroups,4.8,14.6,3.6,-.1,3.6,{fs:1});mkS(flapGroups,16,28.2,3.0,-.1,3.0,{fs:1});
-    mkS(ailGroups,31,38.8,2.4,-.05,2.4,{side:sg,aa:.55});
-    for(const [a,b] of [[6,11],[12,17],[18,23],[24,29.5]])mkS(spoilerGroups,a,b,2.2,.15,5.6,{side:-sg,neg:-1,amp:.75,by:.15});
-    for(const x of [7.5,13.5,19.5,25.5]){const cn=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),white);cn.scale.set(.34,.36,2.5);cn.position.set(sg*x,-.45,zTE(x)+.55);cn.rotation.y=-sg*SW*.5;ws.add(cn);}
-    for(const [xe,ey] of [[12.2,-3.84],[25.3,-4.5]]){const dl=-2.5-ey;
-      const eg=new THREE.Group(),k=.82;eg.position.set(sg*xe,ey,zLE(xe)-3.7);ws.add(eg);
-      const P=a=>a.map(p=>new THREE.Vector2(p[0],p[1]*k));
-      const cowl=[[1.42,2.4],[1.46,1.4],[1.50,.5],[1.60,.12],[1.70,0],[1.82,.22],[1.94,.7],[1.98,1.5],[1.96,2.6],[1.86,3.8],[1.68,4.8],[1.52,5.35],[1.46,5.5],[1.38,5.4],[1.3,4.8],[1.26,3.6],[1.3,2.6]];
-      eg.add(new THREE.Mesh(new THREE.LatheGeometry(P(cowl),40).rotateX(Math.PI/2),cowlM));
-      const core=[[1.02,2.6],[1.04,3.6],[.98,4.6],[.84,5.5],[.68,6.3],[.58,6.7],[.5,6.75],[.28,7.5],[0,8.0]];
-      eg.add(new THREE.Mesh(new THREE.LatheGeometry(P(core),28).rotateX(Math.PI/2),coreM));
-      const dk=new THREE.Mesh(new THREE.CylinderGeometry(1.47,1.47,.06,32).rotateX(Math.PI/2),darkM);dk.position.z=1.3*k;eg.add(dk);
-      const duct=new THREE.Mesh(new THREE.CylinderGeometry(1.34,1.34,.05,32).rotateX(Math.PI/2),darkM);duct.position.z=5.0*k;eg.add(duct);
-      const f=new THREE.Group();f.position.z=.95*k;
-      const bg=new THREE.BoxGeometry(.3,.95,.04);
-      for(let i=0;i<22;i++){const a=i/22*Math.PI*2,b=new THREE.Mesh(bg,fanM);b.position.set(-Math.sin(a)*.98,Math.cos(a)*.98,0);b.rotation.z=a;b.rotation.y=.5;f.add(b);}
-      const cone=new THREE.Mesh(new THREE.ConeGeometry(.5,.95,20),spM);cone.rotation.x=-Math.PI/2;cone.position.z=-.25;f.add(cone);
-      eg.add(f);spinFans.push(f);
-      eg.add(exShape([[.9,1.9+dl],[3.6,2.5+dl],[7.2,2.5+dl],[6.5,1.15]].map(p=>[p[0]*k,p[1]]),.55,.08,white));
-      const o=new THREE.Object3D();o.position.set(0,0,7.2*k);eg.add(o);engNodes.push(o);
-    }
-    /* المثبّت الأفقي والرافعات */
-    const hs=new THREE.Mesh(foilGeo(sg,[[1.2,26.2,33.4,.1],[8,29.8,35.2,.085],[15.2,33.5,37.3,.06]],18),surf);hs.position.y=1.1;M.add(hs);
-    {const eg=new THREE.Group();eg.rotation.order='YXZ';eg.position.set(sg*3.2,1.0,31.8);eg.rotation.y=-sg*.31;
-     const bx=new THREE.Mesh(new THREE.BoxGeometry(11.6,.14,1.8),surf);bx.position.set(sg*5.8,0,.9);eg.add(bx);eg.userData.neg=-1;eg.userData.hid=true;M.add(eg);elevGroups.push(eg);}
-  }
-  /* ---- الزعنفة والدفّة وبقية التفاصيل ---- */
-  {M.add(exShape([[14,2],[29,17.7],[33.2,17.7],[29.3,2.5],[29.3,2]],.42,.1,blue));
-   const o=new THREE.Group();o.position.set(0,2.5,29.3);o.rotation.x=.251;const rg=new THREE.Group();
-   rg.add(exShape([[0,0],[4.5,0],[1.6,15.7],[0,15.7]],.4,.08,blue));rg.userData.hid=false;o.add(rg);M.add(o);rudderG=rg;
-   const dc=document.createElement('canvas');dc.width=128;dc.height=640;const dg=dc.getContext('2d');
-   dg.fillStyle='#ffffff';dg.font='900 92px Arial Black, Arial, sans-serif';dg.textAlign='center';dg.textBaseline='middle';
-   'YAHYA'.split('').forEach((ch,i)=>dg.fillText(ch,64,64+i*128+4));
-   const dt=new THREE.CanvasTexture(dc);dt.anisotropy=4;
-   const dgm=new THREE.PlaneGeometry(2.0,10);
-   for(const sg of [1,-1]){const p=new THREE.Group();p.rotation.x=.54;p.position.set(sg*.36,9.6,25.8);
-     const m=new THREE.Mesh(dgm,new THREE.MeshBasicMaterial({map:dt,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.rotation.y=sg*Math.PI/2;p.add(m);M.add(p);}
-   const apu=new THREE.Mesh(new THREE.CylinderGeometry(.3,.42,.7,14).rotateX(Math.PI/2),darkM);apu.position.set(0,.4,36.1);M.add(apu);
-   const bf=new THREE.Mesh(new THREE.SphereGeometry(1,28,14),new THREE.MeshPhongMaterial({color:0xf0f3f6,shininess:50,side:THREE.DoubleSide}));bf.scale.set(3.3,1.5,9.8);bf.position.set(0,-3.5,3.8);M.add(bf);
-   const ant=(x,y,z,w,h,d,m)=>{const a=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||legM);a.position.set(x,y,z);M.add(a);};
-   ant(0,3.45,-14,.06,.55,1.0);ant(0,3.42,-1,.06,.5,.9);ant(0,-4.45,-10,.06,.5,.8);ant(.1,3.05,22,.3,.25,.5);
-   const bc=new THREE.MeshBasicMaterial({color:0xff2222});for(const y of [3.3,-4.35]){const b=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),bc);b.position.set(0,y,y>0?9:12);M.add(b);}
-  }
-  /* ---- العجلات: إطار بنقش وجدار جانبي مقوّس وطوق معدني، وساق هيدروليكية بتفاصيلها ---- */
-  const RW=1.065;
-  /* إطار عريض بجدار جانبي كبير وطوق صغير، نقش طولي */
-  const tp=[[.50,-.33],[.55,-.39],[.70,-.425],[.88,-.435],[.99,-.415],[1.035,-.36],[1.055,-.31]];
-  for(const gc of [-.17,0,.17]){tp.push([1.065,gc-.05],[1.065,gc-.03],[1.037,gc-.02],[1.037,gc+.02],[1.065,gc+.03],[1.065,gc+.05]);}
-  tp.push([1.055,.31],[1.035,.36],[.99,.415],[.88,.435],[.70,.425],[.55,.39],[.50,.33]);
-  const tG=new THREE.LatheGeometry(tp.map(p=>new THREE.Vector2(p[0],p[1])),44).rotateZ(Math.PI/2);
-  const wtc=document.createElement('canvas');wtc.width=wtc.height=256;
-  {const c=wtc.getContext('2d');c.fillStyle='#5a6068';c.beginPath();c.ellipse(128,128,128,128,0,0,Math.PI*2);c.fill();
-   const N=12;for(let i=0;i<N;i++){c.fillStyle=i%2?'#d2d7dd':'#4a4f56';c.beginPath();c.moveTo(128,128);c.arc(128,128,112,i/N*Math.PI*2,(i+1)/N*Math.PI*2);c.closePath();c.fill();}
-   c.fillStyle='#262a2e';c.beginPath();c.ellipse(128,128,30,30,0,0,Math.PI*2);c.fill();
-   c.fillStyle='#dfe3e8';c.beginPath();c.ellipse(128,128,22,22,0,0,Math.PI*2);c.fill();}
-  const stc=document.createElement('canvas');stc.width=stc.height=256;
-  {const c=stc.getContext('2d');c.fillStyle='#d9dde2';for(let i=0;i<8;i++){const a=i/8*Math.PI*2;c.save();c.translate(128,128);c.rotate(a);c.fillRect(-5,-122,10,34);c.restore();}}
-  const stM=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(stc),transparent:true,depthWrite:false});const stG=new THREE.CircleGeometry(.95,24).rotateY(Math.PI/2);
-  const wtx=new THREE.CanvasTexture(wtc);wtx.anisotropy=4;
-  const tyreM=new THREE.MeshPhongMaterial({color:0x1b1c1f,shininess:6,specular:0x1a1a1a}),rimM=new THREE.MeshPhongMaterial({map:wtx,shininess:70,specular:0x888888}),chromeM=new THREE.MeshPhongMaterial({color:0xdfe3e8,shininess:120,specular:0xffffff}),steelM=new THREE.MeshPhongMaterial({color:0x8b929a,shininess:50,specular:0x555555}),darkSteel=new THREE.MeshPhongMaterial({color:0x3a3f46,shininess:35}),brakeM=new THREE.MeshPhongMaterial({color:0x5b6168,shininess:30});
-  const dG=new THREE.CylinderGeometry(.5,.5,.02,28).rotateZ(Math.PI/2),capG=new THREE.CylinderGeometry(.27,.34,.34,20).rotateZ(Math.PI/2),brG=new THREE.CylinderGeometry(.46,.46,.16,24).rotateZ(Math.PI/2),cyl=(r0,r1,seg)=>new THREE.CylinderGeometry(r0,r1,1,seg);
-  const mkWheel=()=>{const wg=new THREE.Group();wg.add(new THREE.Mesh(tG,tyreM));
-    for(const sd of [1,-1]){const d=new THREE.Mesh(dG,rimM);d.position.x=sd*.43;wg.add(d);
-      const b=new THREE.Mesh(brG,brakeM);b.position.x=sd*.52;wg.add(b);const sw=new THREE.Mesh(stG,stM);sw.position.x=sd*.437;if(sd<0)sw.rotation.y=Math.PI;wg.add(sw);
-      const cp=new THREE.Mesh(capG,chromeM);cp.position.x=sd*(sd>0?.74:.64);if(sd<0)cp.scale.set(.8,.85,.85);cp.rotation.z=sd>0?0:Math.PI;wg.add(cp);}
-    return wg;};
-  const G1=cyl(.27,.27,18),G2=cyl(.18,.18,16),G3=cyl(.075,.075,8),G4=new THREE.BoxGeometry(1,1,1),GA=cyl(.2,.2,14).rotateZ(Math.PI/2),GP=cyl(.4,.4,20);
-  const piece=(g,m,sx,sy,sz,x,y,z,rx,rz)=>{const q=new THREE.Mesh(g,m);q.scale.set(sx,sy,sz);q.position.set(x,y,z);if(rx)q.rotation.x=rx;if(rz)q.rotation.z=rz;return q;};
-  const leg=(pv,wheels,len0)=>{const len=pv[1]+9.2-RW;const gr=new THREE.Group();gr.position.set(pv[0],pv[1],pv[2]);
-    gr.add(piece(G2,chromeM,1,len*.62,1,0,-len*.62,0));               /* المكبس اللامع */
-    gr.add(piece(G1,steelM,1,len*.46,1,0,-len*.23,0));                /* الغلاف الخارجي */
-    gr.add(piece(G1,darkSteel,1.12,.35,1.12,0,-len*.47,0));           /* طوق الوصل */
-    for(const k of [1,-1]){gr.add(piece(G4,darkSteel,.1,len*.2,.07,0,-len*.55,.34*k,.55*k));}   /* وصلتا العزم */
-    gr.add(piece(G4,darkSteel,.22,.5,.12,0,-len*.5,.5));
-    for(const sx of [1,-1])gr.add(piece(G3,darkSteel,1,len*.38,1,sx*.45,-len*.2,-.35,-.25,sx*-.45));   /* دعامات جانبية */
-    gr.add(piece(G3,chromeM,1.2,len*.4,1.2,0,-len*.17,-.72,-.55));    /* المثبّت الهيدروليكي */
-    const zs=[...new Set(wheels.map(w=>w[1]))],xs=wheels.map(w=>w[0]),xm=Math.max(...xs.map(Math.abs));
-    gr.add(piece(G4,darkSteel,.95,.45,.6,0,-len+.95,0));              /* شوكة المكبس */
-    gr.add(piece(GP,chromeM,.9,2*xm+.4,.9,0,-len+.5,0,0,Math.PI/2));  /* محور الدوران */
-    if(zs.length>1)gr.add(piece(G4,steelM,.55,.5,Math.max(...zs)-Math.min(...zs)+.8,0,-len+.3,(Math.max(...zs)+Math.min(...zs))/2));   /* عارضة العربة */
-    for(const z of zs)gr.add(piece(GA,chromeM,2*xm,1,1,0,-len,z));    /* المحاور */
-    for(const [dx,dz] of wheels){const w=mkWheel();w.position.set(dx,-len,dz);gr.add(w);spinWh.push({g:w,r:9.27});}
-    M.add(gr);return gr;};
-  noseGear=leg([0,-3.2,-29.5],[[-.7,0],[.7,0]],2.6);
-  {for(const sg of [1,-1]){const d=new THREE.Mesh(new THREE.BoxGeometry(.06,2.4,1.3),white);d.position.set(sg*1.5,-1.5,0);d.rotation.z=sg*.12;noseGear.add(d);}}
-  const W4=[[-.6,-1.3],[.6,-1.3],[-.6,1.3],[.6,1.3]],W6=[];for(const dz of [-2.6,0,2.6])for(const dx of [-.6,.6])W6.push([dx,dz]);
-  mainGearL=leg([-5.4,-3.2,4.5],W4,2.6);mainGearR=leg([5.4,-3.2,4.5],W4,2.6);
-  const bodyL=leg([-2.0,-3.6,10],W6,2.2),bodyR=leg([2.0,-3.6,10],W6,2.2);
-  plane.add(M);eyeLocal.set(0,4.5,-23.5);
-  animGear=function(gp){const v=gp>.03,s=Math.max(.001,gp);noseGear.visible=mainGearL.visible=mainGearR.visible=bodyL.visible=bodyR.visible=v;noseGear.scale.y=mainGearL.scale.y=mainGearR.scale.y=bodyL.scale.y=bodyR.scale.y=s;};
-}
-function setPlane(k){clearPlane();planeKind=k;if(k==='a380')buildA380();else loadGLBPlane(k==='blue'?'blue':null);try{localStorage.setItem('yahya-plane',k);}catch(e){}markPlane();}
-function markPlane(){const a=$('plA320'),d=$('plBlue'),e=$('plA380');if(a)a.classList.toggle('on',planeKind==='a320');if(d)d.classList.toggle('on',planeKind==='blue');if(e)e.classList.toggle('on',planeKind==='a380');}
-$('plA320').onclick=()=>setPlane('a320');$('plBlue').onclick=()=>setPlane('blue');$('plA380').onclick=()=>setPlane('a380');
-try{const pk=localStorage.getItem('yahya-plane');if(pk==='blue'||pk==='a380')setPlane(pk);else{if(pk&&pk!=='a320'){try{localStorage.setItem('yahya-plane','a320');}catch(e){}}markPlane();}}catch(e){markPlane();}
+
+/* الإيل-76: نموذج شحن جديد مبني بالكود من أبعاد تقريبية (الطول ٤٦.٦م، الجناح ٥٠.٥م) */
+
+function setPlane(k){clearPlane();planeKind=k;loadGLBPlane(k==='blue'?'blue':null);try{localStorage.setItem('yahya-plane',k);}catch(e){}markPlane();}
+function markPlane(){const a=$('plA320'),d=$('plBlue');if(a)a.classList.toggle('on',planeKind==='a320');if(d)d.classList.toggle('on',planeKind==='blue');}
+$('plA320').onclick=()=>setPlane('a320');$('plBlue').onclick=()=>setPlane('blue');
+try{const pk=localStorage.getItem('yahya-plane');if(pk==='blue')setPlane(pk);else{if(pk&&pk!=='a320'){try{localStorage.setItem('yahya-plane','a320');}catch(e){}}markPlane();}}catch(e){markPlane();}
 function sndUI(){
   const L=$('sndList');L.innerHTML='';
   const top=document.createElement('div');top.className='srow';
@@ -1346,11 +1172,14 @@ function engineFX(dt,fs){
   if(S.crashed||!engNodes.length||fs>4||!plane.visible)return;
   engAcc+=dt;const step=.045;if(engAcc<step)return;const n=Math.floor(engAcc/step);engAcc-=n*step;
   const cloud=!S.onGround&&inCloud(),agl=S.y-GEAR_H-terrainH(S.x,S.z),burn=S.throttle>.7&&S.v<150&&agl<400&&S.n1>.5;
-  if(!cloud&&!burn)return;
+  const vsp=engineFX._py!=null?(S.y-engineFX._py)/Math.max(dt,1e-3):0;engineFX._py=S.y;
+  const climbSmoke=!S.onGround&&!cloud&&S.throttle>.55&&S.n1>.5&&vsp>2.5;
+  if(!cloud&&!burn&&!climbSmoke)return;
   plane.updateMatrixWorld(true);
   for(const o of engNodes){o.getWorldPosition(_ev);
     if(cloud)fxSpawn(_ev.x+(Math.random()-.5)*2,_ev.y+(Math.random()-.5)*2,_ev.z+(Math.random()-.5)*2,0,.8,0,5,26,.5,3.2,0xffffff,false,0);
     if(burn){fxSpawn(_ev.x,_ev.y,_ev.z,0,0,0,3.2,8,.5,.35,0xffc94a,true,0);}
+    if(climbSmoke&&!burn)fxSpawn(_ev.x,_ev.y,_ev.z,(Math.random()-.5)*.6,.6,(Math.random()-.5)*.6,1.6,11,.32,1.8,0xe4e8ec,false,0);
   }
 }
 let apUiT=0,_ncT=0,_aglShown=false;const debris=[];let exploded=false,shakeT=0,fireT=0,fireP=null;
@@ -1468,7 +1297,8 @@ function lightsUpdate(t){
   const vis=plane.visible&&started&&!S.crashed;lightsG.visible=vis;if(!vis)return;
   if(lightsKind!==planeKind){lightsKind=planeKind;const T={a320:[[0,10.4,22.6],[0,-2.5,-2],[-21.3,.5,5.2],[21.3,.5,5.2],[0,6.4,23.5],[-21.3,.6,5.7],[21.3,.6,5.7]],
       a380s:[[0,6.1,5],[0,-2.4,-2],[-39.7,3.3,13],[39.7,3.3,13],[0,19.4,35.2],[-39.7,3.4,13.5],[39.7,3.4,13.5]]}[planeKind]||null;
-    if(T){[L_bTop,L_bBel,L_nL,L_nR,L_nT,L_sL,L_sR].forEach((l,i)=>l.position.set(T[i][0],T[i][1],T[i][2]));}}
+    const LS=1;
+    if(T){[L_bTop,L_bBel,L_nL,L_nR,L_nT,L_sL,L_sR].forEach((l,i)=>l.position.set(T[i][0]*LS,T[i][1]*LS,T[i][2]*LS));}}
   lightsG.position.copy(plane.position);lightsG.rotation.copy(plane.rotation);
   const n=1-dnF,k=.6+.4*n;
   const bp=t%1.3,bo=bp<.14?1:bp<.32?(1-(bp-.14)/.18)*.45:0;
@@ -1494,8 +1324,8 @@ const RIBC=[0xffffff,0x2f8cff,0xffd23c,0x2ee27a],RIBCSS=['#ffffff','#2f8cff','#f
 const ribQP=new Float32Array(RIB_MAX*2*3),ribQG=new THREE.BufferGeometry(),ribQI=new Uint32Array((RIB_MAX-1)*6);
 for(let i=0;i<RIB_MAX-1;i++){const a=2*i;ribQI.set([a,a+1,a+2,a+1,a+3,a+2],i*6);}
 ribQG.setAttribute('position',new THREE.BufferAttribute(ribQP,3));ribQG.setIndex(new THREE.BufferAttribute(ribQI,1));ribQG.setDrawRange(0,0);
-const ribQ=new THREE.Mesh(ribQG,new THREE.MeshBasicMaterial({color:0xc6ced6,transparent:true,opacity:.7,depthTest:false,side:THREE.DoubleSide}));ribQ.frustumCulled=false;ribQ.renderOrder=3;ribQ.visible=false;scene.add(ribQ);
-const ribbon=new THREE.Line(ribGeo,new THREE.LineBasicMaterial({color:0xc6ced6,transparent:true,opacity:.75,depthTest:false}));ribbon.frustumCulled=false;ribbon.renderOrder=3;scene.add(ribbon);
+const ribQ=new THREE.Mesh(ribQG,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthTest:false,side:THREE.DoubleSide}));ribQ.frustumCulled=false;ribQ.renderOrder=3;ribQ.visible=false;scene.add(ribQ);
+const ribbon=new THREE.Line(ribGeo,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:1,depthTest:false}));ribbon.frustumCulled=false;ribbon.renderOrder=3;scene.add(ribbon);
 function setupRoute(){
   const r=S.rt;routeSamples=[];for(let i=0;i<r.n;i++)routeSamples.push({x:r.x[i],z:r.z[i]});
   routePts=routeSamples;beam.position.set(S.dest.x,3000+S.dest.elev,S.dest.z);buildRouteTowns();
@@ -2152,8 +1982,7 @@ function elevStep(dt){
   $('eBub').setAttribute('transform','translate(0 '+elevBubA.toFixed(1)+')');$('eFill').setAttribute('y',(59+Math.min(0,elevBubA)).toFixed(1));$('eFill').setAttribute('height',Math.abs(elevBubA).toFixed(1));
   $('eBubC').setAttribute('fill',statCol||'hsl('+Math.round(120*(1-Math.abs(eShow)/6))+',85%,50%)');
 }
-let tSpdOn=false,tABl=0,tRevOn=false,_abArm=false,_tpT=0;
-$('bTools').onclick=()=>{document.body.classList.toggle('tools');$('bTools').classList.toggle('on',document.body.classList.contains('tools'));};
+let tSpdOn=false,tABl=0,tRevOn=false,_abArm=false;
 $('tSpd').onclick=()=>{tSpdOn=!tSpdOn;$('tSpd').classList.toggle('on',tSpdOn);toast(tSpdOn?'السبويلر مرفوع (فرامل هوائية)':'السبويلر مخفوض',1500);};
 $('tAB').onclick=()=>{tABl=(tABl+1)%4;$('tABt').textContent='آلية '+['٠','١','٢','٣'][tABl];$('tAB').classList.toggle('on',tABl>0);toast(tABl?'الفرملة الآلية تعمل بعد اللمس':'الفرملة الآلية موقفة',1600);};
 $('tRev').onclick=()=>{tRevOn=!tRevOn;$('tRev').classList.toggle('on',tRevOn);toast(tRevOn?'عكس الدفع مُفعَّل (على المدرج فقط)':'عكس الدفع موقف',1600);};
@@ -2167,48 +1996,6 @@ function vibTick(dt){
   if(S.onGround&&S.v>4){const k=Math.min(1,S.v/80);ms=8+12*k;gap=.17-.06*k;}
   else if(inCloud()){ms=10+Math.random()*16;gap=.12+Math.random()*.22;}
   if(ms>0){try{navigator.vibrate(Math.round(ms));}catch(e){}vibT=gap;}
-}
-function toolsTick(dt){
-  $('tSpd').classList.toggle('on',tSpdOn||(S.sbrk||0)>.05);
-  S.spdBrkOn=tSpdOn;S.autoBrk=tABl;S.rev=tRevOn;
-  if(!S.onGround&&S.y-GEAR_H-terrainH(S.x,S.z)>30)_abArm=true;
-  if(S.onGround&&S.v<3)_abArm=false;
-  S.abOn=tABl>0&&_abArm&&S.onGround;
-  if(S.rev&&S.onGround&&S.v<20&&S.v>0&&tRevOn&&_abArm===false){}
-  if(!document.body.classList.contains('tools'))return;
-  _tpT+=dt;if(_tpT<.1)return;_tpT=0;
-  const cv=$('tpCv'),g=cv.getContext('2d');if(!g)return;g.clearRect(0,0,280,150);
-  const mid=140;
-  g.fillStyle='#dfe6ee';g.strokeStyle='#8fa0b4';g.lineWidth=1;
-  g.beginPath();g.ellipse(mid,75,8,64,0,0,7);g.fill();g.stroke();
-  for(const sg of [-1,1]){g.beginPath();g.moveTo(mid+sg*7,58);g.lineTo(mid+sg*100,92);g.lineTo(mid+sg*100,101);g.lineTo(mid+sg*7,84);g.closePath();g.fill();g.stroke();
-    g.beginPath();g.moveTo(mid+sg*6,120);g.lineTo(mid+sg*34,132);g.lineTo(mid+sg*34,137);g.lineTo(mid+sg*6,132);g.closePath();g.fill();g.stroke();}
-  const part=(x,y,w,h,col,act,arrow,lab,lx,ly)=>{g.globalAlpha=.25+.75*Math.min(1,act);g.fillStyle=col;g.fillRect(x,y,w,h);g.globalAlpha=1;g.strokeStyle='#44566c';g.strokeRect(x,y,w,h);
-    if(act>.06){g.fillStyle='#111';g.font='bold 11px sans-serif';g.textAlign='center';g.fillText(arrow,x+w/2,y+h-1);}
-    if(lab){g.fillStyle='#fff';g.font='10px sans-serif';g.textAlign='center';g.fillText(lab,lx,ly);}};
-  const a=ctl.aS||0,e=ctl.eS||0,r=ctl.rS||0,fp=Math.min(1,S.flapPos/3);
-  // أيليرون: الأيمن لأعلى عند الميلان يمينًا
-  part(mid+66,100,30,6,'#b48ae8',Math.abs(a),a>0?'▲':'▼','',0,0);part(mid-96,100,30,6,'#b48ae8',Math.abs(a),a>0?'▼':'▲','',0,0);
-  // فلابس
-  part(mid+14,88,44,6,'#5fd1a8',fp,'▼','',0,0);part(mid-58,88,44,6,'#5fd1a8',fp,'▼','',0,0);
-  // سبويلر
-  let sp=0;for(const q of spoilerGroups)sp=Math.max(sp,q.userData.v||0);
-  const spR=Math.max(0,-1*a),spL=Math.max(0,a);const spv=Math.max(sp*.9,0);
-  part(mid+24,72,56,6,'#f08a6a',Math.max(spv,0),'▲','',0,0);part(mid-80,72,56,6,'#f08a6a',Math.max(spv,0),'▲','',0,0);
-  // مصعد
-  part(mid+8,126,26,5,'#f2d36b',Math.abs(e),e>0?'▲':'▼','',0,0);part(mid-34,126,26,5,'#f2d36b',Math.abs(e),e>0?'▲':'▼','',0,0);
-  // دفة
-  part(mid-5,128,10,14,'#ef8fb3',Math.abs(r),r>0?'▶':'◀','',0,0);
-  g.textAlign='center';g.fillStyle='#cfe0f2';g.font='10px sans-serif';
-  g.fillText('إيليرون',mid-80,116);g.fillText('إيليرون',mid+80,116);g.fillText('فلابس',mid+38,108-1);g.fillText('سبويلر',mid-56,68);g.fillText('مصعد',mid+22,148);g.fillText('دفة',mid,148);
-  // الرياح
-  const w=S.wind;let wt='الرياح: لا بيانات (حدّث الطقس من تبويب الرحلة)';
-  if(w){const sp2=Math.hypot(w.x,w.z),kmh=Math.round(sp2*3.6),al=w.x*Math.sin(S.psi)-w.z*Math.cos(S.psi),cr=w.x*Math.cos(S.psi)+w.z*Math.sin(S.psi);
-    const frm=(Math.atan2(-w.x,w.z)/D2R+360)%360,dirs=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'],dn=dirs[Math.round(frm/45)%8];
-    wt='الرياح: '+kmh+' كم/س من '+dn+' — '+(al>1?'خلفية ':al<-1?'أمامية ':'')+Math.round(Math.abs(al)*3.6)+' · جانبية '+Math.round(Math.abs(cr)*3.6);
-    const ang=Math.atan2(w.x,-w.z)-S.psi;g.save();g.translate(250,28);g.rotate(ang);g.strokeStyle='#7fd0ff';g.fillStyle='#7fd0ff';g.lineWidth=3;g.beginPath();g.moveTo(0,16);g.lineTo(0,-14);g.stroke();g.beginPath();g.moveTo(-7,-8);g.lineTo(0,-18);g.lineTo(7,-8);g.fill();g.restore();
-    g.fillStyle='#7fd0ff';g.font='10px sans-serif';g.textAlign='center';g.fillText('الرياح',250,56);}
-  $('tpWind').textContent=wt;
 }
 /* ---- تحديث الطقس والخريطة من تبويب الرحلة ---- */
 let mapBusy=false;
@@ -2503,7 +2290,7 @@ function frame(now){
     for(const c of clouds){const p=c.position;
       if(p.x-S.x>CR)p.x-=2*CR;else if(p.x-S.x<-CR)p.x+=2*CR;
       if(p.z-S.z>CR)p.z-=2*CR;else if(p.z-S.z<-CR)p.z+=2*CR;}
-    wxTick();deckTick(dt);rainTick(dt);toolsTick(dt);
+    wxTick();deckTick(dt);rainTick(dt);
     renderer.render(scene,camera);
     drawLabels();glareUpdate();
   }
