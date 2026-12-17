@@ -292,6 +292,11 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 #topMsg #navArrow{justify-content:center}
 #topMsg #toast{position:static!important;transform:none!important;display:none}
 #topMsg #toast.on{display:block!important}
+
+/* مربع أبيض طويل للتوجيهات من الشمس إلى أقصى اليسار، يظهر فقط عند وجود كتابة */
+#topMsg{left:6px!important;right:52px!important;top:98px!important;background:#fff!important;border:0!important;border-radius:0!important;padding:4px 10px!important;box-shadow:none!important;min-height:0}
+#topMsg #info span,#topMsg #navTxt,#topMsg #infoTxt,#topMsg #toast{color:#10202c!important;text-shadow:none!important}
+#topMsg #navArrow svg path{fill:#10202c!important;stroke:none!important}
 </style>
 </head>
 <body data-tab="fly"><div id="cover"><div class="cvT">YAHYA AIR</div><div class="cvS">جارٍ تجهيز المطار…</div></div>
@@ -2416,7 +2421,7 @@ const ok=Math.abs(diff)<60;g.style.display='block';{const c=$('hDst').parentElem
 g.textContent=(ok?'ابدأ النزول الآن · ':'')+'المطلوب '+Math.round(req)+' م · الفرق '+(diff>0?'+':'')+Math.round(diff)+' م';},300);})();
 
 /* التوجيهات تتبع صف الأزرار العلوي، فتقع تحته بين البوصلة والشمس على أي شاشة */
-(function(){const place=()=>{const tr=document.getElementById('topRow'),hd=document.getElementById('hud'),m=document.getElementById('topMsg');if(tr&&hd&&m){const a=tr.getBoundingClientRect(),b=hd.getBoundingClientRect();const low=Math.max(a.bottom,b.bottom);m.style.top=Math.max(low+3,150)+'px';}};setInterval(place,500);place();})();
+(function(){const place=()=>{const m=document.getElementById('topMsg');if(!m)return;const info=(document.getElementById('infoTxt')||{}).textContent||'';const nav=(document.getElementById('navTxt')||{}).textContent||'';const tEl=document.getElementById('toast');const tOn=!!(tEl&&tEl.classList.contains('on'));const has=info.trim()||nav.trim()||tOn;m.style.display=has?'flex':'none';};setInterval(place,300);place();})();
 </script>
 </body>
 </html>
