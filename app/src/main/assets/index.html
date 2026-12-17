@@ -271,7 +271,7 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 #topRow{top:62px!important}
 #topRow{flex-wrap:nowrap!important}#topRow button{padding:6px 4px!important;font-size:10.5px!important}#topRow #bAcc{min-width:0;text-align:center}
 /* شريط التوجيهات: خلفية رمادية شفافة خفيفة، كتابة بيضاء، حشوة مناسبة، وسطر واحد قدر الإمكان */
-#topMsg #info span,#info span,#topMsg #navArrow,#navArrow{background:rgba(150,158,168,.28)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);border-color:rgba(255,255,255,.5)!important;padding:3px 10px!important;width:fit-content;max-width:100%;white-space:normal}
+#topMsg #info span,#info span,#topMsg #navArrow,#navArrow{background:rgba(200,206,212,.14)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);border-color:rgba(255,255,255,.5)!important;padding:3px 10px!important;width:fit-content;max-width:100%;white-space:normal}
 #topMsg #info span,#topMsg #navArrow{font-size:11.5px;line-height:1.3;white-space:nowrap}
 #topMsg #info span{overflow-wrap:anywhere;white-space:normal}
 /* شريط نوع الخريطة: في أعلى الخريطة تحت لوحة المعلومات، نحيف ومتوسط */
@@ -2401,6 +2401,9 @@ if(dist>80000||cosA<Math.cos(12*D2R)||Math.abs(S.roll)>3*D2R){g.style.display='n
 const destG=terrainH(S.dest.x,S.dest.z);const h=S.y-GEAR_H-destG;const req=(dist/1000)*52;const diff=h-req;
 const ok=Math.abs(diff)<60;g.style.display='block';{const c=$('hDst').parentElement.getBoundingClientRect();g.style.left=c.left+'px';g.style.top=(c.bottom+3)+'px';g.style.transform='none';g.style.bottom='auto';g.style.width=c.width+'px';g.style.textAlign='center';g.style.whiteSpace='normal';}g.style.background=ok?'rgba(24,140,70,.88)':'rgba(8,14,22,.6)';
 g.textContent=(ok?'ابدأ النزول الآن · ':'')+'المطلوب '+Math.round(req)+' م · الفرق '+(diff>0?'+':'')+Math.round(diff)+' م';},300);})();
+
+/* التوجيهات تتبع صف الأزرار العلوي، فتقع تحته بين البوصلة والشمس على أي شاشة */
+(function(){const place=()=>{const tr=document.getElementById('topRow'),m=document.getElementById('topMsg');if(tr&&m){const r=tr.getBoundingClientRect();if(r.bottom>0)m.style.top=(r.bottom+8)+'px';}};setInterval(place,500);place();})();
 </script>
 </body>
 </html>
