@@ -1387,6 +1387,16 @@ $('bLn').onclick=()=>{ribHide=!ribHide;applyRibStyle();toast(ribHide?'خط ال�
 
 function updateRibbon(){
   if(!routeSamples.length||ribHide)return;
+  if(S.dest){
+    /* خط مستقيم من وسط الطائرة إلى المطار؛ يصبح أسود عندما تكون الطائرة على الاتجاه (ضمن 3°) */
+    const dx=S.dest.x,dz=S.dest.z,dTer=terrainH(dx,dz),y0=S.onGround?terrainH(S.x,S.z)+2:S.y;
+    ribPos[0]=S.x;ribPos[1]=y0;ribPos[2]=S.z;ribPos[3]=dx;ribPos[4]=dTer+30;ribPos[5]=dz;
+    ribGeo.attributes.position.needsUpdate=true;ribGeo.setDrawRange(0,2);
+    const rel=Math.abs(wrap(Math.atan2(dx-S.x,-(dz-S.z))-S.psi));
+    const onCourse=rel<3*D2R&&!S.onGround;
+    ribbon.material.color.setHex(onCourse?0x000000:RIBC[ribCol]);ribQ.visible=false;
+    return;
+  }
   const RS=routeSamples,RN=RS.length,nx=S.x+Math.sin(S.psi)*22,nz=S.z-Math.cos(S.psi)*22;
   let bi=0,bd=1e18;for(let i=0;i<RN;i++){const d=(RS[i].x-nx)**2+(RS[i].z-nz)**2;if(d<bd){bd=d;bi=i;}}
   let ja=bi,jb=bi;
