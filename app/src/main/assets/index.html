@@ -1082,7 +1082,7 @@ function buildGLBPlane(mat,V,S0p){
   for(const sg of [1,-1])for(const [a,b] of (A?[[300,420],[470,660],[780,1000]]:[0,1,2,3,4].map(i=>[300+i*70,300+i*70+64]))){
     const xm=(a+b)/2,zTE=-150-.4*(xo(xm)-175),g=new THREE.Group();g.rotation.order='YXZ';
     g.position.set(sg*xm,-37.5,zTE+86);g.rotation.y=sg*(A?Math.atan(.4/K):21.8*D2R);g.userData.side=sg;g.userData.xm=A?107+(xm-107)/K:xm;g.userData.by=-37.5;
-    const bx=new THREE.Mesh(new THREE.BoxGeometry(b-a-4,6,56),spMat);bx.position.z=-28;bx.position.y=3;g.add(bx);M.add(g);spoilerGroups.push(g);}
+    const bx=new THREE.Mesh(new THREE.BoxGeometry(b-a-4,2.8,40),spMat);bx.position.z=-20;g.add(bx);M.add(g);spoilerGroups.push(g);}
   const eZ=A?-D2:0,eW=A?360:270;
   for(const sg of [1,-1]){const g=new THREE.Group();g.position.set(sg*30,48,-722+eZ);const bx=new THREE.Mesh(new THREE.BoxGeometry(eW,5,30),surfMat);bx.position.set(sg*eW/2,0,-14);g.add(bx);M.add(g);elevGroups.push(g);}
   {const o=new THREE.Group();o.position.set(0,230,-838+eZ);o.rotation.x=-34.6*D2R;const g=new THREE.Group();const bx=new THREE.Mesh(new THREE.BoxGeometry(9,230,58),V?new THREE.MeshPhongMaterial({color:0x3259c2,shininess:25}):surfMat);bx.position.z=-29;g.add(bx);o.add(g);M.add(o);rudderG=g;}
