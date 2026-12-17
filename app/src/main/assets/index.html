@@ -2403,7 +2403,7 @@ const ok=Math.abs(diff)<60;g.style.display='block';{const c=$('hDst').parentElem
 g.textContent=(ok?'ابدأ النزول الآن · ':'')+'المطلوب '+Math.round(req)+' م · الفرق '+(diff>0?'+':'')+Math.round(diff)+' م';},300);})();
 
 /* التوجيهات تتبع صف الأزرار العلوي، فتقع تحته بين البوصلة والشمس على أي شاشة */
-(function(){const place=()=>{const tr=document.getElementById('topRow'),hd=document.getElementById('hud'),m=document.getElementById('topMsg');if(tr&&hd&&m){const a=tr.getBoundingClientRect(),b=hd.getBoundingClientRect();const low=Math.max(a.bottom,b.bottom);m.style.top=Math.max(low+8,150)+'px';}};setInterval(place,500);place();})();
+(function(){const place=()=>{const tr=document.getElementById('topRow'),hd=document.getElementById('hud'),m=document.getElementById('topMsg');if(tr&&hd&&m){const a=tr.getBoundingClientRect(),b=hd.getBoundingClientRect();const low=Math.max(a.bottom,b.bottom);m.style.top=Math.max(low+3,150)+'px';}};setInterval(place,500);place();})();
 </script>
 </body>
 </html>
