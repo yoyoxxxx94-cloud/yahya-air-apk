@@ -284,6 +284,14 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 #toast{position:static!important;transform:none!important;left:auto!important;top:auto!important;right:auto!important;max-width:100%!important;background:rgba(200,206,212,.14)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);font-size:11.5px!important;padding:3px 10px!important;border-radius:10px!important;opacity:1!important;margin-top:4px;text-align:center}
 #toast:not(.on){display:none!important}
 #toast.on{display:block!important}
+
+/* كل التوجيهات والتنبيهات في صندوق واحد طويل بين الشمس والبوصلة، حوافه مستقيمة */
+#topMsg{background:rgba(200,206,212,.14)!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:6px!important;padding:3px 8px!important;box-sizing:border-box;gap:0!important;min-height:30px;justify-content:center}
+#topMsg #info,#topMsg #navArrow,#topMsg #toast{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;width:100%!important;max-width:100%!important}
+#topMsg #info span,#topMsg #navArrow span,#topMsg #toast{background:none!important;border:0!important;padding:0!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);font-size:11.5px!important;line-height:1.3;text-align:center}
+#topMsg #navArrow{justify-content:center}
+#topMsg #toast{position:static!important;transform:none!important;display:none}
+#topMsg #toast.on{display:block!important}
 </style>
 </head>
 <body data-tab="fly"><div id="cover"><div class="cvT">YAHYA AIR</div><div class="cvS">جارٍ تجهيز المطار…</div></div>
