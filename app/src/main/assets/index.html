@@ -300,7 +300,9 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 #topMsg #navArrow svg path{fill:#fff!important;stroke:none!important}
 
 /* ===== لوحة التحكم الجديدة (NEW_CTL) ===== */
-#ctlNew{position:fixed;right:10px;bottom:70px;width:262px;height:206px;z-index:6;display:none;touch-action:manipulation}
+#ctlNew{position:fixed;right:8px;bottom:60px;width:262px;height:206px;z-index:6;display:none;touch-action:manipulation}
+body.clean:not(.sh-wheel) #ctlNew{display:none!important}
+body.clean #ctlNew{bottom:152px}
 body.newctl #ctlNew{display:block}
 body.newctl #wheel,body.newctl #pitchPanel{display:none!important}
 body:not([data-tab="fly"]) #ctlNew{display:none!important}
