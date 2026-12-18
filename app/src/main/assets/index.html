@@ -24,6 +24,7 @@ body:not([data-tab="fly"]) #dnBtn{display:none!important}
 body:not([data-tab="fly"]) #cldBtn{display:none!important}
 #topRow #cldBtn{position:static!important;width:40px!important;height:40px!important;border-radius:10px!important;padding:0!important;font-size:18px;line-height:1}
 #topRow #cldBtn.on{background:rgba(255,255,255,.4)!important}
+#topRow{gap:2px!important}#topRow #dnBtn,#topRow #cldBtn{width:34px!important;height:34px!important;min-width:34px!important;padding:0!important;flex:0 0 34px}#topRow button{font-size:10px!important}
 #info{position:fixed;top:98px;left:8px;right:8px;z-index:5;text-align:center;font-size:13px;pointer-events:none}
 #info{padding:0 52px;box-sizing:border-box}
 #info span{display:inline-block;background:rgba(8,14,22,.6);border-radius:8px;padding:4px 10px;max-width:100%}
@@ -1442,7 +1443,7 @@ function updateRibbon(){
     if(!ribArmed){ribbon.visible=false;ribQ.visible=false;return;}
     ribbon.visible=true;
     const dx=S.dest.x,dz=S.dest.z,dTer=terrainH(dx,dz),y0=S.onGround?terrainH(S.x,S.z)+2:S.y;
-    ribPos[0]=S.x;ribPos[1]=y0;ribPos[2]=S.z;ribPos[3]=dx;ribPos[4]=dTer+30;ribPos[5]=dz;
+    ribPos[0]=S.x+Math.sin(S.psi)*25;ribPos[1]=y0;ribPos[2]=S.z-Math.cos(S.psi)*25;ribPos[3]=dx;ribPos[4]=dTer+30;ribPos[5]=dz;
     ribGeo.attributes.position.needsUpdate=true;ribGeo.setDrawRange(0,2);
     const rel=Math.abs(wrap(Math.atan2(dx-S.x,-(dz-S.z))-S.psi));
     const onCourse=rel<3*D2R&&!S.onGround;
@@ -1751,7 +1752,7 @@ function rudStep(dt){
   $('rBubC').setAttribute('fill',statCol||'hsl('+Math.round(120*(1-Math.abs(rShow)/6))+',85%,50%)');
 }
 // any press on a control brings the camera back behind the plane
-let camCyc=0;const CAM_VIEWS=[0,-Math.PI/2,Math.PI/2];/* 0 خلف، -90 يمين، +90 يسار */$('camBtn').addEventListener('click',()=>{camCyc=(camCyc+1)%3;lookY=0;lookP=0;camAz=CAM_VIEWS[camCyc];camEl=.38;camD=72;});/* أيقونة خط الهبوط تظهر وتختفي مع الارتفاع والدركسون */setInterval(()=>{const vis=e=>{for(let n=e;n&&n!==document.body;n=n.parentElement){if(!n.isConnected)return false;const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)<.05||n.hidden)return false;}if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const on=vis($('pitchPanel'))&&(vis($('yokeBox'))||vis($('ctlNew')));const ln=$('bLn'),cb=$('camBtn');if(ln)ln.style.visibility=on?'visible':'hidden';if(cb)cb.style.visibility=on?'visible':'hidden';},150);
+let camCyc=0;const CAM_VIEWS=[0,-Math.PI/2,Math.PI/2];/* 0 خلف، -90 يمين، +90 يسار */$('camBtn').addEventListener('click',()=>{camCyc=(camCyc+1)%3;lookY=0;lookP=0;camAz=CAM_VIEWS[camCyc];camEl=.06;camD=72;});/* أيقونة خط الهبوط تظهر وتختفي مع الارتفاع والدركسون */setInterval(()=>{const vis=e=>{for(let n=e;n&&n!==document.body;n=n.parentElement){if(!n.isConnected)return false;const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)<.05||n.hidden)return false;}if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const on=vis($('pitchPanel'))&&(vis($('yokeBox'))||vis($('ctlNew')));const ln=$('bLn'),cb=$('camBtn');if(ln)ln.style.visibility=on?'visible':'hidden';if(cb)cb.style.visibility=on?'visible':'hidden';},150);
 
 function apLocked(){return !!(S.autoTO||S.apLand||(S.apRoute&&!S.onGround));}
 const altLbl=v=>v>0?'▲'+v:v<0?'▼'+(-v):'=';
@@ -2228,7 +2229,7 @@ function drawLabels(){
   for(const o of nearPl){
     _v3.set(o.x,o.y+25,o.z).project(camera);if(_v3.z>1||_v3.z<-1)continue;
     const sx=(_v3.x*.5+.5)*W,sy=(-_v3.y*.5+.5)*H;if(sx<20||sx>W-20||sy<70||sy>H-70)continue;
-    if(new THREE.Vector3(o.x,o.y+25,o.z).distanceTo(camera.position)>_pd&&Math.abs(sx-_pxs)<W*.2&&Math.abs(sy-_pys)<H*.16)continue;
+    if(plane.visible&&Math.abs(sx-_pxs)<W*.3&&Math.abs(sy-_pys)<H*.2)continue;
     const dk=o.d/1000,fs=dk<12?15:dk<30?13:11.5,al=dk<35?1:Math.max(.25,1-(dk-35)/30);
     lctx.font='700 '+fs+'px Tahoma,sans-serif';const tw=lctx.measureText(o.n).width;
     const rc=[sx-tw/2-3,sy-fs-2,tw+6,fs+14];let hit=false;for(const q of rects)if(rc[0]<q[0]+q[2]&&rc[0]+rc[2]>q[0]&&rc[1]<q[1]+q[3]&&rc[1]+rc[3]>q[1]){hit=true;break;}
@@ -2504,7 +2505,7 @@ g.textContent=(ok?'ابدأ النزول الآن · ':'')+'المطلوب '+Mat
 /* ===== NEW_CTL: لوحة الميلان والدوران والذيل والارتفاع ===== */
 var NEW_CTL=true;
 let ctlLv={b:0,y:0,p:0};
-function ctlApply(){const c=window.__ctl;c.S.bank=-ctlLv.b;c.setRud(ctlLv.y*2);c.setElev(ctlLv.p*3);}
+function ctlApply(){const c=window.__ctl;c.S.bank=-ctlLv.b;c.setRud(ctlLv.y===0?0:Math.sign(ctlLv.y)*[0,.25,1,2][Math.abs(ctlLv.y)]);c.setElev(ctlLv.p*3);}
 function ctlRefresh(){
   const set=(id,n)=>{const el=document.getElementById(id);if(!el)return;el.classList.toggle('act',n>0);[...el.querySelectorAll('.lv span')].forEach((sp,i)=>sp.classList.toggle('on',i<n));};
   const a=Math.abs;
