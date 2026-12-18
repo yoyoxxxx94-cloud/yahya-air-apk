@@ -298,6 +298,18 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 #topMsg #info span,#topMsg #navTxt,#topMsg #infoTxt,#topMsg #toast{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)!important;background:none!important;border:0!important}
 #topMsg #navArrow{background:none!important;border:0!important}
 #topMsg #navArrow svg path{fill:#fff!important;stroke:none!important}
+
+/* ===== لوحة التحكم الجديدة (NEW_CTL) ===== */
+#ctlNew{position:fixed;right:10px;bottom:70px;width:262px;height:206px;z-index:6;display:none;touch-action:manipulation}
+body.newctl #ctlNew{display:block}
+body.newctl #wheel,body.newctl #pitchPanel{display:none!important}
+body:not([data-tab="fly"]) #ctlNew{display:none!important}
+#ctlNew .cb{position:absolute;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.7);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:0;font-family:inherit;-webkit-tap-highlight-color:transparent}
+#ctlNew .cb.eq{border-color:#ffd23c;border-radius:6px}
+#ctlNew .lv{position:absolute;bottom:2px;left:0;right:0;display:flex;justify-content:center;gap:4px;font-size:9px;font-weight:700;color:#ff1f1f;pointer-events:none}
+#ctlNew .lv span{opacity:.35}
+#ctlNew .lv span.on{opacity:1}
+#ctlNew .bd{position:absolute;top:-7px;right:-7px;background:#fff;color:#ff1f1f;border-radius:50%;width:16px;height:16px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none}
 </style>
 </head>
 <body data-tab="fly"><div id="cover"><div class="cvT">YAHYA AIR</div><div class="cvS">جارٍ تجهيز المطار…</div></div>
@@ -319,6 +331,21 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 
 
 
+<div id="ctlNew">
+<button class="cb eq" id="cbEq" style="left:50%;top:0;transform:translateX(-50%);width:46px;height:26px"><svg width="18" height="18" viewBox="0 0 34 34"><line x1="5" y1="12" x2="29" y2="12" stroke="#ffd23c" stroke-width="4" stroke-linecap="round"/><line x1="5" y1="22" x2="29" y2="22" stroke="#ffd23c" stroke-width="4" stroke-linecap="round"/></svg><div class="bd">1</div></button>
+<div style="position:absolute;left:50%;top:34px;transform:translateX(-50%);display:flex;gap:4px">
+<button class="cb" id="cb2" style="position:relative;width:60px;height:40px;"><svg width="30" height="30" viewBox="0 0 100 100"><g transform="rotate(-20 50 50)"><path d="M50 19 C56 19 57 29 57 37 L57 45 L92 55 L92 61 L57 57 L57 71 L66 78 L66 82 L50 78 L34 82 L34 78 L43 71 L43 57 L8 61 L8 55 L43 45 L43 37 C43 29 44 19 50 19 Z" fill="#2f8cff"/></g></svg><div class="lv"><span>1</span><span>2</span><span>3</span></div><div class="bd">2</div></button>
+<button class="cb" id="cb3" style="position:relative;width:60px;height:40px;"><svg width="30" height="30" viewBox="0 0 100 100"><g transform="rotate(20 50 50)"><path d="M50 19 C56 19 57 29 57 37 L57 45 L92 55 L92 61 L57 57 L57 71 L66 78 L66 82 L50 78 L34 82 L34 78 L43 71 L43 57 L8 61 L8 55 L43 45 L43 37 C43 29 44 19 50 19 Z" fill="#2f8cff"/></g></svg><div class="lv"><span>1</span><span>2</span><span>3</span></div><div class="bd">3</div></button>
+</div>
+<div style="position:absolute;left:50%;top:82px;transform:translateX(-50%);display:flex;gap:4px">
+<button class="cb" id="cb4" style="position:relative;width:60px;height:40px;"><svg width="30" height="30" viewBox="0 0 100 100"><g transform="rotate(-20 50 50)"><path d="M50 19 C56 19 57 29 57 37 L57 45 L92 55 L92 61 L57 57 L57 71 L66 78 L66 82 L50 78 L34 82 L34 78 L43 71 L43 57 L8 61 L8 55 L43 45 L43 37 C43 29 44 19 50 19 Z" fill="#2f8cff"/></g><circle cx="60.9" cy="80.1" r="10" fill="#ffd23c"/></svg><div class="lv"><span>1</span><span>2</span><span>3</span></div><div class="bd">4</div></button>
+<button class="cb" id="cb5" style="position:relative;width:60px;height:40px;"><svg width="30" height="30" viewBox="0 0 100 100"><g transform="rotate(20 50 50)"><path d="M50 19 C56 19 57 29 57 37 L57 45 L92 55 L92 61 L57 57 L57 71 L66 78 L66 82 L50 78 L34 82 L34 78 L43 71 L43 57 L8 61 L8 55 L43 45 L43 37 C43 29 44 19 50 19 Z" fill="#2f8cff"/></g><circle cx="39.1" cy="80.1" r="10" fill="#ffd23c"/></svg><div class="lv"><span>1</span><span>2</span><span>3</span></div><div class="bd">5</div></button>
+</div>
+<div style="position:absolute;left:0;top:0;display:flex;flex-direction:column;gap:4px">
+<button class="cb" id="cb6" style="position:relative;width:44px;height:58px;"><svg width="32" height="26" viewBox="0 0 100 80"><g transform="rotate(-22 50 40)"><rect x="8" y="36" width="72" height="9" rx="4.5" fill="#2f8cff"/><path d="M48 36 L62 36 L56 52 L44 52 Z" fill="#2f8cff"/><path d="M14 40 L4 30 L10 30 L22 40 Z" fill="#2f8cff"/></g></svg><div class="lv"><span>1</span><span>2</span><span>3</span></div><div class="bd">6</div></button>
+<button class="cb" id="cb7" style="position:relative;width:44px;height:58px;"><svg width="32" height="26" viewBox="0 0 100 80"><g transform="rotate(22 50 40)"><rect x="8" y="36" width="72" height="9" rx="4.5" fill="#2f8cff"/><path d="M48 36 L62 36 L56 52 L44 52 Z" fill="#2f8cff"/><path d="M14 40 L4 30 L10 30 L22 40 Z" fill="#2f8cff"/></g></svg><div class="lv"><span>1</span><span>2</span><span>3</span></div><div class="bd">7</div></button>
+</div>
+</div>
 <div id="wheel"><div id="wcol"><div id="yokeBox"><svg viewBox="0 0 220 116"><g id="yRing"><line x1="20.6" y1="83.0" x2="13.9" y2="80.8" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="32.0" y="90.7" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(-72 32.0 86.7)">6</text><line x1="28.6" y1="65.0" x2="22.5" y2="61.5" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="39.0" y="75.0" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(-60 39.0 71.0)">5</text><line x1="40.1" y1="49.1" x2="34.9" y2="44.4" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="49.1" y="61.1" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(-48 49.1 57.1)">4</text><line x1="54.7" y1="36.0" x2="50.6" y2="30.3" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="61.8" y="49.7" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(-36 61.8 45.7)">3</text><line x1="71.8" y1="26.1" x2="68.9" y2="19.7" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="76.6" y="41.1" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(-24 76.6 37.1)">2</text><line x1="90.5" y1="20.1" x2="89.0" y2="13.2" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="93.0" y="35.8" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(-12 93.0 31.8)">1</text><line x1="110.0" y1="18.0" x2="110.0" y2="11.0" stroke="rgba(255,255,255,.8)" stroke-width="2.4"/><line x1="129.5" y1="20.1" x2="131.0" y2="13.2" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="127.0" y="35.8" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(12 127.0 31.8)">1</text><line x1="148.2" y1="26.1" x2="151.1" y2="19.7" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="143.4" y="41.1" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(24 143.4 37.1)">2</text><line x1="165.3" y1="36.0" x2="169.4" y2="30.3" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="158.2" y="49.7" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(36 158.2 45.7)">3</text><line x1="179.9" y1="49.1" x2="185.1" y2="44.4" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="170.9" y="61.1" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(48 170.9 57.1)">4</text><line x1="191.4" y1="65.0" x2="197.5" y2="61.5" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="181.0" y="75.0" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(60 181.0 71.0)">5</text><line x1="199.4" y1="83.0" x2="206.1" y2="80.8" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/><text x="188.0" y="90.7" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif" transform="rotate(72 188.0 86.7)">6</text><circle cx="110" cy="112" r="62" fill="rgba(30,40,52,.22)" stroke="rgba(255,255,255,.6)" stroke-width="8"/><path d="M110 54 V112 M52 112 H168" stroke="rgba(255,255,255,.5)" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="112" r="14" fill="rgba(40,50,60,.5)" stroke="rgba(255,255,255,.7)" stroke-width="3"/></g><path id="yArc" d="" fill="none" stroke="#2ecc71" stroke-width="7" opacity=".8"/><path id="yPtr" d="M101 1 L119 1 L110 13 Z" fill="#2ecc71" stroke="#fff" stroke-width="1.5"/></svg></div><div id="rudBox"><svg viewBox="0 0 150 34"><rect x="3" y="4" width="144" height="14" rx="7" fill="rgba(30,40,52,.28)" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/><line x1="9" y1="6" x2="9" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="9" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">6</text><line x1="20" y1="6" x2="20" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="20" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">5</text><line x1="31" y1="6" x2="31" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="31" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">4</text><line x1="42" y1="6" x2="42" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="42" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">3</text><line x1="53" y1="6" x2="53" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="53" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">2</text><line x1="64" y1="6" x2="64" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="64" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">1</text><line x1="75" y1="2" x2="75" y2="20" stroke="#fff" stroke-width="2.4"/><line x1="86" y1="6" x2="86" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="86" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">1</text><line x1="97" y1="6" x2="97" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="97" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">2</text><line x1="108" y1="6" x2="108" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="108" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">3</text><line x1="119" y1="6" x2="119" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="119" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">4</text><line x1="130" y1="6" x2="130" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="130" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">5</text><line x1="141" y1="6" x2="141" y2="16" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="141" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">6</text><rect id="rFill" x="75" y="4" width="0" height="14" fill="#2ecc71" opacity=".75"/><g id="rBub"><circle cx="75" cy="11" r="6" fill="#2ecc71" stroke="#fff" stroke-width="1.5" id="rBubC"/></g></svg></div></div><div id="elevBox"><svg viewBox="0 0 34 118"><rect x="3" y="3" width="14" height="112" rx="7" fill="rgba(30,40,52,.28)" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/><line x1="5" y1="8.0" x2="15" y2="8.0" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="11.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">6</text><line x1="5" y1="16.5" x2="15" y2="16.5" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="19.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">5</text><line x1="5" y1="25.0" x2="15" y2="25.0" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="28.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">4</text><line x1="5" y1="33.5" x2="15" y2="33.5" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="36.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">3</text><line x1="5" y1="42.0" x2="15" y2="42.0" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="45.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">2</text><line x1="5" y1="50.5" x2="15" y2="50.5" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="53.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">1</text><line x1="2" y1="59.0" x2="18" y2="59.0" stroke="#fff" stroke-width="2.4"/><line x1="5" y1="67.5" x2="15" y2="67.5" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="70.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">1</text><line x1="5" y1="76.0" x2="15" y2="76.0" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="79.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">2</text><line x1="5" y1="84.5" x2="15" y2="84.5" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="87.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">3</text><line x1="5" y1="93.0" x2="15" y2="93.0" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="96.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">4</text><line x1="5" y1="101.5" x2="15" y2="101.5" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="104.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">5</text><line x1="5" y1="110.0" x2="15" y2="110.0" stroke="rgba(255,255,255,.75)" stroke-width="1.3"/><text x="27" y="113.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Tahoma,sans-serif">6</text><rect id="eFill" x="3" y="59" width="14" height="0" fill="#2ecc71" opacity=".75"/><g id="eBub"><circle cx="10" cy="59" r="6" fill="#2ecc71" stroke="#fff" stroke-width="1.5" id="eBubC"/></g></svg></div></div>
 <div id="thr"><div id="thrFill" style="display:none"></div><div id="thrTxt" style="display:none"></div><div class="rTtl" id="thrTtl">السرعة</div><div class="tkCol" id="wSpd"><button class="tb up" data-d="up"></button><button class="hbtn" id="hSpdBtn">=</button><button class="tb dn" data-d="dn"></button></div></div>
 <div id="pitchPanel"><div class="rTtl">الارتفاع</div><div class="tkCol" id="wAlt"><button class="tb up" data-d="up"></button><button class="hbtn" id="hAltBtn">=</button><button class="tb dn" data-d="dn"></button></div><button id="pGear" class="on">عجلات ↓</button></div>
@@ -1681,7 +1708,7 @@ function yokeSync(){}
   const up=()=>{yokeDrag=false;yRet=0;};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
 })();
 function yokeStep(dt){
-  if(!yokeDrag&&S.bank!==0&&(S.onGround||yArr)){yRet+=dt;if(yRet>=1){yRet-=1;S.bank-=Math.sign(S.bank);}}
+  if(!NEW_CTL&&!yokeDrag&&S.bank!==0&&(S.onGround||yArr)){yRet+=dt;if(yRet>=1){yRet-=1;S.bank-=Math.sign(S.bank);}}
   if(S.bank!==yLastV){yLastV=S.bank;if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}}
   {const T=[0,5,10,15,20,26,32];
    if(apLocked()||S.onGround||S.crashed)S.bankDeg=0;
@@ -1703,7 +1730,7 @@ let rudV=0,rudDef=0,rudDrag=false,rudRet=0,rudLast=0,rudBubA=0;
 function rudStep(dt){
   if(apLocked()||S.crashed){rudV=0;rudDrag=false;}
   const df=rudV-rudDef;rudDef+=Math.sign(df)*Math.min(Math.abs(df),1.6*dt);
-  if(!rudDrag&&rudV!==0&&Math.abs(rudV-rudDef)<.05){rudRet+=dt;if(rudRet>=1){rudRet-=1;rudV-=Math.sign(rudV);}}
+  if(!NEW_CTL&&!rudDrag&&rudV!==0&&Math.abs(rudV-rudDef)<.05){rudRet+=dt;if(rudRet>=1){rudRet-=1;rudV-=Math.sign(rudV);}}
   if(rudV!==rudLast){rudLast=rudV;if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}}
   S.rud=rudDef/6;
   const rShow=apLocked()?Math.round(apBankLv*.5):rudV;rudBubA+=(rShow*11-rudBubA)*Math.min(1,dt*14);
@@ -2047,7 +2074,7 @@ let elevHold=0,elevV=0,elevDef=0,elevDrag=false,elevRet=0,elevLast=0,elevBubA=0;
 function elevStep(dt){
   if(apLocked()||S.crashed){elevV=0;elevDrag=false;}
   const df=elevV-elevDef;elevDef+=Math.sign(df)*Math.min(Math.abs(df),1.6*dt);
-  if(!elevDrag&&elevV!==0&&Math.abs(elevV-elevDef)<.05){elevRet+=dt;if(elevRet>=1){elevRet-=1;elevV-=Math.sign(elevV);}}
+  if(!NEW_CTL&&!elevDrag&&elevV!==0&&Math.abs(elevV-elevDef)<.05){elevRet+=dt;if(elevRet>=1){elevRet-=1;elevV-=Math.sign(elevV);}}
   if(elevV!==elevLast){elevLast=elevV;if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}}
   elevHold=elevDef/6;
   const eShow=apLocked()?clamp(Math.round(ctl.e*6),-6,6):elevV;elevBubA+=(eShow*-8.5-elevBubA)*Math.min(1,dt*14);
@@ -2457,6 +2484,34 @@ g.textContent=(ok?'ابدأ النزول الآن · ':'')+'المطلوب '+Mat
 
 /* التوجيهات تتبع صف الأزرار العلوي، فتقع تحته بين البوصلة والشمس على أي شاشة */
 (function(){const place=()=>{const m=document.getElementById('topMsg');if(!m)return;const info=(document.getElementById('infoTxt')||{}).textContent||'';const nav=(document.getElementById('navTxt')||{}).textContent||'';const tEl=document.getElementById('toast');const tOn=!!(tEl&&tEl.classList.contains('on'));const has=info.trim()||nav.trim()||tOn;m.style.display=has?'flex':'none';};setInterval(place,300);place();})();
+
+/* ===== NEW_CTL: لوحة الميلان والدوران والذيل والارتفاع ===== */
+var NEW_CTL=true;
+let ctlLv={b:0,y:0,p:0};
+function ctlApply(){S.bank=ctlLv.b*2;rudV=ctlLv.y*2;elevV=ctlLv.p*2;}
+function ctlRefresh(){
+  const set=(id,n)=>{const el=document.getElementById(id);if(!el)return;[...el.querySelectorAll('.lv span')].forEach((sp,i)=>sp.classList.toggle('on',i<n));};
+  const a=Math.abs;
+  set('cb2',ctlLv.b<0?a(ctlLv.b):0);set('cb3',ctlLv.b>0?a(ctlLv.b):0);
+  set('cb4',ctlLv.y>0?a(ctlLv.y):0);set('cb5',ctlLv.y<0?a(ctlLv.y):0);
+  set('cb6',ctlLv.p>0?a(ctlLv.p):0);set('cb7',ctlLv.p<0?a(ctlLv.p):0);
+}
+function ctlPress(axis,d){
+  ctlLv[axis]=Math.max(-3,Math.min(3,ctlLv[axis]+d));
+  ctlApply();ctlRefresh();
+  if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}
+}
+function ctlNewInit(){
+  if(!NEW_CTL)return;
+  document.body.classList.add('newctl');
+  const bind=(id,fn)=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('pointerdown',e=>{e.preventDefault();fn();});};
+  bind('cb2',()=>ctlPress('b',-1));bind('cb3',()=>ctlPress('b',1));
+  bind('cb4',()=>ctlPress('y',1));bind('cb5',()=>ctlPress('y',-1));
+  bind('cb6',()=>ctlPress('p',1));bind('cb7',()=>ctlPress('p',-1));
+  bind('cbEq',()=>{ctlLv={b:0,y:0,p:0};ctlApply();ctlRefresh();});
+  ctlRefresh();
+}
+(document.readyState==='loading')?document.addEventListener('DOMContentLoaded',ctlNewInit):ctlNewInit();
 </script>
 </body>
 </html>
