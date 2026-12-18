@@ -1383,12 +1383,25 @@ function applyRibStyle(){
   $('bLn').innerHTML=RIBICON;$('bLn').classList.toggle('on',!ribHide);if(!ribHide)updateRibbon();
 }
 $('bCt').onclick=()=>{showCt=!showCt;$('bCt').style.opacity=showCt?1:.45;$('bCt').textContent=showCt?'🏙':'🚫';toast(showCt?'أسماء المدن ظاهرة':'أسماء المدن مخفية',1600);};
-$('bLn').onclick=()=>{ribHide=!ribHide;applyRibStyle();toast(ribHide?'خط الهبوط مخفي':'خط الهبوط ظاهر',1300);};
+/* خط الهبوط يعمل فقط عندما تتجه الطائرة إلى المطار مباشرة ضمن 3° وتكون على بعد 50 كم أو أقل، ويبقى كذلك حتى تبتعد عن 6° أو 55 كم (لمنع الوميض) */
+let ribArmed=false;
+function ribArmCheck(){
+  if(!S.dest||!started||S.onGround||S.crashed){ribArmed=false;return;}
+  const dx=S.dest.x-S.x,dz=S.dest.z-S.z,dist=Math.hypot(dx,dz),rel=Math.abs(wrap(Math.atan2(dx,-dz)-S.psi));
+  if(!ribArmed){if(rel<3*D2R&&dist<=50000)ribArmed=true;}
+  else if(rel>6*D2R||dist>55000)ribArmed=false;
+}
+$('bLn').onclick=()=>{
+  if(ribHide&&!ribArmed){toast('يعمل فقط عندما تتجه الطائرة إلى المطار مباشرة ضمن 50 كم',2200);return;}
+  ribHide=!ribHide;applyRibStyle();toast(ribHide?'خط الهبوط مخفي':'خط الهبوط ظاهر',1300);};
 
 function updateRibbon(){
+  ribArmCheck();
   if(!routeSamples.length||ribHide)return;
   if(S.dest){
     /* خط مستقيم من وسط الطائرة إلى المطار؛ يصبح أسود عندما تكون الطائرة على الاتجاه (ضمن 3°) */
+    if(!ribArmed){ribbon.visible=false;ribQ.visible=false;return;}
+    ribbon.visible=true;
     const dx=S.dest.x,dz=S.dest.z,dTer=terrainH(dx,dz),y0=S.onGround?terrainH(S.x,S.z)+2:S.y;
     ribPos[0]=S.x;ribPos[1]=y0;ribPos[2]=S.z;ribPos[3]=dx;ribPos[4]=dTer+30;ribPos[5]=dz;
     ribGeo.attributes.position.needsUpdate=true;ribGeo.setDrawRange(0,2);
