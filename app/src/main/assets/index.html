@@ -307,7 +307,7 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 <div id="hud">
   <div class="cell"><b id="hSpd">0</b><i id="hKt">كم/س</i></div>
   <div class="cell"><b id="hAlt">0</b><i id="hAltL">ارتفاع</i></div>
- <div class="cell"><b id="hDst">0</b><i>للوجهة</i></div>
+ <div class="cell"><b id="hDst">0</b><i>للمطار</i></div>
   <div class="cell"><b id="hVs">0</b><i>رأسي</i></div>
   <div class="cell"><b id="hHdg">0</b><i>اتجاه</i></div>
   </div>
@@ -1388,11 +1388,11 @@ let ribArmed=false;
 function ribArmCheck(){
   if(!S.dest||!started||S.onGround||S.crashed){ribArmed=false;return;}
   const dx=S.dest.x-S.x,dz=S.dest.z-S.z,dist=Math.hypot(dx,dz),rel=Math.abs(wrap(Math.atan2(dx,-dz)-S.psi));
-  if(!ribArmed){if(rel<3*D2R&&dist<=50000)ribArmed=true;}
-  else if(rel>6*D2R||dist>55000)ribArmed=false;
+  if(!ribArmed){if(rel<3*D2R&&dist<=25000)ribArmed=true;}
+  else if(rel>6*D2R||dist>30000)ribArmed=false;
 }
 $('bLn').onclick=()=>{
-  if(ribHide&&!ribArmed){toast('يعمل فقط عندما تتجه الطائرة إلى المطار مباشرة ضمن 50 كم',2200);return;}
+  if(ribHide&&!ribArmed){toast('يعمل فقط عندما تتجه الطائرة إلى المطار مباشرة ضمن 25 كم',2200);return;}
   ribHide=!ribHide;applyRibStyle();toast(ribHide?'خط الهبوط مخفي':'خط الهبوط ظاهر',1300);};
 
 function updateRibbon(){
@@ -2257,6 +2257,17 @@ function hintText(){
     return '';
   }
   if(s.stall)return '⚠ السرعة منخفضة – زد السرعة ▲ أو خفّض الارتفاع';
+  if(!s.apLand&&!s.onGround&&!s.crashed&&s.dest){
+    /* قرب المطار (25 كم): توجيه واضح بالاتجاه — الارتفاع حسب زاوية الهبوط 3°، والسرعة حسب سرعة الاقتراب */
+    const dKm=Math.hypot(s.dest.x-s.x,s.dest.z-s.z)/1000;
+    if(dKm<=25){
+      const want=s.dest.elev+GEAR_H+dKm*1000*Math.tan(3*D2R),dh=s.y-want,dv=s.v*3.6-AL.ap;
+      const altTxt=dh>60?'▼ انزل ('+Math.round(dh)+' م فوق المسار)':dh<-60?'▲ ارفع ('+Math.round(-dh)+' م تحت المسار)':'';
+      const spdTxt=dv>12?'▼ خفّض السرعة ('+Math.round(dv)+' كم/س)':dv<-12?'▲ زد السرعة ('+Math.round(-dv)+' كم/س)':'';
+      if(!altTxt&&!spdTxt){hintGood=true;return '✓ الارتفاع والسرعة على المسار — تابع الهبوط';}
+      return [altTxt,spdTxt].filter(Boolean).join(' · ');
+    }
+  }
   if(!s.apRoute&&!s.apLand&&!s.onGround&&s.rt){
     const dH=remDH,agl=s.y-GEAR_H-terrainH(s.x,s.z),want=s.dest.elev+GEAR_H+24000*Math.tan(3*D2R)+250+Math.max(0,dH-2500)*Math.tan(2.8*D2R);
     if(s.gear&&agl>80&&agl<2000&&s.lvl>=3)return 'ارفع العجلات (زر عجلات)';
