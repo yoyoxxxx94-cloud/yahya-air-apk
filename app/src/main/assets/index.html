@@ -2485,9 +2485,12 @@ function frame(now){
   }
 }
 setWeather(0);
-startFlight(1,0);
+let __sv=null;try{__sv=JSON.parse(localStorage.getItem('yahya-flight')||'null');}catch(e){}
+if(__sv&&Date.now()-__sv.t<20*60000&&__sv.a&&__sv.b&&__sv.s){startFlight(__sv.a,__sv.b);const q=__sv.s;S.x=q.x;S.z=q.z;S.psi=q.psi;S.v=q.v;S.gamma=q.gamma||0;S.y=Math.max(q.alt,terrainH(q.x,q.z)+80);S.onGround=false;}
+else startFlight(1,0);
 loadWorld();
 started=true;camAz=0;
+setInterval(()=>{try{if(started&&S&&!S.crashed&&AIRPORTS.length>1)localStorage.setItem('yahya-flight',JSON.stringify({t:Date.now(),a:AIRPORTS[0],b:AIRPORTS[1],s:{x:S.x,alt:S.y,z:S.z,psi:S.psi,v:S.v,gamma:S.gamma||0}}));}catch(e){}},3000);
 const firstTouch=()=>{try{initAudio();if(AC&&AC.resume)AC.resume();}catch(e){}if(AC)document.removeEventListener('pointerdown',firstTouch,true);};document.addEventListener('pointerdown',firstTouch,true);
 requestAnimationFrame(frame);
 })();

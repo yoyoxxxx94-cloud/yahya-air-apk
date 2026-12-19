@@ -396,7 +396,7 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
 
 <div class="view" id="tripView">
   <div class="tcard">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="53" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="0" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
     <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><button class="pcard" id="plA320"><div style="width:96px;height:54px;border-radius:8px;background:#3a4650;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك الرمادية (A320)</b><small>الأصلية</small></div></button><button class="pcard" id="plBlue"><div style="width:96px;height:54px;border-radius:8px;background:#1d3f86;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك بيضاء وزرقاء (A320)</b><small>نفس المجسم بألوانه الأصلية</small></div></button>
     <div id="tripInfo"></div>
@@ -2491,9 +2491,12 @@ function frame(now){
   }
 }
 setWeather(0);
-startFlight(1,0);
+let __sv=null;try{__sv=JSON.parse(localStorage.getItem('yahya-flight')||'null');}catch(e){}
+if(__sv&&Date.now()-__sv.t<20*60000&&__sv.a&&__sv.b&&__sv.s){startFlight(__sv.a,__sv.b);const q=__sv.s;S.x=q.x;S.z=q.z;S.psi=q.psi;S.v=q.v;S.gamma=q.gamma||0;S.y=Math.max(q.alt,terrainH(q.x,q.z)+80);S.onGround=false;}
+else startFlight(1,0);
 loadWorld();
 started=true;camAz=0;
+setInterval(()=>{try{if(started&&S&&!S.crashed&&AIRPORTS.length>1)localStorage.setItem('yahya-flight',JSON.stringify({t:Date.now(),a:AIRPORTS[0],b:AIRPORTS[1],s:{x:S.x,alt:S.y,z:S.z,psi:S.psi,v:S.v,gamma:S.gamma||0}}));}catch(e){}},3000);
 const firstTouch=()=>{try{initAudio();if(AC&&AC.resume)AC.resume();}catch(e){}if(AC)document.removeEventListener('pointerdown',firstTouch,true);};document.addEventListener('pointerdown',firstTouch,true);
 requestAnimationFrame(frame);
 })();
