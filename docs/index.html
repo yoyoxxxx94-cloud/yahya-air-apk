@@ -212,7 +212,9 @@ body:not([data-tab="fly"]) #lblCv,body:not([data-tab="fly"]) #glare{display:none
 .srow .r{display:flex;gap:6px;flex-wrap:wrap}
 .srow .r button{flex:1 1 30%;padding:7px 2px;border:1px solid #456;border-radius:9px;background:#1b2b3c;color:#cfe;font-family:inherit;font-size:13px}
 .srow .r button.on{background:#1ea555;border-color:#a6f3c4;color:#fff;font-weight:700}
-#sndPanel .sdh{display:flex;justify-content:space-between;align-items:center}.rst{border:0;background:#2a3a4b;color:#cfe3f7;border-radius:8px;padding:3px 9px;font-size:12px}.sel.on{background:#1fa85a!important;border-color:#2ecf77!important;color:#fff}.sempty{font-size:12px;color:#7b8ea3;padding:2px 6px 6px}.sel.wide{width:100%;padding:8px}.pcard{display:flex;align-items:center;gap:10px;background:#12202e;border:2px solid #33475c;border-radius:12px;padding:8px;margin:6px 0;color:#fff;width:100%;text-align:right}.pcard.on{border-color:#2ecf77}.pcard img{width:96px;height:54px;object-fit:contain;background:#fff;border-radius:8px}.pcard b{display:block;font-size:15px}.pcard small{color:#9fb3c6;font-size:12px}
+#sndPanel .sdh{display:flex;justify-content:space-between;align-items:center}.rst{border:0;background:#2a3a4b;color:#cfe3f7;border-radius:8px;padding:3px 9px;font-size:12px}
+.rst.ok{background:#1fa85a;color:#fff;font-weight:700}
+.rst .ic{display:inline-block}.sel.on{background:#1fa85a!important;border-color:#2ecf77!important;color:#fff}.sempty{font-size:12px;color:#7b8ea3;padding:2px 6px 6px}.sel.wide{width:100%;padding:8px}.pcard{display:flex;align-items:center;gap:10px;background:#12202e;border:2px solid #33475c;border-radius:12px;padding:8px;margin:6px 0;color:#fff;width:100%;text-align:right}.pcard.on{border-color:#2ecf77}.pcard img{width:96px;height:54px;object-fit:contain;background:#fff;border-radius:8px}.pcard b{display:block;font-size:15px}.pcard small{color:#9fb3c6;font-size:12px}
 #cover{position:fixed;inset:0;z-index:999;background:linear-gradient(#0b1b2c,#16324d);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .9s;pointer-events:all}#cover.off{opacity:0;pointer-events:none}.cvT{font:800 34px/1.2 system-ui;letter-spacing:4px}.cvS{margin-top:14px;font:600 15px system-ui;opacity:.75}
 
 #thr,#pitchPanel{height:auto!important;width:80px!important;padding:3px!important;bottom:60px!important}
@@ -342,7 +344,7 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
   <div class="cell"><b id="hVs">0</b><i>رأسي</i></div>
   <div class="cell"><b id="hHdg">0</b><i>اتجاه</i></div>
   </div>
-<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">63</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">64</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
 <canvas id="miniMap" width="176" height="108" title="بوصلة المسار"></canvas>
 <div id="topMsg"><div id="info"><span id="infoTxt"></span></div><div id="navArrow"><svg viewBox="0 0 40 40"><path d="M20 3L35 33L20 26L5 33Z"/></svg><span id="navTxt"></span></div><div id="toast"></div></div>
 <canvas id="lblCv"></canvas><div id="sndPanel"><div class="sh"><b>أصوات تجريبية</b><button id="sndClose">✕</button></div><div class="sd">كل رقم يطابق برومبت. اضغط ▶ للاستماع ثم «تفعيل» (أخضر = شغّال)، ويُحفظ تلقائياً دون زر حفظ. ★ = اختياري الافتراضي. الأصوات الفارغة تنتظر ملفاتك.</div><div id="sndList"></div></div><div id="glare"></div>
@@ -400,7 +402,7 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
 
 <div class="view" id="tripView">
   <div class="tcard">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="63" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="64" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
     <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><button class="pcard" id="plA320"><div style="width:96px;height:54px;border-radius:8px;background:#3a4650;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك الرمادية (A320)</b><small>الأصلية</small></div></button><button class="pcard" id="plBlue"><div style="width:96px;height:54px;border-radius:8px;background:#1d3f86;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك بيضاء وزرقاء (A320)</b><small>نفس المجسم بألوانه الأصلية</small></div></button>
     <div id="tripInfo"></div>
@@ -1224,16 +1226,16 @@ function drawMini(now){
 function sndUI(){
   const L=$('sndList');L.innerHTML='';
   const top=document.createElement('div');top.className='srow';
-  const ra=document.createElement('button');ra.className='sel wide';ra.textContent='↺ إرجاع كل الأصوات للافتراضي';
-  ra.onclick=()=>{ra.style.transition='transform .5s';ra.style.transform='rotate(360deg)';setTimeout(()=>{sndSel=sndDef();sndSave();sndUI();toast('تم إرجاع الكل إلى الافتراضي',1800);},500);};top.appendChild(ra);L.appendChild(top);
+  const ra=document.createElement('button');ra.className='sel wide';ra.innerHTML='<span class="ic">↺</span> إرجاع كل الأصوات للافتراضي';
+  ra.onclick=()=>{const ic=ra.querySelector('.ic');if(ic){ic.style.transition='transform .5s';ic.style.transform='rotate(360deg)';}setTimeout(()=>{sndSel=sndDef();sndSave();sndUI();toast('تم إرجاع الكل إلى الافتراضي',1800);},ic?500:0);};top.appendChild(ra);L.appendChild(top);
   for(const sl of SLOTS){
     const h=document.createElement('div');h.className='sdh';const tt=document.createElement('span');tt.textContent=sl.t;h.appendChild(tt);
-    if(sl.o.length){const rb=document.createElement('button');rb.className='rst';rb.textContent='↺ الافتراضي';rb.onclick=()=>{rb.style.transition='transform .5s';rb.style.transform='rotate(360deg)';setTimeout(()=>{sndSel[sl.k]=sl.def;sndSave();sndUI();toast('تم',1500);},500);};h.appendChild(rb);}
+    if(sl.o.length){const isDef=sndSel[sl.k]===sl.def;const rb=document.createElement('button');rb.className='rst'+(isDef?' ok':'');rb.innerHTML=isDef?'✓ الافتراضي':'<span class="ic">↺</span> الافتراضي';rb.onclick=()=>{if(isDef){toast('هو الافتراضي بالفعل',1500);return;}const ic=rb.querySelector('.ic');if(ic){ic.style.transition='transform .5s';ic.style.transform='rotate(360deg)';}setTimeout(()=>{sndSel[sl.k]=sl.def;sndSave();sndUI();toast('تم',1500);},ic?500:0);};h.appendChild(rb);}
     L.appendChild(h);
     if(!sl.o.length){const e=document.createElement('div');e.className='sempty';e.textContent='لا يوجد صوت بعد — بانتظار ملفاتك';L.appendChild(e);continue;}
     sl.o.forEach((o,i)=>{const row=document.createElement('div');row.className='srow';
       const pk=sl.k+i,pb=document.createElement('button');pb.textContent=sndPrev===pk?'■':'▶';
-      pb.onclick=()=>{initAudio();if(sndPrev===pk){sndStop('prev',.2);sndPrev=null;}else{sndPrev=pk;sndStart('prev',sl.k,i,1);}sndUI();};
+      pb.onclick=()=>{initAudio();if(sndPrev===pk){sndStop('prev',.2);sndPrev=null;}else{sndPrev=pk;sndStart('prev',sl.k,i,1);}toast('حالة الصوت: '+(AC?AC.state:'غير مفعّل'),2000);sndUI();};
       const nm=document.createElement('span');nm.textContent=o.n+(sl.def===i?'  ★ الافتراضي':'');
       const on=sndSel[sl.k]===i,sel=document.createElement('button');sel.className='sel'+(on?' on':'');sel.textContent=on?'✓ مفعّل':'تفعيل';
       sel.onclick=()=>{sndSel[sl.k]=on?null:i;sndSave();sndUI();};
@@ -1845,12 +1847,12 @@ const sndSave=()=>{try{localStorage.setItem('yahya-snd11',JSON.stringify(sndSel)
 const sndPlay={},sndBufs={};let sndPrev=null;
 function sndBuf(id){
   if(!sndBufs[id]){const bin=atob(SNDB[id]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-    sndBufs[id]=new Promise((ok,no)=>{try{const p=AC.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no);}catch(e){no(e);}});}
+    sndBufs[id]=new Promise((ok,no0)=>{const no=e=>{toast('خطأ في الصوت: '+(e&&e.message||e),4000);no0(e);};try{const p=AC.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no);}catch(e){no(e);}});}
   return sndBufs[id];
 }
 const SND_TRIM={alm:.15,exp:.12};
 function sndStart(slot,role,idx,vol,fi){vol=(vol||1)*(SND_TRIM[slot]||1);
-  if(!AC||!RECS[role]||!RECS[role][idx])return;sndStop(slot,.12);
+  if(!AC){toast('الصوت لم يُفعَّل بعد: اضغط ▶ مرة أخرى',2500);return;}if(!RECS[role]||!RECS[role][idx])return;sndStop(slot,.12);
   const it=RECS[role][idx],h={g:AC.createGain(),tk:{},fi:fi!=null?fi:(it.fi||0)};sndPlay[slot]=h;
   h.g.gain.value=vol||1;h.g.connect(AC.destination);
   sndBuf(it.id).then(buf=>{
@@ -2574,7 +2576,7 @@ function ctlNewInit(){
 }
 (document.readyState==='loading')?document.addEventListener('DOMContentLoaded',ctlNewInit):ctlNewInit();
 </script>
-<script>(function(){const CUR=63;const b=document.getElementById('verBtn');if(!b)return;
+<script>(function(){const CUR=64;const b=document.getElementById('verBtn');if(!b)return;
 const say=m=>{if(typeof toast==='function')toast(m,2200);};
 b.onclick=async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
 if(j.build>CUR){say('يوجد تحديث '+j.build+'، جارٍ التنزيل…');location.href='./index.html?v='+j.build;}
