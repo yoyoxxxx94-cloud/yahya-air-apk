@@ -30,6 +30,8 @@ body:not([data-tab="fly"]) #dnBtn{display:none!important}
 body:not([data-tab="fly"]) #cldBtn{display:none!important}
 #topRow #cldBtn{position:static!important;width:40px!important;height:40px!important;border-radius:10px!important;padding:0!important;font-size:18px;line-height:1}
 #topRow #cldBtn.on{background:rgba(255,255,255,.4)!important}
+.nv{display:flex;align-items:center;justify-content:center;gap:4px;direction:ltr}
+.ar{display:inline-flex;align-items:center;width:12px;height:20px}
 #topRow #verBtn{position:static!important;width:auto!important;height:36px!important;min-width:36px!important;padding:0 6px!important;border-radius:10px!important;font-size:12px!important;background:rgba(70,120,170,.85)!important;border-color:rgba(255,255,255,.55)!important}
 body:not([data-tab="fly"]) #verBtn{display:none!important}
 #topRow{gap:2px!important}#topRow #dnBtn,#topRow #cldBtn{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;flex:0 0 36px;background:rgba(70,120,170,.85)!important;border-color:rgba(255,255,255,.55)!important}#topRow button{font-size:10px!important}
@@ -334,13 +336,13 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
 <div id="cockpit"><div class="pl"></div><div class="pr"></div><div class="dash"></div><canvas id="adi" width="208" height="208"></canvas></div>
 
 <div id="hud">
-  <div class="cell"><b id="hSpd">0</b><i id="hKt">كم/س</i></div>
-  <div class="cell"><b id="hAlt">0</b><i id="hAltL">ارتفاع</i></div>
+  <div class="cell"><div class="nv"><b id="hSpd">0</b><span class="ar" id="arSpd"></span></div><i id="hKt">كم/س</i></div>
+  <div class="cell"><div class="nv"><b id="hAlt">0</b><span class="ar" id="arAlt"></span></div><i id="hAltL">ارتفاع</i></div>
  <div class="cell"><b id="hDst">0</b><i>للمطار</i></div>
   <div class="cell"><b id="hVs">0</b><i>رأسي</i></div>
   <div class="cell"><b id="hHdg">0</b><i>اتجاه</i></div>
   </div>
-<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">55</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">56</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
 <canvas id="miniMap" width="176" height="108" title="بوصلة المسار"></canvas>
 <div id="topMsg"><div id="info"><span id="infoTxt"></span></div><div id="navArrow"><svg viewBox="0 0 40 40"><path d="M20 3L35 33L20 26L5 33Z"/></svg><span id="navTxt"></span></div><div id="toast"></div></div>
 <canvas id="lblCv"></canvas><div id="sndPanel"><div class="sh"><b>أصوات تجريبية</b><button id="sndClose">✕</button></div><div class="sd">كل رقم يطابق برومبت. اضغط ▶ للاستماع ثم «تفعيل» (أخضر = شغّال)، ويُحفظ تلقائياً دون زر حفظ. ★ = اختياري الافتراضي. الأصوات الفارغة تنتظر ملفاتك.</div><div id="sndList"></div></div><div id="glare"></div>
@@ -398,7 +400,7 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
 
 <div class="view" id="tripView">
   <div class="tcard">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="55" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="56" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
     <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><button class="pcard" id="plA320"><div style="width:96px;height:54px;border-radius:8px;background:#3a4650;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك الرمادية (A320)</b><small>الأصلية</small></div></button><button class="pcard" id="plBlue"><div style="width:96px;height:54px;border-radius:8px;background:#1d3f86;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك بيضاء وزرقاء (A320)</b><small>نفس المجسم بألوانه الأصلية</small></div></button>
     <div id="tripInfo"></div>
@@ -1524,7 +1526,7 @@ function startFlight(a,b){cvShow();
   if(typeof wxProject==='function'){wxProject();wxN=0;wxOn=false;S.wind=null;setTimeout(()=>wxUpdate(true),2500);}
   setupRoute();addPassAirports();projectAirports();buildAirports();updateTiles();updateRibbon();
   $('crash').classList.remove('on');exploded=false;fxClear();fireT=0;plane.visible=view!=='cockpit';
-  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camCyc=0;camAz=0;camEl=.06;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
+  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camCyc=0;camAz=0;camEl=.22;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
   nearPl=[];nearT=9;
   AL={vr:240+Math.random()*38,v2:262+Math.random()*13,ap:250+Math.random()*18,alt:900+Math.random()*200,t:0,f:{}};
   refreshUI();buildMapRoute();
@@ -1763,7 +1765,7 @@ function rudStep(dt){
   $('rBubC').setAttribute('fill',statCol||'hsl('+Math.round(120*(1-Math.abs(rShow)/6))+',85%,50%)');
 }
 // any press on a control brings the camera back behind the plane
-let camCyc=0;const CAM_VIEWS=[0,-Math.PI/2,Math.PI/2];/* 0 خلف، -90 يمين، +90 يسار */$('camBtn').addEventListener('click',()=>{camCyc=(camCyc+1)%3;lookY=0;lookP=0;camAz=CAM_VIEWS[camCyc];camEl=.06;camD=72;});/* أيقونة خط الهبوط تظهر وتختفي مع الارتفاع والدركسون */setInterval(()=>{const vis=e=>{for(let n=e;n&&n!==document.body;n=n.parentElement){if(!n.isConnected)return false;const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)<.05||n.hidden)return false;}if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const on=vis($('pitchPanel'))&&(vis($('yokeBox'))||vis($('ctlNew')));const ln=$('bLn'),cb=$('camBtn');if(ln)ln.style.visibility=on?'visible':'hidden';if(cb)cb.style.visibility=on?'visible':'hidden';},150);
+let camCyc=0;const CAM_VIEWS=[0,-Math.PI/2,Math.PI/2];/* 0 خلف، -90 يمين، +90 يسار */$('camBtn').addEventListener('click',()=>{camCyc=(camCyc+1)%3;lookY=0;lookP=0;camAz=CAM_VIEWS[camCyc];camEl=.22;camD=72;});/* أيقونة خط الهبوط تظهر وتختفي مع الارتفاع والدركسون */setInterval(()=>{const vis=e=>{for(let n=e;n&&n!==document.body;n=n.parentElement){if(!n.isConnected)return false;const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||parseFloat(cs.opacity)<.05||n.hidden)return false;}if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const on=vis($('pitchPanel'))&&(vis($('yokeBox'))||vis($('ctlNew')));const ln=$('bLn'),cb=$('camBtn');if(ln)ln.style.visibility=on?'visible':'hidden';if(cb)cb.style.visibility=on?'visible':'hidden';},150);
 
 function apLocked(){return !!(S.autoTO||S.apLand||(S.apRoute&&!S.onGround));}
 const altLbl=v=>v>0?'▲'+v:v<0?'▼'+(-v):'=';
@@ -2274,6 +2276,8 @@ function resize(){lblCv.width=innerWidth;lblCv.height=innerHeight;const w=innerW
 addEventListener('resize',resize);resize();
 let hintGood=false,remDH=1e9;
 const STC={b:['#2f8cff','rgba(47,140,255,.28)'],o:['#ff9a1f','rgba(255,154,31,.30)'],r:['#ff3b30','rgba(255,59,48,.34)']};
+const ARW={dn:'<svg viewBox="0 0 16 26" width="12" height="20"><path d="M8 2 L8 22" stroke="#ff8a1f" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 17.5 L8 23 L12.5 17.5" fill="none" stroke="#ff8a1f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',up:'<svg viewBox="0 0 16 26" width="12" height="20"><path d="M8 24 L8 4" stroke="#ff4d4d" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 8.5 L8 3 L12.5 8.5" fill="none" stroke="#ff4d4d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+function setArrow(id,d){const el=document.getElementById(id);if(el)el.innerHTML=d?ARW[d]:'';}
 function setCell(id,k){const c=$(id).parentNode;if(!k){c.style.borderColor='';c.style.background='';c.style.borderWidth='';return;}c.style.borderColor=STC[k][0];c.style.background=STC[k][1];c.style.borderWidth='2px';}
 let chT=0,chPrev=0;
 function chime(l){if(!AC||paused||sndSel.chm==null)return;sndStart('chm','chm',sndSel.chm,l===2?1:.65);}
@@ -2283,6 +2287,9 @@ function dispAlt(){
   return Math.max(0,a-off);
 }
 function hudStatus(){
+  let dirA='',dirS='';
+  if(started&&!S.onGround&&!S.crashed&&S.dest&&!S.apLand){const dK=Math.hypot(S.dest.x-S.x,S.dest.z-S.z)/1000;if(dK<=60){const want=S.dest.elev+GEAR_H+dK*1000*Math.tan(3*D2R),dh=S.y-want;if(dh>60)dirA='dn';else if(dh<-60)dirA='up';const dv=S.v*3.6-AL.ap;if(dv>12)dirS='dn';else if(dv<-12)dirS='up';}}
+  setArrow('arAlt',dirA);setArrow('arSpd',dirS);
   if(!started||S.onGround||S.crashed){setCell('hSpd',0);setCell('hAlt',0);chPrev=0;return;}
   const agl=S.y-GEAR_H-terrainH(S.x,S.z),dH=S.rt?remDH:1e9,app=!S.apRoute&&!S.apLand&&dH<70000;
   const vs=[74,68,62,56][clamp(S.flaps|0,0,3)];let sk='b';
@@ -2315,7 +2322,7 @@ function hintText(){
   if(!s.apLand&&!s.onGround&&!s.crashed&&s.dest){
     /* قرب المطار (25 كم): توجيه واضح بالاتجاه — الارتفاع حسب زاوية الهبوط 3°، والسرعة حسب سرعة الاقتراب */
     const dKm=Math.hypot(s.dest.x-s.x,s.dest.z-s.z)/1000;
-    if(dKm<=25){
+    if(dKm<=60){
       const want=s.dest.elev+GEAR_H+dKm*1000*Math.tan(3*D2R),dh=s.y-want,dv=s.v*3.6-AL.ap;
       const altTxt=dh>60?'▼ انزل ('+Math.round(dh)+' م فوق المسار)':dh<-60?'▲ ارفع ('+Math.round(-dh)+' م تحت المسار)':'';
       const spdTxt=dv>12?'▼ خفّض السرعة ('+Math.round(dv)+' كم/س)':dv<-12?'▲ زد السرعة ('+Math.round(-dv)+' كم/س)':'';
@@ -2555,7 +2562,7 @@ function ctlNewInit(){
 }
 (document.readyState==='loading')?document.addEventListener('DOMContentLoaded',ctlNewInit):ctlNewInit();
 </script>
-<script>(function(){const CUR=55;const b=document.getElementById('verBtn');if(!b)return;
+<script>(function(){const CUR=56;const b=document.getElementById('verBtn');if(!b)return;
 const say=m=>{if(typeof toast==='function')toast(m,2200);};
 b.onclick=async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
 if(j.build>CUR){say('يوجد تحديث '+j.build+'، جارٍ التنزيل…');location.href='./index.html?v='+j.build;}
