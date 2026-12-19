@@ -1177,7 +1177,10 @@ function loadGLBPlane(V,S0p){
   }catch(e){console.error(e);for(const c of [...plane.children])plane.remove(c);flapGroups.length=0;spoilerGroups.length=0;ailGroups.length=0;elevGroups.length=0;engNodes.length=0;rudderG=null;buildPlaneFallback();}
 }
 
-loadGLBPlane();
+loadGLBPlane(localStorage.getItem('yahya-plane')==='blue');
+function setPlaneSkin(k){try{localStorage.setItem('yahya-plane',k);}catch(e){}clearPlane();loadGLBPlane(k==='blue');toast(k==='blue'?'الطائرة البيضاء والزرقاء':'الطائرة الرمادية',1400);}
+$('plA320').onclick=()=>setPlaneSkin('grey');
+$('plBlue').onclick=()=>setPlaneSkin('blue');
 
 /* ---------- الطائرة الثانية: إيرباص A380 (مجسم برمجي) ---------- */
 const wingFlexGroups=[];let planeKind='a320';
@@ -1519,7 +1522,7 @@ function startFlight(a,b){cvShow();
   if(typeof wxProject==='function'){wxProject();wxN=0;wxOn=false;S.wind=null;setTimeout(()=>wxUpdate(true),2500);}
   setupRoute();addPassAirports();projectAirports();buildAirports();updateTiles();updateRibbon();
   $('crash').classList.remove('on');exploded=false;fxClear();fireT=0;plane.visible=view!=='cockpit';
-  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camCyc=0;camAz=0;camEl=.13;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
+  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camCyc=0;camAz=0;camEl=.06;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
   nearPl=[];nearT=9;
   AL={vr:240+Math.random()*38,v2:262+Math.random()*13,ap:250+Math.random()*18,alt:900+Math.random()*200,t:0,f:{}};
   refreshUI();buildMapRoute();

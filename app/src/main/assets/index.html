@@ -24,7 +24,7 @@ body:not([data-tab="fly"]) #dnBtn{display:none!important}
 body:not([data-tab="fly"]) #cldBtn{display:none!important}
 #topRow #cldBtn{position:static!important;width:40px!important;height:40px!important;border-radius:10px!important;padding:0!important;font-size:18px;line-height:1}
 #topRow #cldBtn.on{background:rgba(255,255,255,.4)!important}
-#topRow{gap:2px!important}#topRow #dnBtn,#topRow #cldBtn{width:34px!important;height:34px!important;min-width:34px!important;padding:0!important;flex:0 0 34px}#topRow button{font-size:10px!important}
+#topRow{gap:2px!important}#topRow #dnBtn,#topRow #cldBtn{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;flex:0 0 36px;background:rgba(70,120,170,.85)!important;border-color:rgba(255,255,255,.55)!important}#topRow button{font-size:10px!important}
 #info{position:fixed;top:98px;left:8px;right:8px;z-index:5;text-align:center;font-size:13px;pointer-events:none}
 #info{padding:0 52px;box-sizing:border-box}
 #info span{display:inline-block;background:rgba(8,14,22,.6);border-radius:8px;padding:4px 10px;max-width:100%}
@@ -273,7 +273,7 @@ body[data-tab="trip"] #tripView{overflow:hidden}
 #hud b{font-size:14px!important;line-height:1.1!important}
 #hud .cell{padding:3px 4px!important}
 /* الأزرار العلوية: عرض ثابت لزر التسريع حتى لا ينزل إلى سطر ثانٍ */
-#topRow{top:50px!important}
+#topRow{top:55px!important}
 #topRow{flex-wrap:nowrap!important}#topRow button{padding:6px 4px!important;font-size:10.5px!important}#topRow #bAcc{min-width:0;text-align:center}
 /* شريط التوجيهات: خلفية رمادية شفافة خفيفة، كتابة بيضاء، حشوة مناسبة، وسطر واحد قدر الإمكان */
 #topMsg #info span,#info span,#topMsg #navArrow,#navArrow{background:rgba(200,206,212,.14)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);border-color:rgba(255,255,255,.5)!important;padding:3px 10px!important;width:fit-content;max-width:100%;white-space:normal}
@@ -1171,7 +1171,10 @@ function loadGLBPlane(V,S0p){
   }catch(e){console.error(e);for(const c of [...plane.children])plane.remove(c);flapGroups.length=0;spoilerGroups.length=0;ailGroups.length=0;elevGroups.length=0;engNodes.length=0;rudderG=null;buildPlaneFallback();}
 }
 
-loadGLBPlane();
+loadGLBPlane(localStorage.getItem('yahya-plane')==='blue');
+function setPlaneSkin(k){try{localStorage.setItem('yahya-plane',k);}catch(e){}clearPlane();loadGLBPlane(k==='blue');toast(k==='blue'?'الطائرة البيضاء والزرقاء':'الطائرة الرمادية',1400);}
+$('plA320').onclick=()=>setPlaneSkin('grey');
+$('plBlue').onclick=()=>setPlaneSkin('blue');
 
 /* ---------- الطائرة الثانية: إيرباص A380 (مجسم برمجي) ---------- */
 const wingFlexGroups=[];let planeKind='a320';
@@ -1513,7 +1516,7 @@ function startFlight(a,b){cvShow();
   if(typeof wxProject==='function'){wxProject();wxN=0;wxOn=false;S.wind=null;setTimeout(()=>wxUpdate(true),2500);}
   setupRoute();addPassAirports();projectAirports();buildAirports();updateTiles();updateRibbon();
   $('crash').classList.remove('on');exploded=false;fxClear();fireT=0;plane.visible=view!=='cockpit';
-  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camCyc=0;camAz=0;camEl=.13;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
+  accHinted=false;spdLvl=0;if(accOn||accWant)accStop();camCyc=0;camAz=0;camEl=.06;camPsi=S.psi;tripStart=Date.now();trail=[];mapT=-9;
   nearPl=[];nearT=9;
   AL={vr:240+Math.random()*38,v2:262+Math.random()*13,ap:250+Math.random()*18,alt:900+Math.random()*200,t:0,f:{}};
   refreshUI();buildMapRoute();
