@@ -1,4 +1,5 @@
-const C='yahya-air-v2';
+const C='yahya-air-v3';
+const STATIC=/cdnjs\.cloudflare\.com|davidmegginson\.github\.io/;
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
@@ -12,9 +13,22 @@ self.addEventListener('fetch',e=>{
   if(req.method!=='GET')return;
   const url=new URL(req.url);
   if(url.protocol!=='http:'&&url.protocol!=='https:')return;
-  // بيانات حيّة لا تُخزَّن: الطقس والبحث عن الأماكن وفحص النسخة
   if(/open-meteo|overpass|version\.json/.test(url.href))return;
   const isNav=req.mode==='navigate';
+  // مكتبات ومجالات ثابتة: من الكاش مباشرة دون انتظار الشبكة
+  if(STATIC.test(url.href)){
+    e.respondWith((async()=>{
+      const hit=await caches.match(req,{ignoreSearch:true});
+      if(hit)return hit;
+      try{
+        const res=await fetch(req);
+        if(res&&(res.ok||res.type==='opaque')){const copy=res.clone();caches.open(C).then(c=>c.put(req,copy)).catch(()=>{});}
+        return res;
+      }catch(err){return Response.error();}
+    })());
+    return;
+  }
+  // بقية الملفات: الشبكة أولاً، ثم الكاش عند انقطاع الإنترنت
   e.respondWith((async()=>{
     try{
       const res=await fetch(req);
