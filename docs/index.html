@@ -347,7 +347,7 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
   <div class="cell"><b id="hVs">0</b><i>رأسي</i></div>
   <div class="cell"><b id="hHdg">0</b><i>اتجاه</i></div>
   </div>
-<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">104</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">105</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
 <canvas id="miniMap" width="176" height="108" title="بوصلة المسار"></canvas>
 <div id="topMsg"><div id="info"><span id="infoTxt"></span></div><div id="navArrow"><svg viewBox="0 0 40 40"><path d="M20 3L35 33L20 26L5 33Z"/></svg><span id="navTxt"></span></div><div id="toast"></div></div>
 <canvas id="lblCv"></canvas><div id="sndPanel"><div class="sh"><b>أصوات تجريبية</b><button id="sndClose">✕</button></div><div class="sd">كل رقم يطابق برومبت. اضغط ▶ للاستماع ثم «تفعيل» (أخضر = شغّال)، ويُحفظ تلقائياً دون زر حفظ. ★ = اختياري الافتراضي. الأصوات الفارغة تنتظر ملفاتك.</div><div id="sndList"></div></div><div id="glare"></div>
@@ -405,7 +405,7 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
 
 <div class="view" id="tripView">
   <div class="tcard">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="104" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="105" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
     <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><button class="pcard" id="plA320"><div style="width:96px;height:54px;border-radius:8px;background:#3a4650;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك الرمادية (A320)</b><small>الأصلية</small></div></button><button class="pcard" id="plBlue"><div style="width:96px;height:54px;border-radius:8px;background:#1d3f86;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك بيضاء وزرقاء (A320)</b><small>نفس المجسم بألوانه الأصلية</small></div></button>
     <div id="tripInfo"></div>
@@ -1813,7 +1813,7 @@ function apCmd(){const o={a:0,s:0};if(!apLocked()||S.crashed||(S.onGround&&!S.au
   if(S.autoTO){const dh=S.targetAlt-S.y,f=Math.abs(dh)*3.28084;if(Math.abs(dh)>15.24)o.a=Math.sign(dh)*(f>3000?3:f>1000?2:1);if(S.v*3.6<300)o.s=3;return o;}
   if(!S.apRoute&&!S.apLand)return o;
   if(S.apWantY!=null){const dh=S.apWantY-S.y,f=Math.abs(dh)*3.28084;if(Math.abs(dh)>15.24)o.a=Math.sign(dh)*(f>3000?3:f>1000?2:1);}
-  if(S.apRoute&&S.apTgtV){const dv=(S.apTgtV-S.v)*3.6,k=Math.abs(dv)/1.852;if(Math.abs(dv)>18.52)o.s=Math.sign(dv)*(k>40?3:k>15?2:1);}
+  if((S.apRoute||S.apLand)&&S.apTgtV){const dv=(S.apTgtV-S.v)*3.6,k=Math.abs(dv)/1.852;if(Math.abs(dv)>18.52)o.s=Math.sign(dv)*(k>40?3:k>15?2:1);}
   return o;}
 const rSpd=makeRateTicker('wSpd',()=>apLocked()?apCmd().s:rateS,n=>{rateS=n;if(n===0){S.spdHold=true;S.spdTgt=S.v;S.autoThr=false;}refreshUI();});
 const rAlt=makeRateTicker('wAlt',()=>apLocked()?apCmd().a:rateA,n=>{rateA=n;if(n===0){S.altArm=false;S.lvl=0;S.altHoldOn=true;S.holdAlt=S.y;}refreshUI();});
@@ -2345,6 +2345,9 @@ function hudStatus(){
   }
   setArrow('arAlt',dirA,altK);setArrow('arSpd',dirS,spdK);
   rSpd();rAlt();
+  if(apLocked()){if(S.apWantY!=null){const d2=Math.abs(S.y-S.apWantY);altK=d2<=15.24?'g':d2<=150?'o':'r';}
+    if(S.apTgtV){const dv3=Math.abs(S.v-S.apTgtV)*3.6;spdK=dv3<=18.52?'g':dv3<=37?'o':'r';}}
+  {const hs=$('hSpdBtn');if(hs)hs.style.borderColor=(spdK&&GC[spdK])?GC[spdK]:'';}
   {const hb=$('hAltBtn');if(hb)hb.style.borderColor=(altK&&GC[altK])?GC[altK]:'';}
   if(!started||S.onGround||S.crashed){setCell('hSpd',0);setCell('hAlt',0);chPrev=0;return;}
   const agl=S.y-GEAR_H-terrainH(S.x,S.z),dH=S.rt?remDH:1e9,app=!S.apRoute&&!S.apLand&&dH<70000;
@@ -2598,7 +2601,7 @@ g.textContent=(ok?'ابدأ النزول الآن · ':'')+'المطلوب '+Mat
 var NEW_CTL=true;
 let ctlLv={b:0,y:0,p:0};
 function ctlApply(){const c=window.__ctl;c.S.bank=-ctlLv.b;c.setRud(ctlLv.y===0?0:Math.sign(ctlLv.y)*[0,.25,1,2][Math.abs(ctlLv.y)]);c.setElev(ctlLv.p*3);}
-function apCtlLv(){const S=window.__ctl.S;if(!window.__ctl.apLocked())return ctlLv;const r=(S.roll||0)/D2R,ar=Math.abs(r);const lb=ar>15?3:ar>7?2:ar>1.5?1:0;
+function apCtlLv(){const S=window.__ctl.S;if(!window.__ctl.apLocked())return ctlLv;const r=(S.apRollCmd||0)/D2R,ar=Math.abs(r);const lb=Math.min(10,Math.round(ar/2.5));
   const re=Math.abs((S.roll||0)-(S.apRollCmd||0))/D2R;const cb=re<=2?'st-g':re<=6?'st-o':'st-r';
   const st=S.apSteer||0,as=Math.abs(st);const ly=as>.6?3:as>.3?2:as>.05?1:0;
   const pd=(S.pitch||0)/D2R,ap=Math.abs(pd);const lp=ap>10?3:ap>5?2:ap>1?1:0;
@@ -2606,7 +2609,7 @@ function apCtlLv(){const S=window.__ctl.S;if(!window.__ctl.apLocked())return ctl
   const dh=(S.apWantY!=null?S.apWantY-S.y:0),ad=Math.abs(dh);const cp=ad<=15.24?'st-g':ad<=150?'st-o':'st-r';
   return{b:-Math.sign(r)*lb,y:Math.sign(st)*ly,p:Math.sign(pd)*lp,cb,cy,cp};}
 function ctlRefresh(){
-  const L=apCtlLv();const set=(id,n,c)=>{const el=document.getElementById(id);if(!el)return;el.classList.toggle('act',n>0);el.classList.remove('st-g','st-o','st-r');if(c&&n>0)el.classList.add(c);[...el.querySelectorAll('.lv span')].forEach((sp,i)=>sp.classList.toggle('on',i<n));};
+  const L=apCtlLv();const set=(id,n,c)=>{const el=document.getElementById(id);if(!el)return;el.classList.toggle('act',n>0);el.classList.remove('st-g','st-o','st-r');if(c)el.classList.add(c);[...el.querySelectorAll('.lv span')].forEach((sp,i)=>sp.classList.toggle('on',i<n));};
   const a=Math.abs;
   set('cb2',L.b>0?a(L.b):0,L.cb);set('cb3',L.b<0?a(L.b):0,L.cb);
   set('cb4',L.y>0?a(L.y):0,L.cy);set('cb5',L.y<0?a(L.y):0,L.cy);
@@ -2652,7 +2655,7 @@ document.addEventListener('DOMContentLoaded',()=>{try{
 }
 (document.readyState==='loading')?document.addEventListener('DOMContentLoaded',ctlNewInit):ctlNewInit();
 </script>
-<script>(function(){const CUR=104;const b=document.getElementById('verBtn');if(!b)return;
+<script>(function(){const CUR=105;const b=document.getElementById('verBtn');if(!b)return;
 const say=m=>{if(typeof toast==='function')toast(m,2200);};
 b.onclick=async()=>{b.classList.add('chk');try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();b.classList.remove('chk');
 if(j.build>CUR){say('يوجد تحديث '+j.build+'، جارٍ التنزيل…');location.href='./index.html?v='+j.build;}
