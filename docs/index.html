@@ -331,6 +331,9 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
 #ctlNew .cb{pointer-events:auto}
 #ctlNew .cb.act{background:rgba(40,210,90,.85)!important;border-color:#3cff7a!important}
 #ctlNew .bd{position:absolute;top:-7px;right:-7px;background:#fff;color:#ff1f1f;border-radius:50%;width:16px;height:16px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#topRow #verBtn.upd{animation:updBlink 1s steps(2,end) infinite!important;color:#fff!important}
+@keyframes updBlink{0%{background:#ff3b30!important}50%{background:#3ddc84!important}}
+.cb.st-g{background:#3ddc84!important;border-color:#3ddc84!important}.cb.st-o{background:#ff9a1f!important;border-color:#ff9a1f!important}.cb.st-r{background:#ff3b30!important;border-color:#ff3b30!important}
 </style>
 </head>
 <body data-tab="fly"><div id="cover"><div class="cvT">YAHYA AIR</div><div class="cvS">جارٍ تجهيز المطار…</div></div>
@@ -344,7 +347,7 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
   <div class="cell"><b id="hVs">0</b><i>رأسي</i></div>
   <div class="cell"><b id="hHdg">0</b><i>اتجاه</i></div>
   </div>
-<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">102</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">103</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
 <canvas id="miniMap" width="176" height="108" title="بوصلة المسار"></canvas>
 <div id="topMsg"><div id="info"><span id="infoTxt"></span></div><div id="navArrow"><svg viewBox="0 0 40 40"><path d="M20 3L35 33L20 26L5 33Z"/></svg><span id="navTxt"></span></div><div id="toast"></div></div>
 <canvas id="lblCv"></canvas><div id="sndPanel"><div class="sh"><b>أصوات تجريبية</b><button id="sndClose">✕</button></div><div class="sd">كل رقم يطابق برومبت. اضغط ▶ للاستماع ثم «تفعيل» (أخضر = شغّال)، ويُحفظ تلقائياً دون زر حفظ. ★ = اختياري الافتراضي. الأصوات الفارغة تنتظر ملفاتك.</div><div id="sndList"></div></div><div id="glare"></div>
@@ -402,7 +405,7 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
 
 <div class="view" id="tripView">
   <div class="tcard">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="102" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="103" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
     <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><button class="pcard" id="plA320"><div style="width:96px;height:54px;border-radius:8px;background:#3a4650;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك الرمادية (A320)</b><small>الأصلية</small></div></button><button class="pcard" id="plBlue"><div style="width:96px;height:54px;border-radius:8px;background:#1d3f86;display:grid;place-items:center;font-size:28px">✈️</div><div><b>طائرتك بيضاء وزرقاء (A320)</b><small>نفس المجسم بألوانه الأصلية</small></div></button>
     <div id="tripInfo"></div>
@@ -589,7 +592,7 @@ function createSim(env){
       s.gSm=(s.gSm==null?s.gamma:s.gSm);s.gSm+=clamp(cmd.gamma-s.gSm,-1.0*D2R*dt,.4*D2R*dt);cmd.gamma=s.gSm;
     }
     if(apOn||s.onGround)s.gSm=s.gamma;
-    s.apSteer=apOn?(cmd.steer||0):0;
+    s.apSteer=apOn?(cmd.steer||0):0;s.apRollCmd=apOn?(cmd.roll||0):0;
     if(apOn&&s.autoThr&&cmd.thr!=null)s.throttle=cmd.thr;
     if(!apOn&&s.spdHold&&!s.onGround)s.throttle=clamp(s.throttle+(s.spdTgt-s.v)*.015*dt,0,1);
     if(inp.thrKey)s.throttle=clamp(s.throttle+inp.thrKey*dt*.5,0,1);
@@ -2596,15 +2599,18 @@ var NEW_CTL=true;
 let ctlLv={b:0,y:0,p:0};
 function ctlApply(){const c=window.__ctl;c.S.bank=-ctlLv.b;c.setRud(ctlLv.y===0?0:Math.sign(ctlLv.y)*[0,.25,1,2][Math.abs(ctlLv.y)]);c.setElev(ctlLv.p*3);}
 function apCtlLv(){const S=window.__ctl.S;if(!window.__ctl.apLocked())return ctlLv;const r=(S.roll||0)/D2R,ar=Math.abs(r);const lb=ar>15?3:ar>7?2:ar>1.5?1:0;
+  const re=Math.abs((S.roll||0)-(S.apRollCmd||0))/D2R;const cb=re<=2?'st-g':re<=6?'st-o':'st-r';
   const st=S.apSteer||0,as=Math.abs(st);const ly=as>.6?3:as>.3?2:as>.05?1:0;
   const pd=(S.pitch||0)/D2R,ap=Math.abs(pd);const lp=ap>10?3:ap>5?2:ap>1?1:0;
-  return{b:-Math.sign(r)*lb,y:Math.sign(st)*ly,p:Math.sign(pd)*lp};}
+  const ayw=Math.abs(st);const cy=ayw<.05?'st-g':ayw<.3?'st-o':'st-r';
+  const dh=(S.apWantY!=null?S.apWantY-S.y:0),ad=Math.abs(dh);const cp=ad<=15.24?'st-g':ad<=150?'st-o':'st-r';
+  return{b:-Math.sign(r)*lb,y:Math.sign(st)*ly,p:Math.sign(pd)*lp,cb,cy,cp};}
 function ctlRefresh(){
-  const L=apCtlLv();const set=(id,n)=>{const el=document.getElementById(id);if(!el)return;el.classList.toggle('act',n>0);[...el.querySelectorAll('.lv span')].forEach((sp,i)=>sp.classList.toggle('on',i<n));};
+  const L=apCtlLv();const set=(id,n,c)=>{const el=document.getElementById(id);if(!el)return;el.classList.toggle('act',n>0);el.classList.remove('st-g','st-o','st-r');if(c&&n>0)el.classList.add(c);[...el.querySelectorAll('.lv span')].forEach((sp,i)=>sp.classList.toggle('on',i<n));};
   const a=Math.abs;
-  set('cb2',L.b>0?a(L.b):0);set('cb3',L.b<0?a(L.b):0);
-  set('cb4',L.y>0?a(L.y):0);set('cb5',L.y<0?a(L.y):0);
-  set('cb6',L.p<0?a(L.p):0);set('cb7',L.p>0?a(L.p):0);
+  set('cb2',L.b>0?a(L.b):0,L.cb);set('cb3',L.b<0?a(L.b):0,L.cb);
+  set('cb4',L.y>0?a(L.y):0,L.cy);set('cb5',L.y<0?a(L.y):0,L.cy);
+  set('cb6',L.p<0?a(L.p):0,L.cp);set('cb7',L.p>0?a(L.p):0,L.cp);
 }
 let ctlTimer=null;
 function ctlReset(){if(ctlTimer)clearInterval(ctlTimer);ctlTimer=setInterval(()=>{let done=true;for(const k of ['b','y']){if(ctlLv[k]>0){ctlLv[k]--;done=false;}else if(ctlLv[k]<0){ctlLv[k]++;done=false;}}ctlApply();ctlRefresh();if(navigator.vibrate)try{navigator.vibrate(8);}catch(e){}if(done){clearInterval(ctlTimer);ctlTimer=null;}},340);}
@@ -2636,11 +2642,13 @@ setInterval(()=>{try{ctlRefresh();}catch(e){}},250);
 }
 (document.readyState==='loading')?document.addEventListener('DOMContentLoaded',ctlNewInit):ctlNewInit();
 </script>
-<script>(function(){const CUR=102;const b=document.getElementById('verBtn');if(!b)return;
+<script>(function(){const CUR=103;const b=document.getElementById('verBtn');if(!b)return;
 const say=m=>{if(typeof toast==='function')toast(m,2200);};
 b.onclick=async()=>{b.classList.add('chk');try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();b.classList.remove('chk');
 if(j.build>CUR){say('يوجد تحديث '+j.build+'، جارٍ التنزيل…');location.href='./index.html?v='+j.build;}
-else say('أنت على أحدث نسخة ('+CUR+')');}catch(e){b.classList.remove('chk');say('تعذّر التحقق من التحديث');}};})();</script>
+else say('أنت على أحدث نسخة ('+CUR+')');}catch(e){b.classList.remove('chk');say('تعذّر التحقق من التحديث');}};
+async function chkUpd(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();b.classList.toggle('upd',j.build>CUR);}catch(e){}}
+chkUpd();setInterval(chkUpd,120000);})();</script>
 <script>(function(){let last=0,box=null,tm=0;
 const show=(m)=>{const now=Date.now();if(now-last<1500)return;last=now;try{
  if(!box){box=document.createElement('div');box.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:rgba(120,0,0,.92);color:#fff;font:12px sans-serif;padding:8px 10px;border-radius:8px;direction:rtl;pointer-events:none;display:none';document.body.appendChild(box);}
