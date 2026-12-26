@@ -1,0 +1,11 @@
+Model Information:
+* title:	McDonnell Douglas KC-10 Extender
+* source:	https://sketchfab.com/3d-models/mcdonnell-douglas-kc-10-extender-3c45810c6a0c453c80bcf4b126abc493
+* author:	Muhamad Mirza Arrafi (https://sketchfab.com/nazidefenseforceofficial)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "McDonnell Douglas KC-10 Extender" (https://sketchfab.com/3d-models/mcdonnell-douglas-kc-10-extender-3c45810c6a0c453c80bcf4b126abc493) by Muhamad Mirza Arrafi (https://sketchfab.com/nazidefenseforceofficial) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

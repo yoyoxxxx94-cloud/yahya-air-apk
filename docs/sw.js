@@ -28,6 +28,19 @@ self.addEventListener('fetch',e=>{
     })());
     return;
   }
+  // مجسمات الطائرات كبيرة ولا تتغير إلا برقم نسختها: من الكاش مباشرة
+  if(/\/models\/.+\?v=/.test(url.href)){
+    e.respondWith((async()=>{
+      const hit=await caches.match(req);
+      if(hit)return hit;
+      try{
+        const res=await fetch(req);
+        if(res&&res.ok){const copy=res.clone();caches.open(C).then(async c=>{for(const k of await c.keys())if(k.url.split('?')[0]===url.href.split('?')[0])await c.delete(k);await c.put(req,copy);}).catch(()=>{});}
+        return res;
+      }catch(err){return Response.error();}
+    })());
+    return;
+  }
   // بقية الملفات: الشبكة أولاً، ثم الكاش عند انقطاع الإنترنت
   e.respondWith((async()=>{
     try{
