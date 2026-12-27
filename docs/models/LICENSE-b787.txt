@@ -1,0 +1,12 @@
+Model Information:
+* title:	Boeing-787- Dreamliner
+* source:	https://sketchfab.com/3d-models/boeing-787-dreamliner-524f485c748146b7968e0dd8eb84e786
+* author:	themaker845 (https://sketchfab.com/themaker845)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+Changes made for this game: cabin interior removed, mesh simplified, moving parts separated with the author's own hinges, right main gear mirrored from the left, flaperons cut from the wing with a rounded leading edge added, window glass tinted dark.
+
+This work is based on "Boeing-787- Dreamliner" (https://sketchfab.com/3d-models/boeing-787-dreamliner-524f485c748146b7968e0dd8eb84e786) by themaker845 (https://sketchfab.com/themaker845) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
