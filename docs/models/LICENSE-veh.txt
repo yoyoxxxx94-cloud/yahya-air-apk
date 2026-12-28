@@ -1,0 +1,8 @@
+veh.glb (all modified: simplified, moving parts separated, textures reduced)
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/):
+  T-90AM by Muhamad Mirza Arrafi: https://sketchfab.com/3d-models/uralvagonzavod-t-90am-main-battle-tank-619de9f0908e4c8395fe036ffe6e3884
+  Ural 44202 by Thcyrax: https://sketchfab.com/3d-models/vehicle-ural-truck-44202-dad03c13ecc045c7b21657d6d5bc5fe8
+  BTR-90 Rostok by 42manako: https://sketchfab.com/3d-models/btr-90-rostok-f4568f2e30f3473f8ef6e9c7172d2c14
+CC-BY-NC-4.0, non-commercial use only (http://creativecommons.org/licenses/by-nc/4.0/):
+  BTR-82A by 42manako: https://sketchfab.com/3d-models/btr-82a-5c10df6da4154042a481fe89fd688fdb
+  S-400 Triumf by 42manako: https://sketchfab.com/3d-models/s-400-triumf-sam-system-1a109bdd906149249dce0a18cdfbe708

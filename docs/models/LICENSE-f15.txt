@@ -1,0 +1,7 @@
+f15.glb  : F-15E Jet Fighter with Animation by Gabtors2025b (sketchfab.com/Gabtors2025b), CC-BY-4.0
+  https://sketchfab.com/3d-models/f-15e-jet-fighter-with-animation-ef0c43f379cd4e7bb8794a0b83bbd0e0
+  Modified: fuel tanks and flame meshes removed, canopy closed, simplified, moving parts separated.
+storm.glb: Storm Shadow Ukraine by Viktor_ (sketchfab.com/Viktor.Zhuravlev), CC-BY-4.0
+  https://sketchfab.com/3d-models/storm-shadow-ukraine-d1ad04ce964f46dd9cbac6a64cd19b1b
+  Modified: markings removed, simplified, wings separated.
+http://creativecommons.org/licenses/by/4.0/
