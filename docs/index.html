@@ -343,7 +343,7 @@ body:not([data-tab="fly"]) #ctlNew{display:none!important}
 #thr .tkCol .tb,#pitchPanel .tkCol .tb,#thr .tkCol .hbtn,#pitchPanel .tkCol .hbtn{height:40px!important;flex:0 0 40px!important;margin:0!important;border-radius:8px!important;border-width:2px!important}
 #thr .tkCol .tb svg,#pitchPanel .tkCol .tb svg{width:26px;height:26px}
 #pitchPanel #pGear{order:-1;margin:0 0 5px!important;height:32px!important;flex:0 0 32px!important}
-#ctlNew #cb6.act,#ctlNew #cb7.act{background:rgba(150,156,164,.92)!important;border-color:#eef1f4!important}
+#ctlNew #cb6.act,#ctlNew #cb7.act{background:rgba(40,210,90,.9)!important;border-color:#eafff0!important}
 body.clean #ctlNew{bottom:156px}
 #ctlNew #cbEq,#ctlNew #cbPe{border-color:rgba(255,255,255,.6)!important}
 #ctlNew #cbPe{background:rgba(214,217,221,.42)}
@@ -386,6 +386,9 @@ body.kbv.kbv.kbv.kbv #ctlNew,body.kbv.kbv.kbv.kbv #thr,body.kbv.kbv.kbv.kbv #pit
 #kbV.w{gap:6px;padding:4px 10px 6px}#kbV.w .r{gap:6px}#kbV.w .k{height:44px}#kbV.w .n{font-size:16px}#kbV.w .n.lg{font-size:12px}#kbV.w .y b{left:7px;top:3px;font-size:15px;line-height:17px}#kbV.w .y u{right:7px;top:3px;font-size:13px;line-height:17px}
 #kbV.w .i{font-size:18px;margin:-10px 0 0 6px}#kbV.w .i svg{width:27px;height:20px}#kbV.w small{display:block;position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:10px;line-height:12px;color:#e3edf6;direction:rtl;white-space:nowrap}
 #kbV.s .k{height:31px}#kbV.s small{display:none}#kbV.s .i{margin:4px 0 0 16px;font-size:14px}
+/* صفحة الخريطة: الرسالة تحت مربعات الأرقام، لا فوقها */
+body[data-tab="map"][data-tab="map"] #topMsg{top:calc(var(--mh,190px) + 6px)!important;left:64px!important;right:64px!important}body[data-tab="map"] #topMsg #info span,body[data-tab="map"] #topMsg #navArrow span,body[data-tab="map"] #topMsg #toast{background:rgba(8,18,28,.78)!important;border-radius:8px!important;padding:3px 10px!important}
+.lbl.pk{font-size:10px!important;opacity:.72}
 /* مشهد السقوط */
 body::after{content:'';position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1.2s;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,.62) 100%)}body.cine::after,body.cineP::after{opacity:1}
 body.cineP #hud,body.cineP #topRow,body.cineP #miniMap,body.cineP #topMsg,body.cineP #ctlNew,body.cineP #thr,body.cineP #pitchPanel,body.cineP #dock,body.cineP #toolsP,body.cineP #camBtn,body.cineP #bLn,body.cineP #wheel,body.cineP #cockpit,body.cineP #mslPick,body.cineP #lblCv,body.cineP #kbV,body.cineP #nav,body.cineP #glide{display:none!important}
@@ -430,9 +433,9 @@ body.pc.kbl #nav [data-kb]::before{left:calc(50% + 26px);top:8px}
 body.pc[data-tab="fly"]:not(.msl):not(.cineP) #dock{display:flex!important}
 body.pc #thr,body.pc #pitchPanel,body.pc.clean #thr,body.pc.clean #pitchPanel{bottom:114px!important}body.pc #ctlNew,body.pc.clean #ctlNew{bottom:116px!important}
 body.pc #mslPick{top:74px}
-/* الكمبيوتر: أربع حالات للأزرار: كيبورد، يمين (lyR)، يسار (lyL)، الجهتين (lyB). شبكة واحدة: السرعة والارتفاع، تحتهما العجلات والخط، ثم الميلان
+/* الكمبيوتر: ثلاث حالات للأزرار: كيبورد، يمين (lyR)، يسار (lyL). شبكة واحدة: السرعة والارتفاع، تحتهما العجلات والخط، ثم الميلان
    --k الحجم، --g أسفل صف العجلات والخط */
-body.pc{--k:1.25;--g:calc(116px + 144px*var(--k))}body.pc.lyB{--g:116px}
+body.pc{--k:1.25;--g:calc(116px + 144px*var(--k))}
 body.pc.pc.pc #thr,body.pc.pc.pc #pitchPanel{width:60px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:block;bottom:calc(var(--g) + 48px*var(--k))!important;transform:scale(var(--k))}
 body.pc.pc.pc #thr .rTtl,body.pc.pc.pc #pitchPanel .rTtl{height:16px!important;line-height:16px!important;margin:0 -8px 3px!important;padding:0!important;text-align:center;white-space:nowrap}
 body.pc.pc.pc #pitchPanel .rTtl{position:relative;top:3px}
@@ -440,12 +443,21 @@ body.pc.pc.pc #thr .tkCol,body.pc.pc.pc #pitchPanel .tkCol{padding:0!important;m
 body.pc.pc.pc #pitchPanel #pGear{position:absolute!important;left:-64px!important;top:calc(100% + 8px)!important;width:60px!important;height:40px!important;margin:0!important;padding:0!important;border-radius:8px!important;border:2px solid rgba(255,255,255,.75)!important;font-size:12.5px!important}
 body.pc.pc.pc #ctlNew{bottom:116px!important;transform:scale(var(--k))}body.pc.pc.pc #cbEq{transform:none!important;width:60px!important;left:48px!important}
 body.pc.pc.pc #bLn,body.pc.pc.pc #camBtn{width:calc(60px*var(--k))!important;height:calc(40px*var(--k))!important}body.pc.pc.pc #bLn{border:2px solid rgba(255,255,255,.75)!important;bottom:var(--g)!important}body.pc.pc.pc #camBtn{bottom:calc(116px + 96px*var(--k))!important}
-body.pc.lyR.lyR.lyR #thr,body.pc.lyR.lyR.lyR #pitchPanel{left:auto!important;transform-origin:right bottom}body.pc.lyR.lyR.lyR #pitchPanel{right:10px!important}body.pc.lyR.lyR.lyR #thr{right:calc(10px + 64px*var(--k))!important}body.pc.lyR #mslPick{right:calc(26px + 124px*var(--k))}
+body.pc.lyR.lyR.lyR #thr,body.pc.lyR.lyR.lyR #pitchPanel{left:auto!important;transform-origin:right bottom}body.pc.lyR.lyR.lyR #pitchPanel{right:10px!important}body.pc.lyR.lyR.lyR #thr{right:calc(10px + 64px*var(--k))!important}body.pc.lyR #mslPick{right:auto;left:14px}
 body.pc.lyR.lyR.lyR #bLn,body.pc.pc.pc #camBtn{right:10px!important}
-body.pc.lyL.lyL.lyL #thr,body.pc.lyL.lyL.lyL #pitchPanel,body.pc.lyB.lyB.lyB #thr,body.pc.lyB.lyB.lyB #pitchPanel{right:auto!important;transform-origin:left bottom}
-body.pc.lyL.lyL.lyL #thr,body.pc.lyB.lyB.lyB #thr{left:12px!important}body.pc.lyL.lyL.lyL #pitchPanel,body.pc.lyB.lyB.lyB #pitchPanel,body.pc.lyL.lyL.lyL #bLn,body.pc.lyB.lyB.lyB #bLn{left:calc(12px + 64px*var(--k))!important;right:auto!important}
+body.pc.lyL.lyL.lyL #thr,body.pc.lyL.lyL.lyL #pitchPanel{right:auto!important;transform-origin:left bottom}
+body.pc.lyL.lyL.lyL #thr{left:12px!important}body.pc.lyL.lyL.lyL #pitchPanel,body.pc.lyL.lyL.lyL #bLn{left:calc(12px + 64px*var(--k))!important;right:auto!important}
 body.pc.lyL.lyL.lyL #ctlNew{right:auto!important;left:12px!important;transform-origin:left bottom}body.pc.lyL.lyL.lyL #camBtn{right:auto!important;left:calc(12px + 64px*var(--k))!important}
-body.pc.lyL.lyL.lyL #cbEq{left:0!important}body.pc.lyL.lyL.lyL #ctlNew>div{left:0!important}body.pc.lyL.lyL.lyL #ctlNew>div:last-child{left:128px!important}body.pc.lyL.lyM #miniMap{left:calc(28px + 172px*var(--k))!important}
+body.pc.lyL.lyL.lyL #cbEq{left:0!important}body.pc.lyL.lyL.lyL #ctlNew>div{left:0!important}body.pc.lyL.lyL.lyL #ctlNew>div:last-child{left:128px!important}
+/* العدادات والدركسون مع أزرار القيادة في جهة واحدة، وأزرار الآلي في الجهة المقابلة */
+body.pc.lyR.lyR.lyR #hud,body.pc.lyR.lyR.lyR #miniMap{left:auto!important;right:12px!important}body.pc.lyR.lyR.lyR #topRow{right:auto!important;left:12px!important}
+body.pc.lyR.lyR.lyR.lyM #miniMap{right:calc(28px + 172px*var(--k))!important}body.pc.lyL.lyL.lyL.lyM #miniMap{left:calc(28px + 172px*var(--k))!important}
+/* الشكل الغامق: حواف فضية وخلفية فضية داكنة، واضح فوق الغيوم */
+body.pc.icD.icD.icD.icD #ctlNew .cb:not(.act):not(.eqon),body.pc.icD.icD.icD.icD .tkCol .tb:not(.on),body.pc.icD.icD.icD.icD #pitchPanel #pGear:not(.on),body.pc.icD.icD.icD.icD #camBtn{border-color:#c4ccd4!important;background:rgba(24,38,54,.5)!important}
+body.pc.icD.icD.icD.icD #ctlNew .cb,body.pc.icD.icD.icD.icD .tkCol .tb,body.pc.icD.icD.icD.icD .tkCol .hbtn,body.pc.icD.icD.icD.icD #pitchPanel #pGear,body.pc.icD.icD.icD.icD #camBtn,body.pc.icD.icD.icD.icD #bLn{box-shadow:0 0 0 1.5px rgba(12,22,34,.55),0 2px 5px rgba(0,0,0,.35)!important}
+body.pc.icD.icD.icD.icD .rTtl{text-shadow:0 0 3px #000,0 0 5px #000,0 1px 2px #000!important}
+body.pc.icD.icD.icD.icD #ctlNew #cbPe.eqon,body.pc.icD.icD.icD.icD #ctlNew #cbEq.eqon{background:rgba(70,58,0,.55)!important}
+#nav #navIc{display:none}body.pc #nav #navIc{display:flex;flex:.62;color:#8fc8f0;margin:4px 3px;border-radius:10px}body.pc.icD #nav #navIc{color:#fff;background:rgba(120,134,150,.55)}
 #nav .ly,#nav .lyS{display:none}body.pc #navKb{display:none}body.pc #nav .ly{display:flex;flex:.62;color:#8fc8f0;margin:4px 3px;border-radius:10px}body.pc #nav .ly.on{color:#fff;background:rgba(31,157,87,.8)}body.pc #nav .lyS{display:block;width:1px;background:rgba(255,255,255,.25);margin:10px 6px}
 body.pc #mslEndP{left:50%;right:auto;width:440px;transform:translateX(-50%)}
 </style>
@@ -461,7 +473,7 @@ body.pc #mslEndP{left:50%;right:auto;width:440px;transform:translateX(-50%)}
   <div class="cell"><b id="hVs">0</b><i>رأسي</i></div>
   <div class="cell"><b id="hHdg">0</b><i>اتجاه</i></div>
   </div>
-<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">168</button><button id="bVol" title="مستوى صوت الطائرة (V)">🔊 1</button><button id="bFs" title="ملء الشاشة">⛶</button><button id="bKb" title="إظهار حروف الكيبورد أو إخفاؤها (0)">⌨️</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">169</button><button id="bVol" title="مستوى صوت الطائرة (V)">🔊 1</button><button id="bFs" title="ملء الشاشة">⛶</button><button id="bKb" title="إظهار حروف الكيبورد أو إخفاؤها (0)">⌨️</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
 <canvas id="miniMap" width="176" height="108" title="بوصلة المسار"></canvas>
 <div id="topMsg"><div id="info"><span id="infoTxt"></span></div><div id="navArrow"><svg viewBox="0 0 40 40"><path d="M20 3L35 33L20 26L5 33Z"/></svg><span id="navTxt"></span></div><div id="toast"></div></div>
 <canvas id="lblCv"></canvas><div id="sndPanel"><div class="sh"><b>أصوات الطائرة</b><button id="sndClose">✕</button></div><div class="sd">اضغط ▶ للاستماع، ثم «تفعيل» لتستخدمه الطائرة. يُحفظ اختيارك تلقائياً.</div><div id="sndList"></div></div><div id="glare"></div>
@@ -526,11 +538,12 @@ body.pc #mslEndP{left:50%;right:auto;width:440px;transform:translateX(-50%)}
 
 <div class="view" id="tripView">
   <div class="tcard">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="168" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="169" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
     <div id="volRow"><div style="margin:10px 0 2px;font-size:14px">مستوى صوت الطائرة</div><div class="row" style="gap:8px"><button id="vl1" class="sel wide">1</button><button id="vl2" class="sel wide">2</button><button id="vl3" class="sel wide">3</button><button id="vlT" class="sel wide">▶ تجربة</button></div></div>
     <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><div class="row" id="plRow" style="gap:8px"><button id="pl1" class="sel wide">1 · KC-10 الأمريكية</button><button id="pl2" class="sel wide">2 · Boeing 787</button><button id="pl3" class="sel wide">3 · F-15E الحربية</button></div><button id="kcBtn" class="sel wide">⌨️ مفاتيح الكيبورد — تغيير الحروف ▾</button><div id="kcList"></div><div id="kc10Credit" style="font-size:10.5px;opacity:.75;margin:4px 2px 6px;line-height:1.5">المجسمات: KC-10 Extender للمؤلف Muhamad Mirza Arrafi، وBoeing 787 Dreamliner للمؤلف themaker845، وF-15E للمؤلف Gabtors2025b، وStorm Shadow للمؤلف Viktor_، وT-90AM للمؤلف Muhamad Mirza Arrafi، وUral 44202 للمؤلف Thcyrax، وBTR-90 للمؤلف 42manako (مع تعديل). الترخيص <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC-BY-4.0</a>. وBTR-82A وS-400 للمؤلف 42manako بترخيص <a href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener" style="color:inherit">CC-BY-NC-4.0</a> (غير تجاري). صور Sentinel-2: <a href="https://s2maps.eu" target="_blank" rel="noopener" style="color:inherit">Sentinel-2 cloudless - https://s2maps.eu</a> by <a href="https://eox.at" target="_blank" rel="noopener" style="color:inherit">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2024)، بترخيص <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC-BY-NC-SA-4.0</a>، مع تعديل الألوان.</div>
     <div id="tripInfo"></div>
+    <div style="margin:10px 0 2px;font-size:14px">💻 نسخة الكمبيوتر</div><div class="row" style="gap:8px"><button id="pcL" class="sel wide">🔗 رابط الكمبيوتر</button><button id="pcD" class="sel wide">⬇️ تحميل HTML</button></div><div id="pcT" style="font-size:12px;opacity:.85;margin:4px 0 0;line-height:1.6"></div>
     <div style="margin:10px 0 2px;font-size:14px">صور الأرض من الارتفاع العالي</div><div class="row" style="gap:8px"><button id="gE" class="sel wide">1 · المعتادة</button><button id="gS" class="sel wide">2 · Sentinel-2</button></div>
     <div class="row" style="gap:8px"><button id="tWx" class="pcard" style="justify-content:center;font-weight:700">🌤️ تحديث الطقس</button><button id="tMap" class="pcard" style="justify-content:center;font-weight:700">🗺️ تحديث الخريطة</button></div>
     <div id="hqTxt" style="font-size:12.5px;opacity:.9;margin:6px 0 0;line-height:1.6"></div>
@@ -547,7 +560,7 @@ body.pc #mslEndP{left:50%;right:auto;width:440px;transform:translateX(-50%)}
   <button data-tab="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>الخريطة</button>
   <button data-tab="trip"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7 18h6a3.5 3.5 0 000-7h-2a3.5 3.5 0 010-7h6"/></svg>الرحلة</button>
   <button id="navKb" aria-label="تبديل بين الأيقونات ولوحة المفاتيح"></button>
-  <span class="lyS"></span><button class="ly" data-ly="k"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.500"/><path d="M5.500 12h.6M9 12h.6M12.500 12h.6M16 12h.6M5.500 15h.6M9 15h.6M12.500 15h.6M16 15h.6"/></svg>كيبورد</button><button class="ly" data-ly="r"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.500"/><rect x="15.5" y="7" width="4" height="4.5" rx="1" fill="currentColor" stroke="none"/><rect x="15.5" y="13" width="4" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg>يمين</button><button class="ly" data-ly="l"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.500"/><rect x="4.5" y="7" width="4" height="4.5" rx="1" fill="currentColor" stroke="none"/><rect x="4.5" y="13" width="4" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg>يسار</button><button class="ly" data-ly="b"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.500"/><rect x="4.5" y="11" width="4" height="6.5" rx="1" fill="currentColor" stroke="none"/><rect x="15.5" y="11" width="4" height="6.5" rx="1" fill="currentColor" stroke="none"/></svg>الجهتين</button>
+  <span class="lyS"></span><button class="ly" data-ly="k"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.500"/><path d="M5.500 12h.6M9 12h.6M12.500 12h.6M16 12h.6M5.500 15h.6M9 15h.6M12.500 15h.6M16 15h.6"/></svg>كيبورد</button><button class="ly" data-ly="r"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.500"/><rect x="15.5" y="7" width="4" height="4.5" rx="1" fill="currentColor" stroke="none"/><rect x="15.5" y="13" width="4" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg>يمين</button><button id="navIc" aria-label="شكل الأزرار: خفيف أو غامق"></button><button class="ly" data-ly="l"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.500"/><rect x="4.5" y="7" width="4" height="4.5" rx="1" fill="currentColor" stroke="none"/><rect x="4.5" y="13" width="4" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg>يسار</button>
 </div>
 
 <div class="ov" id="crash">
@@ -1590,6 +1603,15 @@ function dialBearing(){
   const Ld=clamp(S.v*14,1800,4500);let j=i;while(j<r.n-1&&r.cum[j]-r.cum[i]<Ld)j++;
   return Math.atan2(r.x[j]-S.x,-(r.z[j]-S.z));
 }
+/* قرب المطار: الأزرق يقود إلى خط وسط المدرج، لا إلى نقطة. يعيد درجات العرض، وok إذا كانت الطائرة على الوسط ومتجهة على امتداده */
+let dialOK=null;
+function dialLoc(){
+  dialOK=null;const a=S.appr;if(!a||apLocked()||S.autoTO||S.crashed)return null;
+  const X=S.x-a.ax,Z=S.z-a.az,al=X*a.dx+Z*a.dz,lat=-X*a.dz+Z*a.dx,len=(S.dest&&S.dest.len)||3000;if(al<-15000||al>len||Math.abs(lat)>Math.max(400,Math.min(2500,-al*.5)))return null;
+  const h=Math.atan2(a.dx,-a.dz),vh=Math.hypot(CN.vx,CN.vz),trk=vh>20?Math.atan2(CN.vx,-CN.vz):S.psi;if(Math.abs(wrap(h-trk))>70*D2R)return null;
+  const L=Math.max(350,S.v*7),e=wrap(h-Math.atan(lat/L)-trk)/D2R,G=lerp(6.5,1.5,sstep(8000,15000,-al));
+  dialOK=Math.abs(lat)<(al>-3000?8:15)&&Math.abs(wrap(h-trk))<1.2*D2R;return clamp(e*G,-72,72);
+}
 function drawMini(now){
   if(now-mmT<80||tab!=='fly'||!started)return;const dt=Math.min(.2,(now-mmT)/1000);mmT=now;
   const W=MMC.width,H=MMC.height,cx=W/2,cy=H-8,R=74;
@@ -1600,12 +1622,13 @@ function drawMini(now){
   for(let k=-6;k<=6;k++){const g=k*12,p1=pt(g,R-7),p2=pt(g,R+3);MMX.beginPath();MMX.moveTo(p1[0],p1[1]);MMX.lineTo(p2[0],p2[1]);MMX.strokeStyle=k===0?'#fff':'rgba(255,255,255,.75)';MMX.lineWidth=k===0?3:1.6;MMX.stroke();}
   const brg=dialBearing();let e=0,has=false;
   if(brg!=null&&!S.crashed){e=wrap(brg-S.psi)/D2R;has=true;}
+  const lc=dialLoc();if(lc!=null){e=lc;has=true;}
   dialTarget=clamp(e,-72,72);dialE+=(dialTarget-dialE)*Math.min(1,dt*8);
   const lvl=apLocked()?apBankLv:S.bank,og=clamp(lvl*12,-72,72);
   const tri=(g,r0,r1,hw,col)=>{const t=pt(g,r0),l=pt(g-hw,r1),r2=pt(g+hw,r1);MMX.beginPath();MMX.moveTo(t[0],t[1]);MMX.lineTo(l[0],l[1]);MMX.lineTo(r2[0],r2[1]);MMX.closePath();MMX.fillStyle=col;MMX.fill();MMX.strokeStyle='#fff';MMX.lineWidth=2;MMX.stroke();};
   if(has){const p0=pt(dialE,12),p1=pt(dialE,R-4);MMX.beginPath();MMX.moveTo(p0[0],p0[1]);MMX.lineTo(p1[0],p1[1]);MMX.strokeStyle='#1f78ff';MMX.lineWidth=3.2;MMX.stroke();
     tri(dialE,R-3,R+17,11,'#1f78ff');}
-  {const match=has&&Math.abs(dialTarget-og)<7;tri(og,R+3,R-17,11,match?'#2ecc71':'#ff9a1f');}
+  {const match=has&&Math.abs(dialTarget-og)<7&&dialOK!==false;tri(og,R+3,R-17,11,match?'#2ecc71':'#ff9a1f');}
   MMX.fillStyle='#fff';MMX.beginPath();MMX.moveTo(cx,cy-13);MMX.lineTo(cx+9,cy+4);MMX.lineTo(cx,cy);MMX.lineTo(cx-9,cy+4);MMX.closePath();MMX.fill();
 }
 
@@ -2372,10 +2395,14 @@ $('navKb').onclick=()=>{$('navKb').blur();kvSet(!KV.on);if(tab!=='fly')setTab('f
   box.addEventListener('contextmenu',e=>e.preventDefault());addEventListener('resize',()=>{if(KV.on)kvBuild();});})();
 /* حالات الأزرار في الكمبيوتر. الحجم يُحسب من ارتفاع النافذة حتى لا تلمس البوصلة ولا الصف العلوي */
 let lySt='r';
-function lyFit(){const c=document.body.classList;if(!pcOn)return;const H=innerHeight;let k=1.25,m=false;if(lySt==='r')k=Math.min(1.25,(H-176)/348);else if(lySt==='l'){k=Math.min(1.25,(H-278)/348);if(k<.85){m=true;k=Math.min(1.25,(H-176)/348);}}else if(lySt==='b')k=Math.min(1.25,(H-280)/204);document.body.style.setProperty('--k',Math.max(.8,k).toFixed(3));c.toggle('lyM',m);}
-function lySet(v,go){lySt=v;try{localStorage.setItem('yahya-lay',v);}catch(e){}const c=document.body.classList;c.toggle('lyR',v==='r'||v==='k');c.toggle('lyL',v==='l');c.toggle('lyB',v==='b');document.querySelectorAll('#nav .ly').forEach(b=>b.classList.toggle('on',b.dataset.ly===v));if(KV.on!==(v==='k')||v==='k')kvSet(v==='k');lyFit();if(go&&tab!=='fly')setTab('fly');}
-document.querySelectorAll('#nav .ly').forEach(b=>b.onclick=()=>{b.blur();document.body.classList.remove('clean');syncDock();lySet(b.dataset.ly,1);});function lyInit(){let v=false,l=null;try{v=localStorage.getItem('yahya-kbv')==='1';l=localStorage.getItem('yahya-lay');}catch(e){}if(pcOn)lySet(/^[krlb]$/.test(l||'')?l:v?'k':'r');else kvSet(v);}
-setTimeout(lyInit,0);addEventListener('resize',()=>setTimeout(()=>{if(pcOn&&!/\bly[RLB]\b/.test(document.body.className))lyInit();else lyFit();},0));
+function lyFit(){if(!pcOn)return;let k=(innerHeight-278)/348,m=k<.85&&lySt!=='k';if(m)k=(innerHeight-176)/348;document.body.classList.toggle('lyM',m);document.body.style.setProperty('--k',Math.max(.8,Math.min(1.25,k)).toFixed(3));}
+function lySet(v,go){lySt=v;try{localStorage.setItem('yahya-lay',v);}catch(e){}const c=document.body.classList;c.toggle('lyR',v==='r');c.toggle('lyL',v!=='r');document.querySelectorAll('#nav .ly').forEach(b=>b.classList.toggle('on',b.dataset.ly===v));if(KV.on!==(v==='k')||v==='k')kvSet(v==='k');lyFit();if(go&&tab!=='fly')setTab('fly');}
+document.querySelectorAll('#nav .ly').forEach(b=>b.onclick=()=>{b.blur();document.body.classList.remove('clean');syncDock();lySet(b.dataset.ly,1);});/* شكل الأزرار: خفيف (شفاف) أو غامق (فضي داكن) */
+function icSet(v){document.body.classList.toggle('icD',v);try{localStorage.setItem('yahya-ico',v?'d':'l');}catch(e){}$('navIc').innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/>'+(v?'<circle cx="12" cy="12" r="8" fill="currentColor" stroke="none"/>':'<path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor" stroke="none"/>')+'</svg>'+(v?'غامق':'خفيف');}
+{let d=false;try{d=localStorage.getItem('yahya-ico')==='d';}catch(e){}icSet(d);}
+$('navIc').onclick=()=>{$('navIc').blur();icSet(!document.body.classList.contains('icD'));if(tab!=='fly')setTab('fly');};
+function lyInit(){let v=false,l=null;try{v=localStorage.getItem('yahya-kbv')==='1';l=localStorage.getItem('yahya-lay');}catch(e){}if(pcOn)lySet(/^[krl]$/.test(l||'')?l:v?'k':'r');else kvSet(v);}
+setTimeout(lyInit,0);addEventListener('resize',()=>setTimeout(()=>{if(pcOn&&!/\bly[RL]\b/.test(document.body.className))lyInit();else lyFit();},0));
 let kbL=false;try{kbL=localStorage.getItem('yahya-kbl')==='1';}catch(e){}
 function kbSet(v){kbL=v;document.body.classList.toggle('kbl',v);$('bKb').classList.toggle('on',v);try{localStorage.setItem('yahya-kbl',v?'1':'0');}catch(e){}}
 $('bKb').onclick=()=>kbSet(!kbL);kbSet(kbL);
@@ -2667,7 +2694,8 @@ function applyMapMode(){
 }
 /* ---------- معالم على جانبي خط السير (٥٠ كم) ---------- */
 const corrDone=new Set(),corrQ=[];let corrBusy=0,corrSeen=new Set(),corrSamp=[];
-const CK={1:['#ff4f8b',5,''],2:['#ff9a3c',7,''],3:['#ffd23c',9,''],4:['#b98a5a',9,''],5:['#7a6cff',8,''],6:['#3cc7ff',10,'']};
+/* الترتيب: 1 مدينة، 2 بلدة، 3 حي، 4 قرية، 5 جامعة، 6 معلم، 7 جبل */
+const CK={1:['#ff4f8b',5,''],2:['#ff9a3c',7,''],3:['#4fd08a',11,''],4:['#ffd23c',10,''],5:['#7a6cff',10,''],6:['#3cc7ff',11,''],7:['#b98a5a',11,'']};
 const corrL={};
 function corrBuildSamples(){
   corrSamp=[];corrDone.clear();corrQ.length=0;corrSeen=new Set();CORR.length=0;if(corrLG&&map){map.removeLayer(corrLG);corrLG=null;}
@@ -2679,7 +2707,7 @@ function corrDist(la,lo){const p=proj(la,lo);let b=1e18;for(const s of corrSamp)
 const CORR=[];let corrRT=0,corrLG=null;
 function corrMark(p,show){
   const key=p.n+Math.round(p.lat*500)+Math.round(p.lon*500);if(corrSeen.has(key))return;corrSeen.add(key);
-  PLACES.push({n:p.n,lat:p.lat,lon:p.lon,r:Math.min(p.r,3)});
+  PLACES.push({n:p.n,lat:p.lat,lon:p.lon,r:p.r===7?7:p.r===4?4:p.r>4?5:p.r});
   if(show){CORR.push(p);corrSched();}
 }
 function corrSched(){clearTimeout(corrRT);corrRT=setTimeout(corrRender,200);}
@@ -2691,18 +2719,24 @@ function corrRender(){
   items.sort((x,y)=>x.r-y.r);let n=0;
   for(const p of items){if(n>=110)break;const pt=map.latLngToContainerPoint([p.lat,p.lon]),k=Math.floor(pt.x/95)+','+Math.floor(pt.y/30);if(used.has(k))continue;used.add(k);n++;const c=CK[p.r];
     L.circleMarker([p.lat,p.lon],{radius:p.r===1?4:3,color:'#fff',weight:1,fillColor:c[0],fillOpacity:1,interactive:false}).addTo(corrLG);
-    L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:'<div class="lbl">'+p.n+'</div>',iconSize:[0,0]}),interactive:false}).addTo(corrLG);}
+    L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:'<div class="lbl'+(p.r===7?' pk':'')+'">'+p.n+'</div>',iconSize:[0,0]}),interactive:false}).addTo(corrLG);}
 }
+/* الجبال: يبقى 30% منها فقط (الأعلى)، ولا يظهر جبل بجوار حي أو بلدة أو قرية */
+function corrPick(a){const ppl=a.filter(p=>p.r<=4),pk=a.filter(p=>p.r===7).sort((x,y)=>(y.h||0)-(x.h||0)),n=Math.floor(pk.length*.3),out=a.filter(p=>p.r!==7);let k=0;
+  for(const p of pk){if(k>=n)break;const c=Math.cos(p.lat*D2R);if(ppl.some(q=>Math.hypot(q.lat-p.lat,(q.lon-p.lon)*c)<.035))continue;k++;out.push(p);}return out;}
 async function corrLoad(s,w){
   const k=s+','+w;corrBusy++;
   try{
-    let js=null;const c=await dbGet('cr2:'+k);if(c)js=JSON.parse(c);
+    let js=null;const c=await dbGet('cr3:'+k);if(c)js=JSON.parse(c);
     if(!js){
-      const q='[out:json][timeout:30];(node["place"~"^(city|town|village)$"]('+s+','+w+','+(s+.5)+','+(w+.5)+');node["natural"="peak"]["name"]('+s+','+w+','+(s+.5)+','+(w+.5)+');node["amenity"="university"]["name"]('+s+','+w+','+(s+.5)+','+(w+.5)+');node["tourism"~"^(attraction|museum)$"]["name"]('+s+','+w+','+(s+.5)+','+(w+.5)+'););out 500;';
+      const B='('+s+','+w+','+(s+.5)+','+(w+.5)+')',q='[out:json][timeout:30];node["place"~"^(city|town)$"]'+B+';out 200;nwr["place"~"^(suburb|quarter|neighbourhood)$"]["name"]'+B+';out center 700;node["place"="village"]'+B+';out 250;(node["amenity"="university"]["name"]'+B+';node["tourism"~"^(attraction|museum)$"]["name"]'+B+';);out 80;node["natural"="peak"]["name"]'+B+';out 250;';
       for(const u of OVP){try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);const r=await fetch(u+'?data='+encodeURIComponent(q),{signal:ac.signal});clearTimeout(t);if(!r.ok)continue;const j=await r.json();
-        js=(j.elements||[]).map(e=>{const t=e.tags||{},n=t['name:ar']||t.name;if(!n)return null;const hasAr=!!t['name:ar'];
-          const r=t.place==='city'?1:t.place==='town'?2:t.place==='village'?3:t.natural==='peak'?4:t.amenity==='university'?5:6;if(r>=3&&!hasAr)return null;return{n,lat:e.lat,lon:e.lon,r};}).filter(Boolean);
-        dbPut('cr2:'+k,JSON.stringify(js));break;}catch(e){}}
+        js=corrPick((j.elements||[]).map(e=>{const t=e.tags||{},n=(t['name:ar']||t.name||'').trim(),c=e.center||e;if(!n||c.lat==null)return null;const hasAr=/[\u0600-\u06ff]/.test(n),hy=/^(suburb|quarter|neighbourhood)$/.test(t.place||'');
+          const r=t.place==='city'?1:t.place==='town'?2:hy?3:t.place==='village'?4:t.natural==='peak'?7:t.amenity==='university'?5:6;if(r>=3&&!hasAr)return null;
+          return{n:hy&&!/^(حي|حى|ضاحية|مخطط|مدينة|قرية|إسكان|اسكان)\s/.test(n)?'حي '+n:n,lat:c.lat,lon:c.lon,r,h:parseFloat(t.ele)||0};}).filter(Boolean));
+        dbPut('cr3:'+k,JSON.stringify(js));break;}catch(e){}}
+      /* تعذّر النت: الأسماء المحفوظة سابقاً، بالترتيب الجديد */
+      if(!js){const o=await dbGet('cr2:'+k);if(o){js=corrPick(JSON.parse(o).map(p=>({...p,r:p.r===3?4:p.r===4?7:p.r,h:0})));}}
     }
     if(js){for(const p of js)corrMark(p,corrDist(p.lat,p.lon)<=50000);}else corrDone.delete(k);
   }catch(e){corrDone.delete(k);}
@@ -2721,7 +2755,7 @@ function corrUpdate(){
 let trailDrawn=0;
 function recTrail(){if(S.onGround||!started||paused||S.time-mapT<3)return;mapT=S.time;const ll=unproj(S.x,S.z),dv=routeDev();trail.push({la:ll.lat,lo:ll.lon,off:!dv?0:dv.d>1000?2:dv.d>300?1:0});}
 function updateMap(force){
-  if(!map)return;
+  if(!map)return;document.body.style.setProperty('--mh',$('mapHead').offsetHeight+'px');
   const ll=unproj(S.x,S.z),dest=AIRPORTS[destIdx],dep=AIRPORTS[depIdx];
   planeMk.setLatLng([ll.lat,ll.lon]);
   const el=planeMk.getElement();if(el&&el.firstChild)el.firstChild.style.transform='rotate('+(S.psi/D2R)+'deg)';
@@ -2916,7 +2950,7 @@ function pickNear(){
   for(const p of PLACES)consider(p.n,p.lat,p.lon,p.r,'c');
   for(const a of WORLD){if(a.tp>1)continue;consider('مطار '+apTitle(a),a.lat,a.lon,a.tp===0?1:2,'a');}
   out.sort((a,b)=>a.r-b.r||a.d-b.d);
-  nearPl=out.slice(0,26);for(const o of nearPl)o.y=terrainH(o.x,o.z);
+  {let m=0;nearPl=out.filter(o=>o.r!==7||++m<=2).slice(0,30);}for(const o of nearPl)o.y=terrainH(o.x,o.z);
 }
 let showCt=true;
 function drawLabels(){
@@ -3821,12 +3855,17 @@ document.addEventListener('DOMContentLoaded',()=>{try{
 }
 (document.readyState==='loading')?document.addEventListener('DOMContentLoaded',ctlNewInit):ctlNewInit();
 </script>
-<script>(function(){const CUR=168;const b=document.getElementById('verBtn');if(!b)return;
+<script>(function(){const CUR=169;const SITE='https://yoyoxxxx94-cloud.github.io/yahya-air-apk/',PCF='https://github.com/yoyoxxxx94-cloud/yahya-air-apk/releases/latest/download/yahya-air-computer.html',VJ=(window.PC_FILE?SITE:'')+'version.json?t=';
+const $1=i=>document.getElementById(i);if($1('pcL')){$1('pcT').textContent='النسخة '+CUR+'. الرابط يفتح اللعبة مباشرة ويبقى على آخر نسخة. والتحميل ملف واحد نحو 27 ميجابايت.';
+const base=$1('pcT').textContent,msg=t=>{const e=$1('pcT');e.textContent=t;e.style.color='#7dffb0';setTimeout(()=>{e.textContent=base;e.style.color='';},5000);};
+$1('pcL').onclick=async()=>{const m={title:'YAHYA AIR',text:'لعبة YAHYA AIR للكمبيوتر',url:SITE};try{if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share(m);return;}}catch(e){if(e&&e.name==='AbortError')return;}try{await navigator.clipboard.writeText(SITE);msg('✓ تم نسخ الرابط: '+SITE);}catch(e){prompt('انسخ الرابط:',SITE);}};
+$1('pcD').onclick=()=>{msg('⬇️ بدأ التحميل. بعد انتهائه انقل الملف إلى الكمبيوتر وافتحه بضغطتين.');window.open(PCF,'_blank','noopener');};}
+const b=document.getElementById('verBtn');if(!b)return;
 const say=m=>{if(typeof toast==='function')toast(m,2200);};
-b.onclick=async()=>{b.classList.add('chk');try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();b.classList.remove('chk');
-if(j.build>CUR){say('يوجد تحديث '+j.build+'، جارٍ التنزيل…');location.href='./index.html?v='+j.build;}
+b.onclick=async()=>{b.classList.add('chk');try{const r=await fetch(VJ+Date.now(),{cache:'no-store'});const j=await r.json();b.classList.remove('chk');
+if(j.build>CUR){say('يوجد تحديث '+j.build+'، جارٍ التنزيل…');if(window.PC_FILE)window.open(/; wv\)/.test(navigator.userAgent)?PCF.replace('yahya-air-computer.html','app-debug.apk'):PCF,'_blank','noopener');else location.href='./index.html?v='+j.build;}
 else say('أنت على أحدث نسخة ('+CUR+')');}catch(e){b.classList.remove('chk');say('تعذّر التحقق من التحديث');}};
-async function chkUpd(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();b.classList.toggle('upd',j.build>CUR);b.classList.toggle('ok',j.build<=CUR);}catch(e){}}
+async function chkUpd(){try{const r=await fetch(VJ+Date.now(),{cache:'no-store'});const j=await r.json();b.classList.toggle('upd',j.build>CUR);b.classList.toggle('ok',j.build<=CUR);}catch(e){}}
 chkUpd();setInterval(chkUpd,120000);})();</script>
 <script>(function(){let last=0,box=null,tm=0;
 const show=(m)=>{const now=Date.now();if(now-last<1500)return;last=now;try{

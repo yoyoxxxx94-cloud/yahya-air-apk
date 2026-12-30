@@ -31,10 +31,28 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
 
         web.setWebChromeClient(new WebChromeClient());
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
+                    openOutside(url);
+                    return true;
+                }
+                return false;
+            }
+        });
+        web.setDownloadListener((url, agent, disposition, mime, length) -> openOutside(url));
         setContentView(web);
 
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /* الروابط والتحميل تُفتح في متصفح الجوال */
+    private void openOutside(String url) {
+        try {
+            startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+        } catch (Exception ignored) {
+        }
     }
 
     @Override

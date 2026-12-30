@@ -28,8 +28,10 @@ jobs:
         if: env.KS_B64 != ''
         run: echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/yahya.jks"
 
-      - name: Stamp build number into app
-        run: sed -i 's/data-build="0"/data-build="${{ github.run_number }}"/' app/src/main/assets/index.html
+      - name: Put the latest game inside the app
+        run: |
+          python3 tools/build_pc.py yahya-air-computer.html
+          cp yahya-air-computer.html app/src/main/assets/index.html
 
       - name: Build debug APK
         env:
@@ -48,4 +50,6 @@ jobs:
         with:
           tag_name: v1.23-build${{ github.run_number }}
           name: YAHYA AIR build ${{ github.run_number }}
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: |
+            app/build/outputs/apk/debug/app-debug.apk
+            yahya-air-computer.html
