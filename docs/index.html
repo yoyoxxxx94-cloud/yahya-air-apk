@@ -462,6 +462,13 @@ body.pc.icD.icD.icD.icD #ctlNew #cbPe.eqon,body.pc.icD.icD.icD.icD #ctlNew #cbEq
 body.pc #mslEndP{left:50%;right:auto;width:440px;transform:translateX(-50%)}
 button[data-kb][data-pr]::after,button:not([data-kb])[data-pr]::before{content:'';position:absolute;inset:calc(-7% - 4px)}
 #kbV .k{transition:scale .2s cubic-bezier(.3,1.7,.5,1)}#kbV .k.dn{scale:.9;transition:scale .06s ease-out}
+#frC{display:none;position:absolute;left:0;right:0;bottom:0;z-index:510;direction:rtl;background:rgba(16,24,34,.9);color:#fff;border-radius:10px 10px 0 0}body.frc #frC{display:block}
+#frC .fg{display:flex;gap:8px;padding:5px 10px 5px;align-items:center}#frC .fr{flex:1;display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;line-height:1.25}#frC .fr b{font-size:14.5px;white-space:nowrap;overflow:hidden}#frC .fr b+i+b{text-align:left}#frC small{font-size:10.5px;font-weight:400;color:#b9c6d3}#frC .fr i{font-style:normal;font-size:14px;color:#ffd21f;transform:scaleX(-1);text-align:center}
+#frC u{grid-column:1/4;display:block;height:3px;background:rgba(255,255,255,.25);border-radius:3px;margin:2px 0;text-decoration:none}#frC s{display:block;height:3px;width:0;background:#ffd21f;border-radius:3px}#frC p{margin:0;font-size:10px;color:#cdd8e2;white-space:nowrap}#frC p+p{grid-column:2/4;text-align:left}
+#frC .fn{border-right:1px solid rgba(255,255,255,.22);padding-right:9px;min-width:74px;white-space:nowrap;line-height:1.3}#frC .fn b{display:block;font-size:12px}#frC .fn em{font-style:normal;font-size:10px;color:#ffd21f;font-weight:700}
+#map,#map *{touch-action:none!important}#mapView{overflow:hidden;overflow:clip}#mLoc:not(.on){color:#ffd21f;border-color:#ffd21f}
+body.frc #mapHead .mcards,body.frc #mapHead #mInfo{display:none}body.frc #mSide{bottom:66px}.plIcon{cursor:pointer}
+@media(min-width:760px){#frC{left:50%;right:auto;width:470px;transform:translateX(-50%)}}
 </style>
 </head>
 <body data-tab="fly"><div id="cover"><div class="cvT">YAHYA AIR</div><div class="cvS">جارٍ تجهيز المطار…</div></div>
@@ -475,7 +482,7 @@ button[data-kb][data-pr]::after,button:not([data-kb])[data-pr]::before{content:'
   <div class="cell"><b id="hVs">0</b><i>رأسي</i></div>
   <div class="cell"><b id="hHdg">0</b><i>اتجاه</i></div>
   </div>
-<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">172</button><button id="bVol" title="مستوى صوت الطائرة (V)">🔊 1</button><button id="bFs" title="ملء الشاشة">⛶</button><button id="bKb" title="إظهار حروف الكيبورد أو إخفاؤها (0)">⌨️</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
+<div id="topRow"><button id="bPause">⏸ إيقاف</button><button id="bTO">إقلاع آلي</button><button id="bAP">مسار آلي</button><button id="bLand">هبوط آلي</button><button id="bAcc">تسريع</button><button id="dnBtn" title="ليل/نهار">☀️</button><button id="cldBtn" title="إخفاء الغيم 50%">☁️</button><button id="verBtn" title="رقم النسخة">173</button><button id="bVol" title="مستوى صوت الطائرة (V)">🔊 1</button><button id="bFs" title="ملء الشاشة">⛶</button><button id="bKb" title="إظهار حروف الكيبورد أو إخفاؤها (0)">⌨️</button><button id="bLn" title="خط الهبوط"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M6 32 L33 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M26 11 L33 13 L31 20" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M4 36 H36" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/></svg></button><button id="bCt" style="display:none">🏙</button><button id="camBtn" title="الكاميرا"><svg viewBox="0 0 40 40" width="26" height="26"><line x1="20" y1="3" x2="20" y2="37" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M20 6 L22.5 15 L32 19.5 L32 21.5 L22.5 20 L22 28 L25.5 30.5 L25.5 32.5 L20 31 L14.5 32.5 L14.5 30.5 L18 28 L17.5 20 L8 21.5 L8 19.5 L17.5 15 Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></button></div>
 <canvas id="miniMap" width="176" height="108" title="بوصلة المسار"></canvas>
 <div id="topMsg"><div id="info"><span id="infoTxt"></span></div><div id="navArrow"><svg viewBox="0 0 40 40"><path d="M20 3L35 33L20 26L5 33Z"/></svg><span id="navTxt"></span></div><div id="toast"></div></div>
 <canvas id="lblCv"></canvas><div id="sndPanel"><div class="sh"><b>أصوات الطائرة</b><button id="sndClose">✕</button></div><div class="sd">اضغط ▶ للاستماع، ثم «تفعيل» لتستخدمه الطائرة. يُحفظ اختيارك تلقائياً.</div><div id="sndList"></div></div><div id="glare"></div>
@@ -531,16 +538,17 @@ button[data-kb][data-pr]::after,button:not([data-kb])[data-pr]::before{content:'
   </div>
   <div id="mSide">
     <button id="mRot" title="اتجاه الخريطة"><svg viewBox="0 0 40 40" width="30" height="30"><g id="cmpDial"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 3.5L24.5 12.5H15.5Z" fill="#e5483a"/><path d="M20 36.5L24.5 27.5H15.5Z" fill="currentColor" opacity=".5"/></g><g id="cmpPl"><path d="M20 11L24.5 27L20 24L15.5 27Z" fill="currentColor" stroke="none"/></g></svg></button>
-    <button id="mLoc" class="on" title="موقعي">⌖</button>
+    <button id="mLoc" class="on" title="الوضع الطبيعي: الطائرة ومسارها"><svg viewBox="-40 -40 80 80" width="28" height="28"><path d="M-36 -20V-36H-20M20 -36H36V-20M36 20V36H20M-20 36H-36V20" fill="none" stroke="currentColor" stroke-width="5"/><path transform="scale(.78)" d="M0 -30C3 -30 4.2 -25 4.200 -19L4.200 -9L29 8L29 13L4.200 6L3.400 20L11 26L11 30L0 27L-11 30L-11 26L-3.400 20L-4.200 6L-29 13L-29 8L-4.200 -9L-4.200 -19C-4.200 -25 -3 -30 0 -30Z" fill="currentColor"/></svg></button>
     <button id="mFit" title="كل المسار">⤢</button>
     <button id="mZP">+</button>
     <button id="mZM">−</button>
   </div>
+  <div id="frC"><div class="fg"><div class="fr"><b><span id="fcA"></span> <small id="fcAn"></small></b><i>✈</i><b><span id="fcB"></span> <small id="fcBn"></small></b><u><s id="fcP"></s></u><p id="fcD"></p><p id="fcR"></p></div><div class="fn"><em><span id="fcT"></span></em><b id="fcH"></b><b id="fcV"></b></div></div></div>
 </div>
 
 <div class="view" id="tripView">
   <div class="tcard">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="172" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2>الرحلة</h2><span id="verTag" data-build="173" style="font-size:12px;opacity:.75">تحديث ٠</span><script>(function(){var e=document.getElementById("verTag");if(!e)return;var n=e.getAttribute("data-build")||"0";var A="٠١٢٣٤٥٦٧٨٩";e.textContent="تحديث "+n.replace(/[0-9]/g,function(d){return A[+d];});})();</script></div>
     <div id="tpick"><button id="pFrom"></button><button id="pTo"></button></div>
     <div id="volRow"><div style="margin:10px 0 2px;font-size:14px">مستوى صوت الطائرة</div><div class="row" style="gap:8px"><button id="vl1" class="sel wide">1</button><button id="vl2" class="sel wide">2</button><button id="vl3" class="sel wide">3</button><button id="vlT" class="sel wide">▶ تجربة</button></div></div>
     <div style="margin:10px 0 2px;font-size:14px">الطائرة</div><div class="row" id="plRow" style="gap:8px"><button id="pl1" class="sel wide">1 · KC-10 الأمريكية</button><button id="pl2" class="sel wide">2 · Boeing 787</button><button id="pl3" class="sel wide">3 · F-15E الحربية</button></div><button id="kcBtn" class="sel wide">⌨️ مفاتيح الكيبورد — تغيير الحروف ▾</button><div id="kcList"></div><div id="kc10Credit" style="font-size:10.5px;opacity:.75;margin:4px 2px 6px;line-height:1.5">المجسمات: KC-10 Extender للمؤلف Muhamad Mirza Arrafi، وBoeing 787 Dreamliner للمؤلف themaker845، وF-15E للمؤلف Gabtors2025b، وStorm Shadow للمؤلف Viktor_، وT-90AM للمؤلف Muhamad Mirza Arrafi، وUral 44202 للمؤلف Thcyrax، وBTR-90 للمؤلف 42manako (مع تعديل). الترخيص <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC-BY-4.0</a>. وBTR-82A وS-400 للمؤلف 42manako بترخيص <a href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener" style="color:inherit">CC-BY-NC-4.0</a> (غير تجاري). صور Sentinel-2: <a href="https://s2maps.eu" target="_blank" rel="noopener" style="color:inherit">Sentinel-2 cloudless - https://s2maps.eu</a> by <a href="https://eox.at" target="_blank" rel="noopener" style="color:inherit">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2024)، بترخيص <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC-BY-NC-SA-4.0</a>، مع تعديل الألوان.</div>
@@ -2642,41 +2650,114 @@ function drawADI(){
 
 /* ---------- الخريطة ---------- */
 let map=null,rtLbl=null,planeMk=null,routeLn=null,trailLn=null,follow=true,trail=[],lblLayers={1:null,2:null,3:null,4:null},mapT=0;
-const PLANE_SVG='<svg viewBox="0 0 64 64"><path d="M32 3c2.2 0 3.4 2 3.4 5.5V22l23 15v6.5L35.4 36v12.5l6.6 5v5l-10-2.6-10 2.6v-5l6.6-5V36L6 43.500V37l23-15V8.500C29 5 30 3 32 3z" fill="#fff" stroke="#10202c" stroke-width="2.200" stroke-linejoin="round"/></svg>';
+const PLANE_SVG='<svg viewBox="-34 -34 68 68"><path d="M0 -30C3 -30 4.2 -25 4.200 -19L4.200 -9L29 8L29 13L4.200 6L3.400 20L11 26L11 30L0 27L-11 30L-11 26L-3.400 20L-4.200 6L-29 13L-29 8L-4.200 -9L-4.200 -19C-4.200 -25 -3 -30 0 -30Z" fill="#ffd21f" stroke="#3b2f00" stroke-width="2.200" stroke-linejoin="round"/></svg>';
 function initMap(){
   if(typeof L==='undefined'||map)return;
-  map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:4,maxZoom:12}).setView([24,44],11);
-  const tTerr=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,maxNativeZoom:13});
-  const tNorm=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,maxNativeZoom:19});
+  map=L.map('map',{touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,zoomControl:false,attributionControl:false,minZoom:4,maxZoom:17}).setView([24,44],11);
+  const tTerr=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,maxNativeZoom:13});
+  const tNorm=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,maxNativeZoom:19});
   window.mapMode='terr';
   const upd=()=>corrSched(1);
   map.on('moveend',()=>corrSched());
-  map.on('moveend',corrUpdate);map.on('zoomend',corrZoom);setTimeout(corrUpdate,300);
+  let cuT=0;map.on('moveend',()=>{if(!cuT)cuT=setTimeout(()=>{cuT=0;corrUpdate();},400);});map.on('zoomend',corrZoom);setTimeout(corrUpdate,300);
   const tSat0=1;
-  const tSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,maxNativeZoom:18});
-  document.querySelectorAll('#mType button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;window.mapMode=m;[tTerr,tNorm,tSat].forEach(t=>map.removeLayer(t));(m==='terr'?tTerr:m==='sat'?tSat:tNorm).addTo(map);document.querySelectorAll('#mType button').forEach(x=>x.classList.toggle('on',x===b));const e=document.getElementById('map');e.classList.toggle('norm',m==='norm');e.classList.toggle('sat',m==='sat');upd();});
-  planeMk=L.marker([24,44],{icon:L.divIcon({className:'plIcon',html:'<div>'+PLANE_SVG+'</div>',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:1000}).addTo(map);
-  map.getContainer().addEventListener('touchstart',e=>{if(e.touches.length>=2)pinchFlag=true;},{passive:true});
-  map.getContainer().addEventListener('touchend',e=>{if(e.touches.length===0)setTimeout(()=>{pinchFlag=false;},350);},{passive:true});
-  map.on('dragstart',()=>{if(pinchFlag||mapHU)return;follow=false;planeWasVis=true;$('mLoc').classList.remove('on');});
+  const tSat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false',{maxZoom:17,maxNativeZoom:17,zIndex:2});
+  /* تحتها صورة أبعد تظهر فقط حيث لا توجد صورة قريبة */
+  const tLow=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{minZoom:14,maxZoom:17,maxNativeZoom:13,zIndex:1});
+  document.querySelectorAll('#mType button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;window.mapMode=m;[tTerr,tNorm,tSat,tLow].forEach(t=>map.removeLayer(t));if(m==='sat')tLow.addTo(map);(m==='terr'?tTerr:m==='sat'?tSat:tNorm).addTo(map);document.querySelectorAll('#mType button').forEach(x=>x.classList.toggle('on',x===b));const e=document.getElementById('map');e.classList.toggle('norm',m==='norm');e.classList.toggle('sat',m==='sat');upd();});
+  planeMk=L.marker([24,44],{icon:L.divIcon({className:'plIcon',html:'<div>'+PLANE_SVG+'</div>',iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:1000}).addTo(map);planeMk.on('click',()=>{if(performance.now()-pzT>450)frSet(!frOn);});
+  mapPinch();
+  map.on('dragstart',()=>{if(mapHU)return;setFollow(false);});
   $('mRot').onclick=()=>{mapHU=!mapHU;applyMapMode();toast(mapHU?'الخريطة تدور مع اتجاه الطائرة':'الشمال إلى الأعلى');};
-  window.addEventListener('resize',()=>{if(mapHU)applyMapMode();});
-  $('mLoc').onclick=()=>{follow=true;$('mLoc').classList.add('on');updateMap(true);};
-  $('mFit').onclick=()=>{if(mapHU){mapHU=false;applyMapMode();}follow=false;$('mLoc').classList.remove('on');const a=AIRPORTS[depIdx],b=AIRPORTS[destIdx];map.fitBounds([[a.lat,a.lon],[b.lat,b.lon]],{padding:[60,60],paddingTopLeft:[60,230]});};
-  $('mZP').onclick=()=>map.zoomIn();$('mZM').onclick=()=>map.zoomOut();
+  window.addEventListener('resize',()=>{if(tab==='map')mapHU?applyMapMode():mapSize();});
+  /* الوضع الطبيعي: الطائرة في الوسط ومعها مسارها */
+  $('mLoc').onclick=()=>{setFollow(true);if(!frOn)frSet(true);mapZoom(11);};
+  $('mFit').onclick=()=>{if(mz)mapZoomEnd();if(mapHU){mapHU=false;applyMapMode();}setFollow(false);const a=AIRPORTS[depIdx],b=AIRPORTS[destIdx],H=$('mapView').clientHeight;map.fitBounds([[a.lat,a.lon],[b.lat,b.lon]],{animate:false,paddingTopLeft:[60,frOn?120:230],paddingBottomRight:[40,frOn?140:H*.2+60]});updateMap(true);};
+  $('mZP').onclick=()=>mapZoom(Math.round(mz?mz.t:map.getZoom())+1);$('mZM').onclick=()=>mapZoom(Math.round(mz?mz.t:map.getZoom())-1);
   buildMapRoute();
 }
 function buildMapRoute(){
   corrBuildSamples();
   if(!map)return;
-  if(routeLn)map.removeLayer(routeLn);if(trailLn)map.removeLayer(trailLn);
-  const a=AIRPORTS[depIdx],b=AIRPORTS[destIdx];
-  {let pts=[];if(S.rt&&S.rt.n){const st=Math.max(1,Math.floor(S.rt.n/500));for(let i=S.rt.sIdx||0;i<S.rt.n;i+=st){const q=unproj(S.rt.x[i],S.rt.z[i]);pts.push([q.lat,q.lon]);}const q=unproj(S.rt.x[S.rt.n-1],S.rt.z[S.rt.n-1]);pts.push([q.lat,q.lon]);}else pts=[[a.lat,a.lon],[b.lat,b.lon]];
-  routeLn=L.polyline(pts,{color:'#1f78ff',weight:2.5,opacity:.95}).addTo(map);}
-  trailLn=L.layerGroup().addTo(map);trailDrawn=0;
+  for(const l of [routeLn,leadLn,trailLn,tipLn])if(l)map.removeLayer(l);
+  const a=AIRPORTS[depIdx],b=AIRPORTS[destIdx];frPts=[];
+  if(S.rt&&S.rt.n)frPts=frSmooth();
+  else for(const p of [a,b]){const q=proj(p.lat,p.lon);const l=frPts[0];frPts.push({x:q.x,z:q.z,s:l?Math.hypot(q.x-l.x,q.z-l.z):0,ll:[p.lat,p.lon]});}
+  const wl={color:'#fff',weight:1.3,opacity:.9,interactive:false,smoothFactor:.25,lineJoin:'round'};routeLn=L.polyline([],wl);leadLn=L.polyline([],wl);tipLn=L.polyline([],{weight:1.8,interactive:false});trailLn=L.layerGroup();trailDrawn=0;trLast=null;frBi=-1;
+  if(frOn)for(const l of [routeLn,leadLn,trailLn,tipLn])l.addTo(map);
   setTimeout(corrUpdate,200);
   corrSched(1);
 }
+/* ===== المسار والبطاقة: يظهران بالضغط على الطائرة في الخريطة، ويختفيان بضغطة ثانية ===== */
+let frOn=false,frPts=[],tipLn=null,leadLn=null,trLast=null,frBi=-1;try{frOn=localStorage.getItem('yahya-path')==='1';}catch(e){}
+function frSet(v){
+  frOn=v;try{localStorage.setItem('yahya-path',v?'1':'0');}catch(e){}
+  document.body.classList.toggle('frc',v);if(map&&routeLn)for(const l of [routeLn,leadLn,trailLn,tipLn])v?l.addTo(map):map.removeLayer(l);if(map)mapSize();updateMap(true);}
+/* لون ما خلف الطائرة: أخضر منخفضة ثم أزرق كلما ارتفعت. والبرتقالي والأحمر للانحراف عن المسار كما كانا */
+const frCol=q=>q.off===2?'#ff2d2d':q.off===1?'#ff9a1f':'hsl('+(130+q.c*6.5)+',95%,'+(48+q.c*.7)+'%)';
+function frNow(){const ll=unproj(S.x,S.z),dv=S.onGround?null:routeDev(),f=clamp(1-Math.hypot(S.dest.x-S.x,S.dest.z-S.z)/Math.max(1,totalDist),0,1),h=S.y-(AIRPORTS[depIdx].elev*(1-f)+AIRPORTS[destIdx].elev*f);
+  return{la:ll.lat,lo:ll.lon,c:S.onGround?0:Math.round(13*Math.pow(clamp(h/9000,0,1),.7)),off:!dv?0:dv.d>1000?2:dv.d>300?1:0};}
+/* المسار منحنى ناعم: نقاط متقاربة في الدوران ومتباعدة في الخط المستقيم */
+function frSmooth(){
+  const R=S.rt,n=R.n,o=[],P=i=>{i=clamp(i,0,n-1);return[R.x[i],R.z[i]];};let c=0,lx=0,lz=0,la=null,ls=0;
+  const put=(x,z)=>{const q=unproj(x,z);o.push({x,z,s:c,ll:[q.lat,q.lon]});ls=c;};
+  for(let i=R.sIdx||0;i<n-1;i++){const a=P(i-1),b=P(i),d=P(i+1),e=P(i+2),L=Math.hypot(d[0]-b[0],d[1]-b[1]);if(L<.5)continue;const m=Math.max(1,Math.ceil(L/90));
+    for(let k=0;k<m;k++){const t=k/m,t2=t*t,t3=t2*t,h=j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-e[j])*t2+(3*b[j]-a[j]-3*d[j]+e[j])*t3),x=h(0),z=h(1);
+      if(!o.length){lx=x;lz=z;put(x,z);continue;}
+      const w=Math.hypot(x-lx,z-lz);if(w<.5)continue;c+=w;const g=Math.atan2(x-lx,z-lz);lx=x;lz=z;if(la===null)la=g;if(Math.abs(Math.sin(g-la))>.008||c-ls>1500){la=g;put(x,z);}}}
+  const z=P(n-1);c+=Math.hypot(z[0]-lx,z[1]-lz);put(z[0],z[1]);return o;}
+function frDraw(ll){
+  if(!frOn||!trailLn||!routeLn)return;
+  while(trailDrawn<trail.length){const q=trail[trailDrawn],p=trail[trailDrawn-1];if(p){const k=frCol(q);if(trLast&&trLast.k===k)trLast.l.addLatLng([q.la,q.lo]);else{trLast={k,l:L.polyline([[p.la,p.lo],[q.la,q.lo]],{color:k,weight:1.8,opacity:1,smoothFactor:.25,interactive:false})};trLast.l.addTo(trailLn);}}trailDrawn++;}
+  frLive(ll);
+}
+/* ما يلامس الطائرة من الخطين: يتحدث في كل إطار فيبقى الخط ملتصقاً بها */
+function frLive(ll){
+  if(!frOn||!tipLn||!leadLn)return;const e=trail[trail.length-1],me=[ll.lat,ll.lon];
+  if(e){tipLn.setStyle({color:frCol(e)});tipLn.setLatLngs([[e.la,e.lo],me]);}else tipLn.setLatLngs([]);
+  if(S.crashed||frPts.length<2){leadLn.setLatLngs([]);routeLn.setLatLngs([]);frBi=-1;return;}
+  /* أقرب موضع على المسار */
+  let bi=0,bd=1e30,bt=0;for(let i=0;i<frPts.length-1;i++){const a=frPts[i],b=frPts[i+1],dx=b.x-a.x,dz=b.z-a.z,t=clamp(((S.x-a.x)*dx+(S.z-a.z)*dz)/(dx*dx+dz*dz||1),0,1),d=(S.x-a.x-dx*t)**2+(S.z-a.z-dz*t)**2;if(d<bd-1){bd=d;bi=i;bt=t;}}
+  const a=frPts[bi],b=frPts[bi+1],px=a.x+(b.x-a.x)*bt,pz=a.z+(b.z-a.z)*bt,s0=a.s+(b.s-a.s)*bt,ox=S.x-px,oz=S.z-pz,D=Math.hypot(ox,oz),L=Math.max(2500,D*7),end=frPts[frPts.length-1].s;
+  /* الجزء القريب: يبدأ من أنف الطائرة ويلتحم بالمسار بنعومة */
+  const A=[me];let j=bi,s=s0;const N=48;for(let k=1;k<=N;k++){s=s0+L*k/N;if(s>=end)break;while(j<frPts.length-2&&frPts[j+1].s<s)j++;const u=frPts[j],v=frPts[j+1],t=(s-u.s)/(v.s-u.s||1),m=k/N,w=1-m*m*m*(m*(6*m-15)+10),q=unproj(u.x+(v.x-u.x)*t+ox*w,u.z+(v.z-u.z)*t+oz*w);A.push([q.lat,q.lon]);}
+  while(j<frPts.length-1&&frPts[j].s<=s)j++;A.push(frPts[j].ll);leadLn.setLatLngs(A);
+  if(j!==frBi){frBi=j;routeLn.setLatLngs(frPts.slice(j).map(p=>p.ll));}}
+function frCard(rem){
+  if(!frOn)return;const d=AIRPORTS[depIdx],t=AIRPORTS[destIdx],f=clamp(1-rem/totalDist,0,1),n=v=>Math.round(v).toLocaleString('en-US'),nm=a=>String(a.ar||a.id).split(' – ')[0],set=(i,v)=>{const e=$(i);if(e.textContent!==v)e.textContent=v;};
+  set('fcT',['','KC-10','B787','F-15E'][plSel]);set('fcA',d.id);set('fcAn',nm(d));set('fcB',t.id);set('fcBn',nm(t));
+  $('fcP').style.width=(f*100).toFixed(1)+'%';set('fcD',S.onGround&&f<.02?'على المدرج':'قطعت '+n(totalDist*f/1000)+' كم');
+  set('fcR','باقي '+n(rem/1000)+' كم'+(!S.onGround?' · '+n(rem/Math.max(S.v,60)/60)+' د':''));set('fcH',n(dispAlt()*3.28084)+' قدم');set('fcV',n(S.v*1.94384)+' عقدة');}
+const setFollow=v=>{follow=v;$('mLoc').classList.toggle('on',v);};
+/* ===== التكبير: دائماً حول الطائرة وهي تتحرك، فلا تختفي ولا يبتعد الخط عنها ===== */
+let mz=null,pzT=-9e9;
+function mapZoom(t){
+  if(!map)return;t=clamp(t,4,17);setFollow(true);
+  if(!mz){map._stop();const ll=unproj(S.x,S.z);planeMk.setLatLng([ll.lat,ll.lon]);mapFollow(ll);map._moveStart(true,false);mz={z:map.getZoom(),pinch:false};}
+  mz.t=t;}
+function mapZoomTo(z){const ll=unproj(S.x,S.z),c=L.latLng(ll.lat,ll.lon);planeMk.setLatLng(c);map._move(c,z,{pinch:true,round:false});const R=map._renderer;if(R&&R._map)R._reset();frLive(ll);}
+function mapZoomEnd(){const t=Math.round(clamp(mz.t,4,17)),ll=unproj(S.x,S.z);mapZoomTo(t+.0005);map._move(L.latLng(ll.lat,ll.lon),t);map._moveEnd(true);mz=null;frLive(ll);corrSched(1);}
+function mapTick(dt){
+  if(!map||!planeMk)return;
+  if(mz){mz.z+=(mz.t-mz.z)*(1-Math.exp(-dt*(mz.pinch?30:13)));if(!mz.pinch&&Math.abs(mz.t-mz.z)<.012)mapZoomEnd();else mapZoomTo(mz.z);return;}
+  if(paused||map.getZoom()<12)return;const ll=unproj(S.x,S.z);planeMk.setLatLng([ll.lat,ll.lon]);if(follow)mapFollow(ll);frLive(ll);}
+function mapFollow(ll){if(!mz)map.setView([ll.lat,ll.lon],map.getZoom(),{animate:false});}
+/* إصبعان أو عجلة الفأرة أو ضغطتان: كلها تكبّر على الطائرة */
+function mapPinch(){
+  const v=$('mapView'),P=new Map();v.addEventListener('scroll',()=>{v.scrollLeft=0;v.scrollTop=0;});let d0=1,z0=0;const D=()=>{const a=[...P.values()];return Math.max(12,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y));};
+  v.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.target.closest('#map'))return;if(e.isPrimary)P.clear();P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2){d0=D();z0=mz?mz.z:map.getZoom();mapZoom(z0);mz.pinch=true;pzT=performance.now();}},true);
+  addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;if(P.size===2&&mz){mz.t=clamp(z0+Math.log2(D()/d0),4,17);pzT=performance.now();}},true);
+  const up=e=>{if(!P.delete(e.pointerId))return;if(mz&&mz.pinch&&P.size<2){mz.pinch=false;const k=mz.t-z0;mz.t=clamp(Math.round(mz.t+(k>.15?.2:k<-.15?-.2:0)),4,17);pzT=performance.now();}};
+  addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);
+  let wA=0;v.addEventListener('wheel',e=>{if(!e.target.closest('#map'))return;e.preventDefault();wA+=e.deltaY*(e.deltaMode===1?33:1);if(Math.abs(wA)<50)return;const g=wA>0?-1:1;wA=0;mapZoom(Math.round(mz?mz.t:map.getZoom())+g);},{passive:false});
+  map.on('dblclick',()=>mapZoom(Math.round(mz?mz.t:map.getZoom())+1));}
+/* وسط الخريطة هو وسط الجزء الظاهر منها، فتبقى الطائرة فيه تماماً */
+function mapSize(){
+  const el=$('map'),mv=$('mapView'),H=mv.clientHeight,k=frOn?-27:H*.1;
+  if(mapHU){const W=mv.clientWidth,d=Math.ceil(Math.hypot(W,H))+16+Math.abs(k)*2;el.style.inset='auto';el.style.width=d+'px';el.style.height=d+'px';el.style.left=((W-d)/2)+'px';el.style.top=((H-d)/2+k)+'px';}
+  else{el.style.top=Math.min(0,2*k)+'px';el.style.bottom=-Math.max(0,2*k)+'px';}
+  map.invalidateSize({animate:false,pan:false});}
 let nbT=-9,nbV={name:null,d:0};
 function nearBoxCity(){
   const now=performance.now();if(now-nbT<1000)return nbV;nbT=now;
@@ -2686,14 +2767,13 @@ function nearBoxCity(){
   for(const p of PLACES)test(p.n,p.lat,p.lon,p.r>=3?8000:p.r===2?3000:0);
   nbV=best?{name:best,d:bdd}:{name:null,d:0};return nbV;
 }
-let mapHU=false,mapRotA=0,lastPsiDeg=null,planeWasVis=true,pinchFlag=false;
+let mapHU=false,mapRotA=0,lastPsiDeg=null;
 function applyMapMode(){
-  if(!map)return;const mv=$('mapView'),el=$('map');
-  if(mapHU){const W=mv.clientWidth,H=mv.clientHeight,d=Math.ceil(Math.hypot(W,H))+16;
-    el.classList.add('hu');el.style.inset='auto';el.style.width=d+'px';el.style.height=d+'px';el.style.left=((W-d)/2)+'px';el.style.top=((H-d)/2)+'px';
-    map.dragging.disable();map.options.touchZoom='center';follow=true;$('mLoc').classList.add('on');}
-  else{el.classList.remove('hu');el.style.cssText='';map.dragging.enable();map.options.touchZoom=true;el.style.removeProperty('--cr');}
-  lastPsiDeg=null;map.invalidateSize();$('mRot').classList.toggle('on',mapHU);updateMap(true);
+  if(!map)return;const el=$('map');
+  if(mz)mapZoomEnd();
+  if(mapHU){el.classList.add('hu');map.dragging.disable();setFollow(true);}
+  else{el.classList.remove('hu');el.style.cssText='';map.dragging.enable();el.style.removeProperty('--cr');}
+  lastPsiDeg=null;mapSize();$('mRot').classList.toggle('on',mapHU);updateMap(true);
 }
 /* ---------- معالم على جانبي خط السير (٥٠ كم) ---------- */
 const corrDone=new Set(),corrQ=[];let corrBusy=0,corrSeen=new Set(),corrSamp=[];
@@ -2722,6 +2802,8 @@ function corrSched(f){if(f)corrF=true;if(corrRT)return;corrRT=setTimeout(()=>{co
 function corrZoom(){corrSched();}
 /* نقطة صغيرة والاسم تحتها، ولا يتداخل اسمان: الأهم يبقى والآخر يختفي */
 const corrCv=document.createElement('canvas').getContext('2d');
+/* عند التكبير يوضع اسم المطار بجانب المدرج لا فوقه */
+function apSide(a,z){if(z<14)return{lat:a.lat,lon:a.lon};const h=(a.hdg+90)*D2R,m=z>=16?230:z>=15?380:700;return{lat:a.lat+m*Math.cos(h)/111320,lon:a.lon+m*Math.sin(h)/(111320*Math.cos(a.lat*D2R))};}
 function corrRender(){
   if(!map)return;if(corrLG)map.removeLayer(corrLG);corrLG=L.layerGroup().addTo(map);
   const z=map.getZoom(),b=map.getBounds().pad(.15),items=[],box=[],seen=[],sz=map.getSize();corrAt={z,c:map.getCenter()};
@@ -2730,7 +2812,7 @@ function corrRender(){
   const put=(n,la,lo,f)=>{corrCv.font=f;const w=corrCv.measureText(n).width/2+6,p=at(la,lo),q=[p[0]-w,p[1]-5,p[0]+w,p[1]+23];if(box.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]))return false;box.push(q);return true;};
   const add=(n,la,lo,r,m)=>{if(z>=m&&b.contains([la,lo]))items.push({n,lat:la,lon:lo,r});};
   /* المطارات بعد المدن الكبيرة: عند الضيق يبقى اسم المدينة */
-  for(const a of new Set([...AIRPORTS,AIRPORTS[depIdx],AIRPORTS[destIdx]]))if(a&&b.contains([a.lat,a.lon]))items.push({n:'✈ مطار '+(BUILTIN.includes(a)?a.ar.split(' – ')[0]:apTitle(a)),lat:a.lat,lon:a.lon,r:a===AIRPORTS[depIdx]||a===AIRPORTS[destIdx]?1.2:1.6,a:1});
+  for(const a of new Set([...AIRPORTS,AIRPORTS[depIdx],AIRPORTS[destIdx]]))if(a&&b.contains([a.lat,a.lon]))items.push({n:'✈ مطار '+(BUILTIN.includes(a)?a.ar.split(' – ')[0]:apTitle(a)),...apSide(a,z),r:a===AIRPORTS[depIdx]||a===AIRPORTS[destIdx]?1.2:1.6,a:1});
   for(const t of routeTowns)add(t.name,t.lat,t.lon,1.5,5);
   for(const c of CITIES)add(c[0],c[1],c[2],c[3],[0,4,6,7,6][c[3]]||6);
   for(const p of CORR)add(p.n,p.lat,p.lon,p.r,CK[p.r]);
@@ -2771,14 +2853,14 @@ function corrUpdate(){
   corrPump();
 }
 let trailDrawn=0;
-function recTrail(){if(S.onGround||!started||paused||S.time-mapT<3)return;mapT=S.time;const ll=unproj(S.x,S.z),dv=routeDev();trail.push({la:ll.lat,lo:ll.lon,off:!dv?0:dv.d>1000?2:dv.d>300?1:0});}
+let recPsi=0;
+function recTrail(){if(!started||paused||S.crashed||S.time-mapT<(Math.abs(Math.sin(S.psi-recPsi))>.02?.4:3)||S.onGround&&S.v<3)return;mapT=S.time;recPsi=S.psi;trail.push(frNow());}
 function updateMap(force){
   if(!map)return;document.body.style.setProperty('--mh',$('mapHead').offsetHeight+'px');
   const ll=unproj(S.x,S.z),dest=AIRPORTS[destIdx],dep=AIRPORTS[depIdx];
-  planeMk.setLatLng([ll.lat,ll.lon]);
+  if(!mz)planeMk.setLatLng([ll.lat,ll.lon]);
   const el=planeMk.getElement();if(el&&el.firstChild)el.firstChild.style.transform='rotate('+(S.psi/D2R)+'deg)';
-  if(follow){const z=map.getZoom(),off=$('mapView').clientHeight*.10,th=mapHU?mapRotA*D2R:0;const pt=map.project([ll.lat,ll.lon],z).subtract(L.point(off*Math.sin(th),off*Math.cos(th)));map.setView(map.unproject(pt,z),z,{animate:false});}
-  else{const vis=map.getBounds().pad(-.12).contains([ll.lat,ll.lon]);if(planeWasVis&&!vis){map.panInside([ll.lat,ll.lon],{padding:[90,90],animate:false});}planeWasVis=map.getBounds().pad(-.12).contains([ll.lat,ll.lon]);}
+  if(follow)mapFollow(ll);
   if(mapHU){const pd=S.psi/D2R;if(lastPsiDeg===null)mapRotA=-pd;else{let d=pd-lastPsiDeg;d=((d+540)%360)-180;mapRotA-=d;}lastPsiDeg=pd;const el=$('map');el.style.transform='rotate('+mapRotA.toFixed(2)+'deg)';el.style.setProperty('--cr',(-mapRotA).toFixed(2)+'deg');}
   $('cmpDial').setAttribute('transform','rotate('+(mapHU?mapRotA:0).toFixed(1)+' 20 20)');$('cmpPl').setAttribute('transform','rotate('+(mapHU?0:S.psi/D2R).toFixed(1)+' 20 20)');
   const alt=dispAlt(),rem=hav(ll.lat,ll.lon,dest.lat,dest.lon),kmh=S.v*3.6;
@@ -2789,15 +2871,16 @@ function updateMap(force){
   const nc=nearBoxCity();
   $('mInfoTxt').innerHTML=(nc.name?'أنت الآن قرب <b>'+nc.name+'</b> · '+arN(nc.d/1000)+' كم':'لا مدن ضمن ٥٠ كم حولك')+' · متجهة إلى <b>'+dest.ar+'</b> · '+arN(rem/1000)+' كم · '+dep.id+' ← '+dest.id+' · '+arN(clamp(1-rem/totalDist,0,1)*100)+'٪';
   $('mBar').firstChild.style.width=(clamp(1-rem/totalDist,0,1)*100)+'%';
-  if(trailLn){while(trailDrawn<trail.length){const q=trail[trailDrawn];if(trailDrawn>0){const pq=trail[trailDrawn-1];L.polyline([[pq.la,pq.lo],[q.la,q.lo]],{color:q.off===2?'#ff2d2d':q.off===1?'#ff9a1f':'#1f78ff',weight:q.off?3.5:2.5,opacity:1}).addTo(trailLn);}trailDrawn++;}}
+  frDraw(ll);frCard(rem);
 }
 
 /* ---------- التبويبات والرحلة ---------- */
+let frHint=0;
 function setTab(t){
   tab=t;document.body.dataset.tab=t;
   document.querySelectorAll('#nav button[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   $('cockpit').style.display=(t==='fly'&&view==='cockpit')?'block':'none';
-  if(t==='map'){initMap();{const tb=document.querySelector('#mType button[data-m="sat"]');if(window.mapMode!=='sat'&&tb)tb.click();}setTimeout(()=>{if(map){map.invalidateSize();follow=true;$('mLoc').classList.add('on');if(mapHU)applyMapMode();else updateMap(true);}},60);}
+  if(t==='map'){initMap();document.body.classList.toggle('frc',frOn);if(map&&!frHint){frHint=1;let k=null;try{k=localStorage.getItem('yahya-path');}catch(e){}if(k===null)toast('اضغط على الطائرة الصفراء لترى مسارها',4500);}{const tb=document.querySelector('#mType button[data-m="sat"]');if(window.mapMode!=='sat'&&tb)tb.click();}setTimeout(()=>{if(map){setFollow(true);if(mapHU)applyMapMode();else{mapSize();updateMap(true);}}},60);}
   if(t==='trip')tripInfo();
 }
 document.querySelectorAll('#nav button[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
@@ -3806,7 +3889,7 @@ else if(S.onGround&&spdLvl>0){S.throttle=clamp(S.throttle+[0,.02,.04,.07,.12,.25
     const h=hintText();$('infoTxt').textContent=h;$('info').style.display=h?'block':'none';$('infoTxt').className=hintGood?'ok':'';
     hudStatus();
     recTrail();drawMini(performance.now());if(tab==='map'){updateMap(false);}
-  }
+  }if(tab==='map')mapTick(rdt);
 }
 setWeather(0);
 let __sv=null;try{__sv=JSON.parse(sessionStorage.getItem('yahya-flight')||'null');}catch(e){}
@@ -3898,7 +3981,7 @@ document.addEventListener('DOMContentLoaded',()=>{try{
 }
 (document.readyState==='loading')?document.addEventListener('DOMContentLoaded',ctlNewInit):ctlNewInit();
 </script>
-<script>(function(){const CUR=172;const SITE='https://yoyoxxxx94-cloud.github.io/yahya-air-apk/',PCF='https://github.com/yoyoxxxx94-cloud/yahya-air-apk/releases/latest/download/yahya-air-computer.html',VJ=(window.PC_FILE?SITE:'')+'version.json?t=';
+<script>(function(){const CUR=173;const SITE='https://yoyoxxxx94-cloud.github.io/yahya-air-apk/',PCF='https://github.com/yoyoxxxx94-cloud/yahya-air-apk/releases/latest/download/yahya-air-computer.html',VJ=(window.PC_FILE?SITE:'')+'version.json?t=';
 const $1=i=>document.getElementById(i);if($1('pcL')){$1('pcT').textContent='النسخة '+CUR+'. الرابط يفتح اللعبة مباشرة ويبقى على آخر نسخة. والتحميل ملف واحد نحو 27 ميجابايت.';
 const base=$1('pcT').textContent,msg=t=>{const e=$1('pcT');e.textContent=t;e.style.color='#7dffb0';setTimeout(()=>{e.textContent=base;e.style.color='';},5000);};
 $1('pcL').onclick=async()=>{const m={title:'YAHYA AIR',text:'لعبة YAHYA AIR للكمبيوتر',url:SITE};try{if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share(m);return;}}catch(e){if(e&&e.name==='AbortError')return;}try{await navigator.clipboard.writeText(SITE);msg('✓ تم نسخ الرابط: '+SITE);}catch(e){prompt('انسخ الرابط:',SITE);}};
