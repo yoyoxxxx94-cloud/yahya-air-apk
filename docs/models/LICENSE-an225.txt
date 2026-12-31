@@ -1,0 +1,12 @@
+Model Information:
+* title:	Antonov
+* source:	https://sketchfab.com/3d-models/antonov-e21dbe1816484a2a84523843d5790fd6
+* author:	Leafia dev. (https://sketchfab.com/Chano_old)
+
+Model License (as stated by the uploader):
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+Changes made for this game: scaled, textures compressed, ailerons, spoilers, rudders and nose gear doors cut from the wing, fins and belly, flaps split in two, fans, wheels, gear doors, cargo ramp and elevators separated so they can move, rounded leading edges and dark wells added behind the cut parts.
+
+This work is based on "Antonov" (https://sketchfab.com/3d-models/antonov-e21dbe1816484a2a84523843d5790fd6) by Leafia dev. (https://sketchfab.com/Chano_old) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

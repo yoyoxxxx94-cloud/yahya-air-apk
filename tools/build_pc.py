@@ -7,8 +7,8 @@ s = rd('index.html')
 m = re.findall(r'<script src="models/kc10snd\.js[^>]*></script>', s); assert len(m) == 1, m
 s = s.replace(m[0], '<script>' + rd('models/kc10snd.js') + '</script>')
 g = re.search(r'<script[^>]*GLTFLoader[^>]*></script>', s); assert g, 'GLTFLoader'
-lic = '\n'.join(rd('models/LICENSE-%s.txt' % n) for n in ('kc10', 'b787', 'f15', 'veh')).replace('--', '- -')
-src = {'KC10_SRC': 'kc10.glb', 'B787_SRC': 'b787.glb', 'F15_SRC': 'f15.glb', 'STORM_SRC': 'storm.glb', 'VEH_SRC': 'veh.glb'}
+lic = '\n'.join(rd('models/LICENSE-%s.txt' % n) for n in ('kc10', 'b787', 'f15', 'an225', 'veh')).replace('--', '- -')
+src = {'KC10_SRC': 'kc10.glb', 'B787_SRC': 'b787.glb', 'F15_SRC': 'f15.glb', 'AN_SRC': 'an225.glb', 'STORM_SRC': 'storm.glb', 'VEH_SRC': 'veh.glb'}
 for k, f in src.items():
     assert 'window.%s||' % k in s, k
 blk = '\n<!-- ' + lic + ' -->\n<script>window.PC_FILE=1;' + ''.join('window.%s="%s";' % (k, glb(f)) for k, f in src.items()) + '</script>\n<script>' + rd('models/f15snd.js') + '</script>\n'
