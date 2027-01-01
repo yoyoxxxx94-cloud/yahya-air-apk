@@ -1,6 +1,9 @@
 const C='yahya-air-v3';
 const STATIC=/cdnjs\.cloudflare\.com|davidmegginson\.github\.io/;
-self.addEventListener('install',e=>{self.skipWaiting();});
+const LIBS=['./lib/three.min.js','./lib/GLTFLoader.js','./lib/leaflet.js'];
+self.addEventListener('install',e=>{self.skipWaiting();
+  e.waitUntil(caches.open(C).then(c=>c.addAll(LIBS.concat('./index.html'))).catch(()=>{}));
+});
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
     const keys=await caches.keys();
@@ -16,7 +19,7 @@ self.addEventListener('fetch',e=>{
   if(/open-meteo|overpass|version\.json/.test(url.href))return;
   const isNav=req.mode==='navigate';
   // مكتبات ومجالات ثابتة: من الكاش مباشرة دون انتظار الشبكة
-  if(STATIC.test(url.href)){
+  if(STATIC.test(url.href)||/\/lib\/[^\/]+\.js$/.test(url.pathname)){
     e.respondWith((async()=>{
       const hit=await caches.match(req,{ignoreSearch:true});
       if(hit)return hit;
@@ -41,15 +44,19 @@ self.addEventListener('fetch',e=>{
     })());
     return;
   }
-  // الجوال: إن تأخرت الشبكة عن ثانيتين ونصف تُفتح النسخة المحفوظة، ويكمل تنزيل الجديدة للمرة القادمة
-  if(isNav&&!url.searchParams.has('v')&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
-    const net=fetch(req).then(async res=>{if(res&&res.ok){const c=await caches.open(C);await c.put(req,res.clone());}return res;});
+  // الجوال: تُفتح اللعبة فورًا من النسخة المحفوظة، وتنزل الجديدة في الخلفية للمرة القادمة
+  if(isNav&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
+    const main=new URL('./index.html',self.registration.scope).href;
+    // رابط التحديث ?v=رقم: من الشبكة، ويُحفظ أيضًا مكان النسخة الأساسية
+    const net=fetch(url.href,{cache:'no-cache'}).then(async res=>{
+      if(res&&res.ok&&!res.redirected){const c=await caches.open(C);await c.put(main,res.clone());}
+      return res;
+    });
     e.waitUntil(net.catch(()=>{}));
     e.respondWith((async()=>{
-      const hit=()=>caches.match(req,{ignoreSearch:true});
-      const first=await Promise.race([net.catch(()=>null),new Promise(r=>setTimeout(r,2500))]);
-      if(first&&first.ok)return first;
-      return (await hit())||net.catch(()=>Response.error());
+      const hit=await caches.match(main);
+      if(hit&&!url.searchParams.has('v'))return hit;
+      try{return await net;}catch(err){return hit||Response.error();}
     })());
     return;
   }
