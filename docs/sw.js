@@ -41,6 +41,18 @@ self.addEventListener('fetch',e=>{
     })());
     return;
   }
+  // الجوال: إن تأخرت الشبكة عن ثانيتين ونصف تُفتح النسخة المحفوظة، ويكمل تنزيل الجديدة للمرة القادمة
+  if(isNav&&!url.searchParams.has('v')&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
+    const net=fetch(req).then(async res=>{if(res&&res.ok){const c=await caches.open(C);await c.put(req,res.clone());}return res;});
+    e.waitUntil(net.catch(()=>{}));
+    e.respondWith((async()=>{
+      const hit=()=>caches.match(req,{ignoreSearch:true});
+      const first=await Promise.race([net.catch(()=>null),new Promise(r=>setTimeout(r,2500))]);
+      if(first&&first.ok)return first;
+      return (await hit())||net.catch(()=>Response.error());
+    })());
+    return;
+  }
   // بقية الملفات: الشبكة أولاً، ثم الكاش عند انقطاع الإنترنت
   e.respondWith((async()=>{
     try{
